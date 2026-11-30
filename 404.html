@@ -4888,137 +4888,6 @@
       .admin-ops-pane {
         padding: 14px;
       }
-
-      /* USER DASHBOARD TOPBAR & MOBILE HEADER FIX */
-      .user-topbar {
-        padding: 8px 12px;
-        height: 52px;
-        min-height: 52px;
-        box-sizing: border-box;
-      }
-
-      .user-topbar .left {
-        gap: 8px;
-        min-width: 0;
-      }
-
-      .user-topbar .left img {
-        height: 26px;
-      }
-
-      .user-topbar .title {
-        font-size: 13.5px;
-        white-space: nowrap;
-      }
-
-      .user-topbar .right {
-        gap: 6px;
-        flex-shrink: 0;
-      }
-
-      .user-topbar .user-email {
-        display: none !important;
-      }
-
-      .user-topbar button,
-      #userDashboardAdminPill {
-        height: 32px;
-        padding: 0 10px;
-        font-size: 11.5px;
-      }
-
-      /* USER DASHBOARD BODY & PADDING */
-      .user-main {
-        padding: 14px 12px 24px;
-      }
-
-      .dash-card {
-        padding: 14px 12px;
-        border-radius: 8px;
-        margin-bottom: 14px;
-      }
-
-      .dash-card h3 {
-        font-size: 15px;
-      }
-
-      /* FORM SINGLE COLUMN ON MOBILE VIEWPORTS */
-      .tool-form.two,
-      .tool-form-three,
-      .fee-grid-3,
-      .omo-search-grid,
-      .admin-ops-grid {
-        grid-template-columns: 1fr !important;
-        gap: 10px;
-      }
-
-      /* INPUTS & SELECTS PROPER TOUCH TARGET & CHEVRON */
-      .tool-form input,
-      .tool-form select,
-      .tool-form-three input,
-      .tool-form-three select,
-      .fee-grid-3 input,
-      .fee-grid-3 select,
-      .omo-search-grid select,
-      .omo-search-grid input {
-        height: 44px;
-        font-size: 14px;
-      }
-
-      select.mobile-select-custom,
-      .tool-form select,
-      .tool-form-three select,
-      .fee-grid-3 select,
-      .omo-search-grid select {
-        padding-right: 32px !important;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-        background-repeat: no-repeat;
-        background-position: right 10px center;
-        -webkit-appearance: none;
-        appearance: none;
-      }
-
-      /* CADASTRAL & GPS MODE BUTTONS */
-      .gis-mode-tabs {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-      }
-
-      .gis-mode-tabs .btn-sm {
-        width: 100%;
-        height: auto;
-        min-height: 42px;
-        padding: 10px 14px;
-        line-height: 1.35;
-        text-align: center;
-        white-space: normal;
-      }
-
-      /* FEE SECTOR TABS SMOOTH HORIZONTAL SCROLL */
-      .fee-sector-tabs {
-        display: flex;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        gap: 6px;
-        padding-bottom: 8px;
-        margin: 10px 0 14px;
-      }
-
-      .fee-sector-tab {
-        flex-shrink: 0;
-        white-space: nowrap;
-        padding: 8px 12px;
-        font-size: 12px;
-      }
-
-      /* OVERVIEW CHIPS */
-      .dash-card .chip.light {
-        font-size: 11.5px;
-        padding: 6px 10px;
-        line-height: 1.3;
-      }
     }
   </style>
 </head>
@@ -6001,7 +5870,8 @@
 
             <div class="gis-mode-tabs">
               <button class="btn-sm" id="gisModeCadastral"
-                style="background:#0A192F; color:#C5A880; border:1px solid #C5A880;">Cadastral Survey Plan (Minna Datum)</button>
+                style="background:#0A192F; color:#C5A880; border:1px solid #C5A880;">Cadastral Survey Plan (Minna
+                Datum)</button>
               <button class="btn-sm ghost" id="gisModeGps">GPS Coordinates (WGS-84)</button>
             </div>
 
@@ -6080,39 +5950,6 @@
             <div class="result-box" id="omoResult"></div>
             <div class="dash-note">Field intelligence compiled from verified community monitoring, SURCON cadastral
               boundary conflict records, and Alausa & AGIS judicial litigation audits.</div>
-          </div>
-
-          <div class="dash-card" id="omoReportCard">
-            <h3>Custom Area Inspection Request &amp; Field Incident Report</h3>
-            <p>Need a compliance desk verification for an unmapped area, or observed double-sale claims, youth levy
-              extortion, or disputed litigation facts? Submit a structured request below.</p>
-            <div class="tool-form two">
-              <div>
-                <label for="omoReportArea">Corridor / Community Area</label>
-                <input type="text" id="omoReportArea" placeholder="e.g. Ibeju-Lekki, Sangotedo, Guzape...">
-              </div>
-              <div>
-                <label for="omoReportType">Request / Incident Type</label>
-                <select id="omoReportType">
-                  <option value="custom_inspection">Custom Area Inspection Request (Compliance Desk)</option>
-                  <option value="extortion">Youth / Omonile Levy Demand (Extortion)</option>
-                  <option value="double_allocation">Suspected Double Allocation / Overlapping Sale</option>
-                  <option value="boundary_encroachment">Boundary Encroachment / Customary Dispute</option>
-                  <option value="harassment">Site Work Disruption / Harassment</option>
-                </select>
-              </div>
-            </div>
-            <div class="tool-form" style="margin-top:12px;">
-              <div>
-                <label for="omoReportDesc">Factual Details, Location &amp; Reference</label>
-                <textarea id="omoReportDesc" rows="3"
-                  placeholder="Include community/town, LGA/state, scheme or plot reference, and verifiable details (avoid unverified personal allegations)..."></textarea>
-              </div>
-            </div>
-            <div class="tool-actions" style="margin-top:14px;">
-              <button type="button" class="btn-sm" id="omoReportBtn">Submit to Compliance Desk</button>
-            </div>
-            <div id="omoReportMsg" style="margin-top:10px;"></div>
           </div>
         </div>
 
@@ -6195,6 +6032,37 @@
                   </select>
                 </div>
               </div>
+              <div class="dash-card" style="margin-top:16px;">
+                <h3>Report Field Incident or Challenge Area Data</h3>
+                <p>Observed double-sale claims, youth levy extortion, site disruption, or disputed litigation facts?
+                  Submit a structured report for compliance desk review.</p>
+                <div class="tool-form two">
+                  <div>
+                    <label>Corridor / Community Area</label>
+                    <input type="text" id="omoReportArea" placeholder="e.g. Ibeju-Lekki, Sangotedo, Guzape...">
+                  </div>
+                  <div>
+                    <label>Incident / Challenge Type</label>
+                    <select id="omoReportType">
+                      <option value="extortion">Youth / Omonile Levy Demand (Extortion)</option>
+                      <option value="double_allocation">Suspected Double Allocation / Overlapping Sale</option>
+                      <option value="boundary_encroachment">Boundary Encroachment / Customary Dispute</option>
+                      <option value="harassment">Site Work Disruption / Harassment</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="tool-form" style="margin-top:12px;">
+                  <div>
+                    <label for="omoReportDesc">Factual Details &amp; Reference</label>
+                    <textarea id="omoReportDesc" rows="3"
+                      placeholder="Include scheme/plot reference, approximate date observed, and verifiable details (avoid unverified personal allegations)..."></textarea>
+                  </div>
+                </div>
+                <div class="tool-actions" style="margin-top:14px;">
+                  <button type="button" class="btn-sm" id="omoReportBtn">Submit Field Report</button>
+                </div>
+                <div id="omoReportMsg" style="margin-top:10px;"></div>
+              </div>
             </div>
 
             <!-- TAB 3: ESCROW CONSTRUCTION (FCT) -->
@@ -6224,6 +6092,13 @@
                   <label>Projected Project Profit (₦ for CIT)</label>
                   <input type="text" id="feeConProfit" inputmode="numeric" value="30,000,000">
                 </div>
+                <div class="fee-print-brand">
+                  <div>
+                    <strong>APEXXCRESTWAY</strong>
+                    <span>Statutory &amp; Transaction Fee Estimate</span>
+                  </div>
+                  <span id="feePrintDate"></span>
+                </div>
                 <div>
                   <label>Rate Scenario</label>
                   <select id="feeConScenario">
@@ -6245,11 +6120,11 @@
                 <div>
                   <label>State Jurisdiction</label>
                   <select id="feeLegacyState">
-                    <option value="Lagos" selected>Lagos State (Using FCT Abuja Baseline)</option>
-                    <option value="Abuja">FCT Abuja (Planning Baseline)</option>
-                    <option value="Ogun">Ogun State (Using FCT Abuja Baseline)</option>
-                    <option value="Rivers">Rivers State (Using FCT Abuja Baseline)</option>
-                    <option value="Oyo">Oyo State (Using FCT Abuja Baseline)</option>
+                    <option value="Lagos" selected>Lagos State</option>
+                    <option value="Abuja">FCT Abuja (Legacy)</option>
+                    <option value="Ogun">Ogun State</option>
+                    <option value="Rivers">Rivers State</option>
+                    <option value="Oyo">Oyo State</option>
                   </select>
                 </div>
                 <div>
@@ -6267,17 +6142,9 @@
               <button type="button" class="btn-sm" id="feeBtn"
                 style="background:#1d4ed8; color:#fff; border:none;">Calculate Sector Fee Schedule</button>
             </div>
-            <div class="fee-print-brand">
-              <div>
-                <strong>APEXXCRESTWAY</strong>
-                <span>Statutory &amp; Transaction Fee Planning Baseline</span>
-              </div>
-              <span id="feePrintDate"></span>
-            </div>
             <div class="result-box" id="feeResult"></div>
-            <div class="dash-note">Planning Baseline (Subject to AGIS / FCDA billing assessment). FCT sector figures
-              reference AGIS, FCDA, FCTA, and Nigeria Tax Act 2025 / NRS schedules; other states currently inherit the
-              FCT Abuja baseline until state-specific schedules are verified.</div>
+            <div class="dash-note">FCT sector figures are planning estimates referencing AGIS, FCDA, FCTA, and Nigeria
+              Tax Act 2025 / NRS schedules. Confirm current official schedules before quoting a client.</div>
           </div>
         </div>
 
@@ -6341,18 +6208,22 @@
         <div id="userView-build" style="display:none;">
           <div class="dash-card">
             <h3>Live Construction Dashboard &amp; Tranches</h3>
-            <p>Independent, time-stamped and geo-located progress tranches tied directly to verified escrow inspections.</p>
+            <p>Independent, time-stamped and geo-located progress tranches tied directly to verified escrow inspections.
+            </p>
             <div id="buildMilestones" style="margin-top:14px;"></div>
           </div>
           <div class="dash-card">
             <h3>Construction Budget Reserves &amp; Cash-Flow Controls</h3>
-            <p>Tracks contingency (C09), price escalation buffer (C10 hedged against Tool 7 materials benchmarks), variations (C14), construction VAT (T01), and cash-flow retention/mobilization holds.</p>
+            <p>Tracks contingency (C09), price escalation buffer (C10 hedged against Tool 7 materials benchmarks),
+              variations (C14), construction VAT (T01), and cash-flow retention/mobilization holds.</p>
             <div id="buildBudgetSummary" style="margin-top:14px;"></div>
           </div>
           <div class="dash-card">
             <h3>Drone and Site Photo Evidence</h3>
-            <p>Our inspectors upload time-stamped, geo-tagged drone footage and photographs against each milestone independently — customers view verified results here.</p>
-            <div class="dash-note" style="margin-top:0;">Evidence for your active milestones will appear above once an inspector visit is scheduled and completed.</div>
+            <p>Our inspectors upload time-stamped, geo-tagged drone footage and photographs against each milestone
+              independently — customers view verified results here.</p>
+            <div class="dash-note" style="margin-top:0;">Evidence for your active milestones will appear above once an
+              inspector visit is scheduled and completed.</div>
           </div>
         </div>
 
@@ -6360,7 +6231,8 @@
         <div id="userView-materials" style="display:none;">
           <div class="dash-card">
             <h3>Supply Chain &amp; Building Materials Price Index</h3>
-            <p>Empirical market prices for foundational construction materials across major Nigerian hubs (Lagos, Abuja, Ogun). Sourced directly from accredited distributors and manufacturers.</p>
+            <p>Empirical market prices for foundational construction materials across major Nigerian hubs (Lagos, Abuja,
+              Ogun). Sourced directly from accredited distributors and manufacturers.</p>
             <div class="mat-controls-bar">
               <div>
                 <label for="matRegionFilter">Region Filter</label>
@@ -6385,7 +6257,8 @@
             <div class="tool-actions" style="margin-top:14px;">
               <button class="btn-sm ghost" id="materialRefreshBtn">Refresh Materials Index</button>
             </div>
-            <div class="dash-note">Real-time market intelligence used to audit contractor milestone disbursement claims and hedge bulk procurement against inflation shocks.</div>
+            <div class="dash-note">Real-time market intelligence used to audit contractor milestone disbursement claims
+              and hedge bulk procurement against inflation shocks.</div>
           </div>
         </div>
 
@@ -6393,7 +6266,8 @@
         <div id="userView-wallet" style="display:none;">
           <div class="dash-card">
             <h3>Digital wallet and cross-border payments</h3>
-            <p>Settle from USD, GBP or EUR straight into a Naira escrow account, once a licensed payment partner is in place.</p>
+            <p>Settle from USD, GBP or EUR straight into a Naira escrow account, once a licensed payment partner is in
+              place.</p>
             <div class="tool-pending" data-pending="COMING SOON — NO PAYMENT PARTNER CONNECTED YET">
               <div class="tool-pending-content">
                 <div class="tool-form two">
@@ -6402,7 +6276,8 @@
                       <option>GBP</option>
                       <option>EUR</option>
                     </select></div>
-                  <div><label>Amount</label><input type="text" id="walletAmount" inputmode="decimal" placeholder="25,000"></div>
+                  <div><label>Amount</label><input type="text" id="walletAmount" inputmode="decimal"
+                      placeholder="25,000"></div>
                 </div>
                 <div class="tool-actions"><button class="btn-sm" id="walletConvertBtn">Preview conversion</button></div>
                 <div class="result-box" id="walletResult"></div>
@@ -6416,10 +6291,49 @@
               settlement parameters above (E03-E06) reflect our Escrow Construction planning model.</div>
           </div>
           <div class="dash-card">
-            <h3>Transaction history</h3>
-            <div id="walletHistory" style="margin-top:12px;"></div>
+            <h3>Supply Chain &amp; Building Materials Price Index</h3>
+            <p>Empirical market prices for foundational construction materials across major Nigerian hubs (Lagos, Abuja,
+              Ogun). Sourced directly from accredited distributors and manufacturers.</p>
+            <div class="mat-controls-bar">
+              <div>
+                <label for="matRegionFilter">Region Filter</label>
+                <select id="matRegionFilter">
+                  <option value="all" selected>All Regions</option>
+                  <option value="Lagos">Lagos</option>
+                  <option value="Abuja">Abuja</option>
+                  <option value="Ogun">Ogun</option>
+                  <option value="Rivers">Rivers</option>
+                  <option value="Oyo">Oyo</option>
+                </select>
+              </div>
+              <div>
+                <label for="matChartSelect">Historical Trend Series</label>
+                <select id="matChartSelect">
+                  <option value="">Loading materials…</option>
+                </select>
+              </div>
+            </div>
+            <div id="materialChartContainer" class="mat-chart-box"></div>
+            <div id="materialList" style="margin-top:14px;"></div>
+            <div class="tool-actions" style="margin-top:14px;">
+              <button class="btn-sm ghost" id="materialRefreshBtn">Refresh Materials Index</button>
+            </div>
+            <div class="tool-actions"><button class="btn-sm" id="walletConvertBtn">Preview conversion</button></div>
+            <div class="result-box" id="walletResult"></div>
           </div>
         </div>
+        <div id="walletPlanningFees"
+          style="margin-top:16px; padding:14px; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px;">
+        </div>
+        <div class="dash-note">No licensed payment service provider is connected yet, and the AML/KYC checks a real
+          version of this needs haven't been built. Live FX quotes stay paused until a payment partner is live; the
+          settlement parameters above (E03-E06) reflect our Escrow Construction planning model.</div>
+    </div>
+    <div class="dash-card">
+      <h3>Transaction history</h3>
+      <div id="walletHistory" style="margin-top:12px;"></div>
+    </div>
+  </div>
 
   <!-- CHAT -->
   <div id="userView-chat" style="display:none;">
@@ -7832,31 +7746,8 @@
       try {
         const d = await api(`/api/tools/omonile-risk?area=${encodeURIComponent(area)}`);
         if (d.status !== 'success') {
-          box.innerHTML = `
-            <div style="display:flex; flex-direction:column; gap:10px;">
-              <div style="font-size:13.5px; font-weight:800; color:var(--ink);">Unmapped Area: "${esc(area)}"</div>
-              <p style="font-size:12.5px; color:rgba(8,24,48,.7); line-height:1.5;">No verified field dossier is on file for this area yet. To avoid guesswork or inaccurate risk ratings, please submit a custom inspection request to our compliance desk.</p>
-              <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                <button type="button" class="btn-sm" id="omoRouteInspectionBtn">Submit Custom Inspection Request</button>
-                <button type="button" class="btn-sm ghost" id="omoRouteChatBtn">Open Compliance Desk Chat</button>
-              </div>
-            </div>`;
-          if ($('omoReportArea')) $('omoReportArea').value = area;
-          if ($('omoReportType')) $('omoReportType').value = 'custom_inspection';
-          const routeBtn = $('omoRouteInspectionBtn');
-          if (routeBtn) {
-            routeBtn.addEventListener('click', () => {
-              if ($('omoReportArea')) $('omoReportArea').value = area;
-              if ($('omoReportType')) $('omoReportType').value = 'custom_inspection';
-              const card = $('omoReportCard');
-              if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              setTimeout(() => { if ($('omoReportDesc')) $('omoReportDesc').focus(); }, 250);
-            });
-          }
-          const chatBtn = $('omoRouteChatBtn');
-          if (chatBtn) {
-            chatBtn.addEventListener('click', () => switchView('chat'));
-          }
+          box.innerHTML = `<p style="font-size:12.5px; color:rgba(8,24,48,.65);">No verified field dossier on file for "${esc(area)}" yet. Raise a field verification request with the desk in chat or submit an observation below.</p>`;
+          if ($('omoReportArea') && !$('omoReportArea').value.trim()) $('omoReportArea').value = area;
           return;
         }
         const badge = r => `<span class="verdict ${r === 'low' ? 'v-clear' : r === 'medium' ? 'v-review' : 'v-risk'}" style="font-size:10.5px; padding:4px 10px;">${(r || '—').toUpperCase()}</span>`;
@@ -7906,7 +7797,7 @@
           if (msgBox) msgBox.innerHTML = '<div class="msg-box msg-err">Field reporting service is temporarily unreachable.</div>';
         } finally {
           btn.disabled = false;
-          btn.textContent = 'Submit to Compliance Desk';
+          btn.textContent = 'Submit Field Report';
         }
       });
     }
@@ -8504,7 +8395,7 @@
       try {
         const d = await api('/api/admin/signups');
         if (d.status === 'success') {
-          cachedSignups = d.signups || [];
+          cachedSignups = (d.signups || []).map(s => ({ ...s, gmail: s.gmail || s.email || '' }));
           renderAdminList();
         } else {
           $('adminListItems').innerHTML = `<div style="padding:20px; font-size:12.5px; color:rgba(10,25,47,.5);">${esc(d.message || 'Failed to load members.')}</div>`;
@@ -8779,16 +8670,13 @@
         const d = await api(`/api/messages?gmail=${encodeURIComponent(activeGmail)}`);
         if (d.status === 'success') {
           renderMessages(body, d.messages || [], 'admin');
-          const unreadCount = (d.messages || []).filter(m => m.sender !== 'admin' && !m.read).length;
-          const chatBadge = $('adminDetailChatBadge');
-          if (chatBadge) {
-            if (unreadCount > 0) {
-              chatBadge.textContent = unreadCount;
-              chatBadge.style.display = 'inline-flex';
-            } else {
-              chatBadge.style.display = 'none';
-            }
+          const curMember = cachedSignups.find(x => (x.gmail || x.email || '').toLowerCase() === activeGmail.toLowerCase());
+          if (curMember && curMember.unread > 0) {
+            curMember.unread = 0;
+            renderAdminList();
           }
+          const chatBadge = $('adminDetailChatBadge');
+          if (chatBadge) chatBadge.style.display = 'none';
         }
       } catch (e) { }
     }
