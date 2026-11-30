@@ -4526,6 +4526,276 @@
         height: calc(100vh - 210px);
       }
     }
+
+    /* ---------- FEE PRINT BRAND & PRINT MEDIA STYLES ---------- */
+    .fee-print-brand {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #081830 !important;
+      }
+      body > :not(#userShell),
+      #userShell > .user-topbar,
+      #userShell .user-sidebar,
+      #userShell .user-main > :not(#userView-fees),
+      #userView-fees > .dash-card > :not(#feeResult):not(.fee-print-brand),
+      #feePrintBtn,
+      #feeLegacyPrintBtn,
+      #feeApplyToEscrowBtn {
+        display: none !important;
+      }
+      #userShell,
+      .user-body,
+      .user-main,
+      #userView-fees,
+      #userView-fees > .dash-card {
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      .fee-print-brand {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-bottom: 2px solid #081830;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+        font-size: 12px;
+        color: #081830;
+      }
+      .fee-print-brand strong {
+        display: block;
+        font-size: 16px;
+        letter-spacing: 0.06em;
+      }
+      .fee-print-brand span {
+        color: #475569;
+        font-size: 11px;
+      }
+      #feeResult {
+        display: block !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+      }
+      #feeResult table,
+      #feeResult tr {
+        break-inside: avoid;
+      }
+    }
+
+    /* ---------- MATERIALS INDEX CONTROLS & TREND CHART ---------- */
+    .mat-controls-bar {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 12px;
+      margin-top: 14px;
+      align-items: end;
+    }
+    @media (max-width: 640px) {
+      .mat-controls-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+    .mat-controls-bar label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: rgba(8, 24, 48, 0.65);
+      margin-bottom: 5px;
+    }
+    .mat-controls-bar select {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #081830;
+    }
+    .mat-chart-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+    .mat-chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .mat-chart-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #081830;
+    }
+    .mat-chart-sub {
+      font-size: 11.5px;
+      color: #475569;
+    }
+    .mat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .mat-pill {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #1e40af;
+    }
+    .mat-pill.region {
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .mat-delta {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-top: 3px;
+    }
+    .mat-delta.up {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .mat-delta.down {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .mat-delta.flat {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    /* ---------- ADMIN DATA OPS WORKSPACE ---------- */
+    .admin-ops-pane {
+      display: none;
+      flex-direction: column;
+      height: 100%;
+      min-height: 0;
+      background: #f8fafc;
+      overflow-y: auto;
+      padding: 18px 22px 28px;
+    }
+    .admin-ops-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .admin-ops-header h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: #081830;
+    }
+    .admin-ops-header p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: #475569;
+    }
+    .admin-ops-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px;
+    }
+    .admin-ops-tab-btn {
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .admin-ops-tab-btn.active {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+    .admin-ops-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .admin-ops-card h4 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #081830;
+    }
+    .admin-ops-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+    .admin-ops-pane label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .admin-ops-pane input[type="text"],
+    .admin-ops-pane input[type="number"],
+    .admin-ops-pane input[type="date"],
+    .admin-ops-pane select,
+    .admin-ops-pane textarea {
+      width: 100%;
+      padding: 7px 9px;
+      font-size: 12.5px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #081830;
+      box-sizing: border-box;
+    }
+    .admin-ops-pane .admin-table input[type="number"],
+    .admin-ops-pane .admin-table input[type="date"] {
+      padding: 5px 6px;
+      font-size: 12px;
+      min-width: 78px;
+    }
+    @media (max-width: 640px) {
+      .admin-ops-pane {
+        padding: 14px;
+      }
+    }
   </style>
 </head>
 
@@ -5574,6 +5844,33 @@
                 <div class="result-box" id="omoResult"></div>
                 <div class="dash-note">Field intelligence compiled from verified community monitoring, SURCON cadastral boundary conflict records, and Alausa & AGIS judicial litigation audits.</div>
               </div>
+              <div class="dash-card" style="margin-top:16px;">
+                <h3>Report Field Incident or Challenge Area Data</h3>
+                <p>Observed double-sale claims, youth levy extortion, site disruption, or disputed litigation facts? Submit a structured report for compliance desk review.</p>
+                <div class="tool-form two">
+                  <div>
+                    <label>Corridor / Community Area</label>
+                    <input type="text" id="omoReportArea" placeholder="e.g. Ibeju-Lekki, Sangotedo, Guzape...">
+                  </div>
+                  <div>
+                    <label>Incident / Challenge Type</label>
+                    <select id="omoReportType">
+                      <option value="extortion">Youth / Omonile Levy Demand (Extortion)</option>
+                      <option value="double_allocation">Suspected Double Allocation / Overlapping Sale</option>
+                      <option value="boundary_encroachment">Boundary Encroachment / Customary Dispute</option>
+                      <option value="harassment">Site Work Disruption / Harassment</option>
+                    </select>
+                  </div>
+                </div>
+                <div style="margin-top:12px;">
+                  <label>Factual Details &amp; Reference</label>
+                  <textarea id="omoReportDesc" rows="3" placeholder="Include scheme/plot reference, approximate date observed, and verifiable details (avoid unverified personal allegations)..."></textarea>
+                </div>
+                <div class="tool-actions" style="margin-top:14px;">
+                  <button type="button" class="btn-sm" id="omoReportBtn">Submit Field Report</button>
+                </div>
+                <div id="omoReportMsg" style="margin-top:10px;"></div>
+              </div>
             </div>
 
             <!-- STATUTORY & 3-SECTOR FCT FEE CALCULATORS (Tool 4) -->
@@ -5722,6 +6019,13 @@
                 <div class="tool-actions" style="margin-top:16px;">
                   <button type="button" class="btn-sm" id="feeBtn" style="background:#1d4ed8; color:#fff; border:none;">Calculate Sector Fee Schedule</button>
                 </div>
+                <div class="fee-print-brand">
+                  <div>
+                    <strong>APEXXCRESTWAY</strong>
+                    <span>Statutory &amp; Transaction Fee Estimate</span>
+                  </div>
+                  <span id="feePrintDate"></span>
+                </div>
                 <div class="result-box" id="feeResult"></div>
                 <div class="dash-note">FCT sector figures are planning estimates referencing AGIS, FCDA, FCTA, and Nigeria Tax Act 2025 / NRS schedules. Confirm current official schedules before quoting a client.</div>
               </div>
@@ -5802,6 +6106,26 @@
               <div class="dash-card">
                 <h3>Supply Chain &amp; Building Materials Price Index</h3>
                 <p>Empirical market prices for foundational construction materials across major Nigerian hubs (Lagos, Abuja, Ogun). Sourced directly from accredited distributors and manufacturers.</p>
+                <div class="mat-controls-bar">
+                  <div>
+                    <label for="matRegionFilter">Region Filter</label>
+                    <select id="matRegionFilter">
+                      <option value="all" selected>All Regions</option>
+                      <option value="Lagos">Lagos</option>
+                      <option value="Abuja">Abuja</option>
+                      <option value="Ogun">Ogun</option>
+                      <option value="Rivers">Rivers</option>
+                      <option value="Oyo">Oyo</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="matChartSelect">Historical Trend Series</label>
+                    <select id="matChartSelect">
+                      <option value="">Loading materials…</option>
+                    </select>
+                  </div>
+                </div>
+                <div id="materialChartContainer" class="mat-chart-box"></div>
                 <div id="materialList" style="margin-top:14px;"></div>
                 <div class="tool-actions" style="margin-top:14px;">
                   <button class="btn-sm ghost" id="materialRefreshBtn">Refresh Materials Index</button>
@@ -5961,6 +6285,32 @@
               <span class="btn-lbl-mob">Controls ▾</span>
             </button>
             <div class="admin-dropdown-menu" id="adminSystemDropdown" style="display:none;">
+              <button id="adminOpenOpsFeesBtn" class="admin-menu-item">
+                <svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="3" width="16" height="18" rx="2" />
+                  <line x1="8" y1="8" x2="16" y2="8" />
+                  <line x1="8" y1="12" x2="16" y2="12" />
+                </svg>
+                Fee Rates &amp; Verification
+              </button>
+              <button id="adminOpenOpsMaterialsBtn" class="admin-menu-item">
+                <svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18" />
+                  <polyline points="7 14 12 9 16 13 21 7" />
+                </svg>
+                Materials Price Logger
+              </button>
+              <button id="adminOpenOpsOmonileBtn" class="admin-menu-item">
+                <svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+                Area Risk &amp; Disputes
+              </button>
               <button id="adminSeedDemoBtn" class="admin-menu-item">
                 <svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -6045,6 +6395,160 @@
             </svg>
             <div>Select a client from the list to inspect their dashboard profile, active escrows, project assets, and
               conversation history.</div>
+          </div>
+
+          <div id="adminDataOpsPane" class="admin-ops-pane" style="display:none;">
+            <div class="admin-ops-header">
+              <div>
+                <h3>Operations Data &amp; Rate Desk</h3>
+                <p>Manage verified statutory fee schedules, regional material snapshots, and community risk / dispute moderation.</p>
+              </div>
+              <button type="button" id="adminDataOpsBackBtn" class="btn-sm ghost" style="padding:6px 12px; height:auto;">Close Data Desk</button>
+            </div>
+
+            <div class="admin-ops-tabs">
+              <button type="button" class="admin-ops-tab-btn active" data-ops-tab="fees">Fee Rates &amp; Verification (Tool 4)</button>
+              <button type="button" class="admin-ops-tab-btn" data-ops-tab="materials">Materials Index Logger (Tool 7)</button>
+              <button type="button" class="admin-ops-tab-btn" data-ops-tab="omonile">Area Risk &amp; Disputes (Tool 3)</button>
+            </div>
+
+            <!-- TAB 1: TOOL 4 FEES -->
+            <div id="adminOpsTab-fees">
+              <div class="admin-ops-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                  <h4 style="margin:0;">FCT Sector Line Items</h4>
+                  <div style="min-width:220px;">
+                    <select id="adminFeeSectorSelect">
+                      <option value="land">Land Acquisition (FCT)</option>
+                      <option value="real_estate">Real Estate Sale (FCT)</option>
+                      <option value="escrow_construction">Escrow Construction (FCT)</option>
+                    </select>
+                  </div>
+                </div>
+                <div id="adminFeeItemsTableWrap" class="admin-table-wrap"></div>
+              </div>
+              <div class="admin-ops-card">
+                <h4>Other States Baseline Schedules</h4>
+                <div id="adminStateFeeTableWrap" class="admin-table-wrap"></div>
+              </div>
+            </div>
+
+            <!-- TAB 2: TOOL 7 MATERIALS -->
+            <div id="adminOpsTab-materials" style="display:none;">
+              <div class="admin-ops-card">
+                <h4>Log Verified Material Price Snapshot</h4>
+                <div class="admin-ops-grid">
+                  <div>
+                    <label for="adminMatName">Material Specification</label>
+                    <input type="text" id="adminMatName" placeholder="e.g. Dangote 42.5N Cement (50kg)">
+                  </div>
+                  <div>
+                    <label for="adminMatCat">Category</label>
+                    <select id="adminMatCat">
+                      <option value="cement">Cement &amp; Binders</option>
+                      <option value="steel">Reinforcement Steel</option>
+                      <option value="sand">Sand &amp; Laterite</option>
+                      <option value="granite">Granite &amp; Aggregates</option>
+                      <option value="blocks">Masonry Blocks</option>
+                      <option value="roofing">Roofing &amp; Sheets</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="adminMatUnit">Pricing Unit</label>
+                    <input type="text" id="adminMatUnit" placeholder="e.g. per 50kg bag">
+                  </div>
+                  <div>
+                    <label for="adminMatPrice">Current Price (NGN)</label>
+                    <input type="number" id="adminMatPrice" min="1" step="1" placeholder="e.g. 9200">
+                  </div>
+                  <div>
+                    <label for="adminMatRegion">Region / Hub</label>
+                    <select id="adminMatRegion">
+                      <option value="Lagos">Lagos</option>
+                      <option value="Abuja">Abuja</option>
+                      <option value="Ogun">Ogun</option>
+                      <option value="Rivers">Rivers</option>
+                      <option value="Oyo">Oyo</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="adminMatSource">Distributor / Source Note</label>
+                    <input type="text" id="adminMatSource" placeholder="e.g. Dei-Dei accredited depot">
+                  </div>
+                </div>
+                <div style="margin-top:12px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                  <button type="button" id="adminMatSaveBtn" class="btn-sm">Save Material Snapshot</button>
+                  <div id="adminMatMsg" style="flex:1; min-width:200px;"></div>
+                </div>
+              </div>
+              <div class="admin-ops-card">
+                <h4>Current Materials Price Index</h4>
+                <div id="adminMatListWrap" class="admin-table-wrap"></div>
+              </div>
+            </div>
+
+            <!-- TAB 3: TOOL 3 OMONILE & DISPUTES -->
+            <div id="adminOpsTab-omonile" style="display:none;">
+              <div class="admin-ops-card">
+                <h4>Create or Update Corridor Risk Profile</h4>
+                <div class="admin-ops-grid">
+                  <div>
+                    <label for="adminOmoArea">Corridor / Area Name</label>
+                    <input type="text" id="adminOmoArea" placeholder="e.g. Ibeju-Lekki or Katampe Extension">
+                  </div>
+                  <div>
+                    <label for="adminOmoState">State</label>
+                    <input type="text" id="adminOmoState" placeholder="e.g. Lagos or FCT">
+                  </div>
+                  <div>
+                    <label for="adminOmoLga">LGA / Area Council</label>
+                    <input type="text" id="adminOmoLga" placeholder="e.g. AMAC, Eti-Osa">
+                  </div>
+                  <div>
+                    <label for="adminOmoDouble">Double-Sale Risk</label>
+                    <select id="adminOmoDouble">
+                      <option value="low">Low</option>
+                      <option value="medium">Medium</option>
+                      <option value="high">High</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="adminOmoYouth">Youth Disruption Risk</label>
+                    <select id="adminOmoYouth">
+                      <option value="low">Low</option>
+                      <option value="medium">Medium</option>
+                      <option value="high">High</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="adminOmoReps">Community / Baale / Council Desk Notes</label>
+                    <input type="text" id="adminOmoReps" placeholder="e.g. Documented family signatories on file">
+                  </div>
+                </div>
+                <div class="admin-ops-grid" style="margin-top:10px;">
+                  <div>
+                    <label for="adminOmoLitigation">Litigation &amp; Gazette History</label>
+                    <textarea id="adminOmoLitigation" rows="2" placeholder="Sourced case numbers, excise/gazette references..."></textarea>
+                  </div>
+                  <div>
+                    <label for="adminOmoNotes">Advisory Notes</label>
+                    <textarea id="adminOmoNotes" rows="2" placeholder="Field guidance for legal and cadastral due diligence..."></textarea>
+                  </div>
+                </div>
+                <div style="margin-top:12px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                  <button type="button" id="adminOmoSaveBtn" class="btn-sm">Save Area Profile</button>
+                  <div id="adminOmoMsg" style="flex:1; min-width:200px;"></div>
+                </div>
+              </div>
+              <div class="admin-ops-card">
+                <h4>Submitted Incident Reports &amp; Disputes</h4>
+                <div id="adminOmoReportsWrap" class="admin-table-wrap"></div>
+              </div>
+              <div class="admin-ops-card">
+                <h4>Registered Community Risk Profiles</h4>
+                <div id="adminOmoProfilesWrap" class="admin-table-wrap"></div>
+              </div>
+            </div>
           </div>
 
           <div id="adminClientViewContainer" style="display:none; flex-direction:column; height:100%; min-height:0;">
@@ -7057,19 +7561,61 @@ $('omoBtn').addEventListener('click', async () => {
   try {
     const d = await api(`/api/tools/omonile-risk?area=${encodeURIComponent(area)}`);
     if (d.status !== 'success') {
-      box.innerHTML = `<p style="font-size:12.5px; color:rgba(8,24,48,.65);">No verified field dossier on file for "${esc(area)}" yet. Raise a field verification request with the desk in chat.</p>`;
+      box.innerHTML = `<p style="font-size:12.5px; color:rgba(8,24,48,.65);">No verified field dossier on file for "${esc(area)}" yet. Raise a field verification request with the desk in chat or submit an observation below.</p>`;
+      if ($('omoReportArea') && !$('omoReportArea').value.trim()) $('omoReportArea').value = area;
       return;
     }
     const badge = r => `<span class="verdict ${r === 'low' ? 'v-clear' : r === 'medium' ? 'v-review' : 'v-risk'}" style="font-size:10.5px; padding:4px 10px;">${(r || '—').toUpperCase()}</span>`;
+    const metaLoc = [d.state, d.lga].filter(Boolean).map(esc).join(' · ');
     box.innerHTML = `
-      <div style="font-size:14px; font-weight:800;">${esc(d.area)}</div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
+        <div style="font-size:14px; font-weight:800;">${esc(d.area)}</div>
+        ${metaLoc ? `<span class="mat-pill region">${metaLoc}</span>` : ''}
+      </div>
       <div class="kv-row" style="margin-top:12px;"><span class="k">Double-sale risk</span><span>${badge(d.doubleSaleRisk)}</span></div>
       <div class="kv-row"><span class="k">Youth disruption risk</span><span>${badge(d.youthDisruptionRisk)}</span></div>
-      ${d.litigationHistory ? `<p style="margin-top:12px; font-size:12.5px; color:rgba(8,24,48,.7);"><b>Litigation history:</b> ${esc(d.litigationHistory)}</p>` : ''}
+      ${d.reportsCount ? `<div class="kv-row"><span class="k">Field reports logged</span><span class="v">${Number(d.reportsCount)}</span></div>` : ''}
+      ${d.communityReps ? `<p style="margin-top:10px; font-size:12.5px; color:rgba(8,24,48,.7);"><b>Documented representatives:</b> ${esc(d.communityReps)}</p>` : ''}
+      ${d.litigationHistory ? `<p style="margin-top:10px; font-size:12.5px; color:rgba(8,24,48,.7);"><b>Litigation history:</b> ${esc(d.litigationHistory)}</p>` : ''}
       ${d.notes ? `<p style="margin-top:8px; font-size:12.5px; color:rgba(8,24,48,.65);"><b>Advisory:</b> ${esc(d.notes)}</p>` : ''}
     `;
+    if ($('omoReportArea')) $('omoReportArea').value = d.area;
   } catch (e) { showError(box, 'The risk database is unavailable right now.'); }
 });
+
+if ($('omoReportBtn')) {
+  $('omoReportBtn').addEventListener('click', async () => {
+    const btn = $('omoReportBtn');
+    const msgBox = $('omoReportMsg');
+    const area = $('omoReportArea') ? $('omoReportArea').value.trim() : '';
+    const issueType = $('omoReportType') ? $('omoReportType').value : 'extortion';
+    const description = $('omoReportDesc') ? $('omoReportDesc').value.trim() : '';
+    if (!area || !description) {
+      if (msgBox) msgBox.innerHTML = '<div class="msg-box msg-err">Enter both the corridor/area name and verifiable details.</div>';
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Submitting report…';
+    if (msgBox) msgBox.innerHTML = '';
+    try {
+      const res = await api('/api/tools/omonile-report', {
+        method: 'POST',
+        body: { area, issueType, description }
+      });
+      if (res && res.status === 'success') {
+        if (msgBox) msgBox.innerHTML = `<div class="msg-box msg-ok">${esc(res.message || 'Field report submitted for moderation.')}</div>`;
+        if ($('omoReportDesc')) $('omoReportDesc').value = '';
+      } else {
+        if (msgBox) msgBox.innerHTML = `<div class="msg-box msg-err">${esc((res && res.message) || 'Could not submit field report.')}</div>`;
+      }
+    } catch (err) {
+      if (msgBox) msgBox.innerHTML = '<div class="msg-box msg-err">Field reporting service is temporarily unreachable.</div>';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Submit Field Report';
+    }
+  });
+}
 
 /* Tool 4 (3-Sector FCT Fee Calculators & Linked Reserves) moved cleanly to /js/fee-calculator.js */
 
@@ -7169,18 +7715,154 @@ async function loadMilestones() {
        belongs in the admin panel (Phase 3), not here. */
 
     /* materials */
+    let cachedMaterialsData = { materials: [], history: [] };
+
+    function renderMaterialChart() {
+      const container = $('materialChartContainer');
+      const sel = $('matChartSelect');
+      if (!container) return;
+
+      const selectedKey = sel ? sel.value : '';
+      if (!selectedKey || !cachedMaterialsData.materials.length) {
+        container.innerHTML = '<div class="mat-chart-sub">No recorded material snapshots available for charting yet.</div>';
+        return;
+      }
+
+      const [matName, matRegion] = selectedKey.split('|||');
+      const series = (cachedMaterialsData.history || []).filter(h => h.material === matName && h.region === matRegion);
+      const currentItem = (cachedMaterialsData.materials || []).find(m => m.material === matName && m.region === matRegion);
+
+      if (!series.length) {
+        container.innerHTML = `<div class="mat-chart-head"><span class="mat-chart-title">${esc(matName)} (${esc(matRegion)})</span></div><div class="mat-chart-sub">No historical points recorded for this selection yet.</div>`;
+        return;
+      }
+
+      const prices = series.map(s => Number(s.price_ngn) || 0);
+      const latestPrice = prices[prices.length - 1];
+      const firstPrice = prices[0];
+
+      if (series.length < 2) {
+        const dt = series[0].recorded_at ? timeLabel(series[0].recorded_at) : 'Current';
+        container.innerHTML = `
+          <div class="mat-chart-head">
+            <span class="mat-chart-title">${esc(matName)} · ${esc(matRegion)}</span>
+            <span class="mat-chart-sub">1 dated snapshot recorded (${esc(dt)})</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 14px; background:#ffffff; border:1px dashed #cbd5e1; border-radius:6px;">
+            <span style="font-size:12.5px; color:#475569;">Baseline price recorded (${esc(currentItem?.unit || series[0].unit || '')}) — trend line plots automatically once a second dated entry is logged.</span>
+            <strong style="font-size:14px; color:#1d4ed8;">${ngn(latestPrice)}</strong>
+          </div>`;
+        return;
+      }
+
+      const minP = Math.min(...prices);
+      const maxP = Math.max(...prices);
+      const span = maxP - minP || Math.max(latestPrice * 0.1, 1);
+      const padMin = minP - span * 0.12;
+      const padMax = maxP + span * 0.12;
+      const denom = padMax - padMin || 1;
+
+      const W = 620, H = 148, PL = 68, PR = 18, PT = 16, PB = 26;
+      const innerW = W - PL - PR;
+      const innerH = H - PT - PB;
+
+      const pts = series.map((pt, idx) => {
+        const x = PL + (series.length === 1 ? innerW / 2 : (idx / (series.length - 1)) * innerW);
+        const y = PT + innerH - (((Number(pt.price_ngn) - padMin) / denom) * innerH);
+        return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), price: Number(pt.price_ngn), date: timeLabel(pt.recorded_at), src: pt.source_notes || '' };
+      });
+
+      const polyPoints = pts.map(p => `${p.x},${p.y}`).join(' ');
+      const pctDiff = firstPrice > 0 ? Math.round(((latestPrice - firstPrice) / firstPrice) * 1000) / 10 : 0;
+      const diffCls = pctDiff > 0 ? 'up' : pctDiff < 0 ? 'down' : 'flat';
+      const diffTxt = pctDiff > 0 ? `+${pctDiff}% over window` : pctDiff < 0 ? `${pctDiff}% over window` : 'Unchanged over window';
+
+      const yGrid = [0, 0.5, 1].map(frac => {
+        const val = padMin + (1 - frac) * denom;
+        const y = (PT + frac * innerH).toFixed(1);
+        return `<line x1="${PL}" y1="${y}" x2="${W - PR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3" stroke-width="1"/><text x="${PL - 6}" y="${Number(y) + 3}" text-anchor="end" font-size="10" fill="#64748b">${Math.round(val).toLocaleString()}</text>`;
+      }).join('');
+
+      const dots = pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5"><title>${esc(p.date)}: ${ngn(p.price)}${p.src ? ' · ' + esc(p.src) : ''}</title></circle>`).join('');
+
+      container.innerHTML = `
+        <div class="mat-chart-head">
+          <div>
+            <span class="mat-chart-title">${esc(matName)} · ${esc(matRegion)} (${esc(currentItem?.unit || series[0].unit || '')})</span>
+            <div class="mat-chart-sub">${series.length} snapshots (${esc(pts[0].date)} to ${esc(pts[pts.length - 1].date)})</div>
+          </div>
+          <span class="mat-delta ${diffCls}">${diffTxt}</span>
+        </div>
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block; background:#ffffff; border:1px solid #e2e8f0; border-radius:6px;">
+          ${yGrid}
+          <polyline fill="none" stroke="#1d4ed8" stroke-width="2.2" points="${polyPoints}" />
+          ${dots}
+          <text x="${PL}" y="${H - 7}" font-size="10" fill="#64748b">${esc(pts[0].date)}</text>
+          <text x="${W - PR}" y="${H - 7}" text-anchor="end" font-size="10" fill="#64748b">${esc(pts[pts.length - 1].date)}</text>
+        </svg>`;
+    }
+
     async function loadMaterials() {
       const wrap = $('materialList');
+      const regionSel = $('matRegionFilter');
+      const chartSel = $('matChartSelect');
+      const region = regionSel ? regionSel.value : 'all';
       wrap.innerHTML = 'Loading index…';
       try {
-        const d = await api('/api/construction/materials');
-        wrap.innerHTML = (d.materials || []).map(m => `
+        const endpoint = region && region !== 'all'
+          ? `/api/construction/materials?region=${encodeURIComponent(region)}`
+          : '/api/construction/materials';
+        const d = await api(endpoint);
+        cachedMaterialsData = {
+          materials: d.materials || [],
+          history: d.history || []
+        };
+
+        if (chartSel) {
+          const prevVal = chartSel.value;
+          const opts = cachedMaterialsData.materials.map(m => {
+            const val = `${m.material}|||${m.region || 'Lagos'}`;
+            return `<option value="${esc(val)}">${esc(m.material)} (${esc(m.region || 'Lagos')})</option>`;
+          });
+          chartSel.innerHTML = opts.length ? opts.join('') : '<option value="">No materials recorded</option>';
+          if (prevVal && Array.from(chartSel.options).some(o => o.value === prevVal)) {
+            chartSel.value = prevVal;
+          }
+        }
+        renderMaterialChart();
+
+        wrap.innerHTML = (cachedMaterialsData.materials).map(m => {
+          const pct = Number(m.change_pct || 0);
+          const ptsCount = Number(m.points_count || 1);
+          const deltaHtml = ptsCount < 2
+            ? '<span class="mat-delta flat">Baseline</span>'
+            : pct > 0
+              ? `<span class="mat-delta up">+${pct}% vs prior</span>`
+              : pct < 0
+                ? `<span class="mat-delta down">${pct}% vs prior</span>`
+                : '<span class="mat-delta flat">0.0% flat</span>';
+
+          return `
       <div class="mat-row">
-        <div><div style="font-weight:700;">${esc(m.material)}</div><div class="u">${esc(m.unit)} · updated ${timeLabel(m.recorded_at)}</div></div>
-        <div class="p">${ngn(m.price_ngn)}</div>
-      </div>`).join('') || '<div class="dash-note" style="margin-top:0;">No pricing recorded yet.</div>';
+        <div>
+          <div style="font-weight:700;">${esc(m.material)}</div>
+          <div class="mat-pills">
+            ${m.category ? `<span class="mat-pill">${esc(m.category)}</span>` : ''}
+            <span class="mat-pill region">${esc(m.region || 'Lagos')}</span>
+            ${m.source_notes ? `<span style="font-size:11px; color:#64748b;">Source: ${esc(m.source_notes)}</span>` : ''}
+          </div>
+          <div class="u">${esc(m.unit)} · updated ${timeLabel(m.recorded_at)}</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="p">${ngn(m.price_ngn)}</div>
+          ${deltaHtml}
+        </div>
+      </div>`;
+        }).join('') || '<div class="dash-note" style="margin-top:0;">No pricing recorded for this region yet.</div>';
       } catch (e) { wrap.innerHTML = '<div class="dash-note" style="margin-top:0;">Couldn\'t load the index right now.</div>'; }
     }
+    if ($('matRegionFilter')) $('matRegionFilter').addEventListener('change', loadMaterials);
+    if ($('matChartSelect')) $('matChartSelect').addEventListener('change', renderMaterialChart);
     $('materialRefreshBtn').addEventListener('click', loadMaterials);
 
     /* wallet */
@@ -7596,6 +8278,7 @@ async function loadMilestones() {
       $('adminWorkspace').classList.add('mobile-detail-active');
 
       $('adminEmptyPrompt').style.display = 'none';
+      if ($('adminDataOpsPane')) $('adminDataOpsPane').style.display = 'none';
       $('adminClientViewContainer').style.display = 'flex';
 
       $('adminDetailAvatar').textContent = initials(name);
@@ -7859,9 +8542,14 @@ async function loadMilestones() {
     /* ---------- URL-Aware Routing on Initial Load (MPA on SPA) ---------- */
     const initialRoute = getRouteFromPath();
     navigate(initialRoute, false);
+    window.addEventListener('beforeprint', () => {
+      const pd = $('feePrintDate');
+      if (pd) pd.textContent = 'Printed ' + new Date().toLocaleDateString('en-NG', { year: 'numeric', month: 'short', day: 'numeric' });
+    });
   </script>
   <script src="/js/deed-scanner.js?v=20261130"></script>
   <script src="/js/fee-calculator.js?v=20261130"></script>
+  <script src="/js/admin-data-tools.js?v=20261130"></script>
 </body>
 
 </html>
