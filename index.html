@@ -4,6 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>APEXXCRESTWAY — Trust Infrastructure for Land, Real Estate & Construction in Nigeria</title>
   <meta name="description"
     content="APEXXCRESTWAY is the trust and execution engine for verified land and construction deals in Nigeria — turning unverified land and volatile construction into transparent, institutional-grade assets.">
@@ -2467,6 +2470,514 @@
       background: var(--off);
     }
 
+    /* ===== PHASE 2 DEED SCANNER LIGHT UI (Zero dark blocks, zero glow, zero hover-lift, zero yellow) ===== */
+    #userView-deed .deed-scanner-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: none;
+      transform: none;
+    }
+
+    #userView-deed .deed-scanner-card:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    #userView-deed .deed-scanner-head h3 {
+      color: #0f172a;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    #userView-deed .deed-scanner-head p {
+      color: #475569;
+      font-size: 13.5px;
+      margin-top: 6px;
+      line-height: 1.55;
+    }
+
+    #userView-deed .tool-form input,
+    #userView-deed .tool-form select {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      transition: border-color .18s ease, background-color .18s ease;
+      box-shadow: none;
+    }
+
+    #userView-deed .tool-form input:focus,
+    #userView-deed .tool-form select:focus {
+      border-color: #2563eb;
+      outline: 2px solid rgba(37, 99, 235, .15);
+      outline-offset: 0;
+      box-shadow: none;
+    }
+
+    .deed-upload-group {
+      margin-top: 14px;
+    }
+
+    .deed-field-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0f172a;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .deed-dropzone {
+      border: 2px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 22px 18px;
+      background: #f8fafc;
+      color: #334155;
+      cursor: pointer;
+      transition: border-color .18s ease, background-color .18s ease;
+      box-shadow: none;
+    }
+
+    .deed-dropzone:hover,
+    .deed-dropzone.is-dragover {
+      border-color: #2563eb;
+      background: #f1f5f9;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .deed-dropzone-idle {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    .deed-dropzone-idle svg {
+      color: #2563eb;
+    }
+
+    .deed-drop-primary {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .deed-drop-secondary {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .deed-file-preview {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .deed-file-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .deed-file-meta svg {
+      color: #2563eb;
+      flex-shrink: 0;
+    }
+
+    .deed-file-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    #deed-file-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      word-break: break-all;
+    }
+
+    #deed-file-size {
+      font-size: 11.5px;
+      color: #64748b;
+      font-family: var(--mono);
+    }
+
+    .deed-clear-file-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color .15s ease, border-color .15s ease;
+    }
+
+    .deed-clear-file-btn:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    #userView-deed .deed-primary-btn {
+      background: #1d4ed8;
+      color: #ffffff;
+      border: 1px solid #1d4ed8;
+      border-radius: 8px;
+      transition: background-color .18s ease, opacity .18s ease;
+      box-shadow: none;
+    }
+
+    #userView-deed .deed-primary-btn:hover:not(:disabled) {
+      background: #1e40af;
+      transform: none;
+      box-shadow: none;
+    }
+
+    #userView-deed .deed-primary-btn:disabled {
+      opacity: .65;
+      cursor: wait;
+    }
+
+    .deed-scan-output {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      box-shadow: none;
+    }
+
+    .deed-status-loading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .deed-spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid #cbd5e1;
+      border-top-color: #1d4ed8;
+      border-radius: 50%;
+      flex-shrink: 0;
+      animation: deedSpin .75s linear infinite;
+    }
+
+    @keyframes deedSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .deed-loading-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .deed-loading-sub {
+      font-size: 12px;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    .deed-output-error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: #991b1b;
+    }
+
+    .deed-output-error-title {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .deed-output-error p {
+      font-size: 12.5px;
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    .deed-output-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .deed-output-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .deed-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    .deed-badge-sm {
+      padding: 2px 8px;
+      font-size: 10.5px;
+    }
+
+    .deed-badge-clear {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .deed-badge-review {
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+    }
+
+    .deed-badge-risk {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .deed-score-pill {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .deed-download-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: #1d4ed8;
+      text-decoration: none;
+      padding: 5px 11px;
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      background: #ffffff;
+      transition: background-color .15s ease;
+    }
+
+    .deed-download-link:hover {
+      background: #eff6ff;
+    }
+
+    .deed-summary-block {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+
+    .deed-summary-block p {
+      font-size: 12.5px;
+      color: #334155;
+      margin-top: 4px;
+      line-height: 1.55;
+    }
+
+    .deed-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: #475569;
+    }
+
+    .deed-kv-grid {
+      margin-top: 12px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 4px 14px;
+    }
+
+    .deed-kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 12.5px;
+    }
+
+    .deed-kv-row:last-child {
+      border-bottom: none;
+    }
+
+    .deed-kv-key {
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .deed-kv-val {
+      color: #0f172a;
+      font-weight: 600;
+      font-family: var(--mono);
+      font-size: 12px;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .deed-flags-panel {
+      margin-top: 12px;
+      background: #ffffff;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .deed-flags-list {
+      margin: 8px 0 0 18px;
+      color: #991b1b;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .deed-clear-panel {
+      margin-top: 12px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: #065f46;
+      font-weight: 500;
+    }
+
+    .deed-ocr-snippet {
+      margin-top: 12px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .deed-ocr-snippet pre {
+      margin-top: 6px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: #334155;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+
+    .deed-repo-section {
+      margin-top: 24px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 18px;
+    }
+
+    .deed-repo-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .deed-repo-head h4 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 15.5px;
+      color: #0f172a;
+    }
+
+    .deed-refresh-btn {
+      padding: 5px 12px;
+      height: auto;
+      font-size: 11.5px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      border-radius: 6px;
+    }
+
+    .deed-refresh-btn:hover {
+      background: #f8fafc;
+    }
+
+    .deed-cat-tag {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .deed-file-cell {
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .deed-date-cell {
+      font-size: 11.5px;
+      color: #64748b;
+    }
+
+    .deed-table-link {
+      color: #1d4ed8;
+      font-weight: 600;
+      font-size: 11.5px;
+      text-decoration: none;
+    }
+
+    .deed-table-link:hover {
+      text-decoration: underline;
+    }
+
+    .deed-table-empty {
+      text-align: center;
+      color: #64748b;
+      padding: 18px;
+      font-size: 12.5px;
+    }
+
+    .deed-table-error {
+      text-align: center;
+      color: #991b1b;
+      padding: 18px;
+      font-size: 12.5px;
+    }
+
+    #userView-deed .admin-table-wrap {
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
     /* chat */
     .dash-chat-wrap {
       display: flex;
@@ -4587,106 +5098,107 @@
         </div>
 
         <!-- DEED SCANNER -->
-        <!-- DEED SCANNER & R2 REPOSITORY -->
         <div id="userView-deed" style="display:none;">
-          <div class="dash-card">
-            <h3>AI deed document scanner</h3>
-            <p>Upload a Deed of Assignment, Certificate of Occupancy or survey plan. The scanner reads the document and
-              flags forged signatures, invalid dates and registration numbers that don't match the registry.</p>
-            <div class="tool-pending" data-pending="COMING SOON — DOCUMENT OCR NOT YET CONNECTED">
-              <div class="tool-pending-content">
-                <div class="tool-form two">
-                  <div><label>Document type</label><select id="deedType">
-                      <option value="deed_of_assignment">Deed of Assignment</option>
-                      <option value="c_of_o">Certificate of Occupancy</option>
-                      <option value="survey_plan">Survey plan</option>
-                    </select></div>
-                  <div><label>Registration number</label><input type="text" id="deedReg" placeholder="e.g. 42/42/2451">
-                  </div>
-                </div>
-                <label class="drop-zone" for="deedFile" id="deedDrop">Click to attach the document · PDF, JPG or
-                  PNG</label>
-                <input type="file" id="deedFile" accept=".pdf,.jpg,.jpeg,.png" style="display:none;">
-                <div class="tool-actions"><button class="btn-sm" id="deedScanBtn">Run scan</button></div>
-                <div class="result-box" id="deedResult"></div>
-                <h3>Document Repository & Deed Verification Pipeline</h3>
-                <p>Securely upload Deeds of Assignment, Certificates of Occupancy (C of O), and Survey Plans to
-                  Cloudflare R2 storage for forensic verification against Lands Bureau registration standards.</p>
-                <div class="tool-form two">
-                  <div>
-                    <label>Document Category</label>
-                    <select id="deedType">
-                      <option value="deed_of_assignment">Deed of Assignment</option>
-                      <option value="cofo">Certificate of Occupancy (C of O)</option>
-                      <option value="survey_plan">Registered Cadastral Survey Plan</option>
-                      <option value="gazette">Government Gazette / Excision Record</option>
-                      <option value="court_judgement">High Court Title Judgment</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label>Statutory Registration / Plan Number</label>
-                    <input type="text" id="deedReg" placeholder="e.g. 42/42/2451 or LA/2024/0981">
-                  </div>
-                </div>
-                <div class="dash-note">We don't yet have a document-reading pipeline connected, so running this today
-                  would only check that a registration number is formatted correctly — not whether the document is
-                  genuine. We'd rather show you that plainly than return a result that looks like real verification and
-                  isn't.</div>
-                <div class="tool-form" style="margin-top:10px;">
-                  <div>
-                    <label>Property / Title Reference Notes (Optional)</label>
-                    <input type="text" id="deedNotes"
-                      placeholder="e.g. Plot 14 Block B, Sapphire Gardens Scheme, Ibeju-Lekki">
-                  </div>
-                </div>
-                <label class="drop-zone" for="deedFile" id="deedDrop">
-                  <svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="1.8" style="margin:0 auto 8px; display:block; color:#C5A880;">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="17 8 12 3 7 8" />
-                    <line x1="12" y1="3" x2="12" y2="15" />
-                  </svg>
-                  <span id="deedDropText">Click to attach document or drag and drop · PDF, PNG, JPG (Up to 15MB)</span>
-                </label>
-                <input type="file" id="deedFile" accept=".pdf,.jpg,.jpeg,.png" style="display:none;">
-                <div class="tool-actions">
-                  <button class="btn-sm" id="deedScanBtn">Upload & Verify Document</button>
-                </div>
-                <div class="result-box" id="deedResult"></div>
-                <div class="dash-note">Uploaded records are cryptographically stored on Cloudflare R2 object storage and
-                  indexed for official title searches and escrow release validation.</div>
+          <div class="dash-card deed-scanner-card">
+            <div class="deed-scanner-head">
+              <h3>AI Deed Document Scanner</h3>
+              <p>Upload a Deed of Assignment, Certificate of Occupancy, Survey Plan, Governor's Consent, or Excision / Gazette for Cloudflare R2 archival and verification against Nigerian Lands Bureau standards.</p>
+            </div>
 
-                <div style="margin-top:24px; border-top:1px solid var(--line); padding-top:18px;">
-                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                    <h4 style="margin:0; font-family:var(--serif); font-size:15px; color:#0A192F;">Your Stored
-                      Verification Documents</h4>
-                    <button class="btn-sm ghost" id="deedRefreshListBtn"
-                      style="padding:4px 10px; font-size:11px;">Refresh List</button>
+            <form id="deed-scanner-form" class="deed-scanner-form" novalidate>
+              <div class="tool-form two">
+                <div>
+                  <label for="deed-category">Document Category</label>
+                  <select id="deed-category" name="category">
+                    <option value="Deed of Assignment">Deed of Assignment</option>
+                    <option value="Certificate of Occupancy (C of O)">Certificate of Occupancy (C of O)</option>
+                    <option value="Survey Plan">Survey Plan</option>
+                    <option value="Governor's Consent">Governor's Consent</option>
+                    <option value="Excision / Gazette">Excision / Gazette</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="deed-reg-number">Statutory Registration / Plan Number</label>
+                  <input type="text" id="deed-reg-number" name="registrationNumber"
+                    placeholder="e.g. 45/45/2024A or LA/2024/0981" autocomplete="off">
+                </div>
+              </div>
+
+              <div class="tool-form">
+                <div>
+                  <label for="deed-notes">Property / Title Reference Notes (Optional)</label>
+                  <input type="text" id="deed-notes" name="notes"
+                    placeholder="e.g. Plot 14 Block B, Sapphire Gardens Scheme" autocomplete="off">
+                </div>
+              </div>
+
+              <div class="deed-upload-group">
+                <label class="deed-field-label" for="deed-file-input">Upload Deed Document</label>
+                <div class="deed-dropzone" id="deed-dropzone" tabindex="0" role="button"
+                  aria-label="Upload deed document (PDF, JPG, JPEG, or PNG up to 15 MB)">
+                  <input type="file" id="deed-file-input" name="file" accept=".pdf,.jpg,.jpeg,.png" style="display:none;">
+                  <div class="deed-dropzone-idle" id="deed-dropzone-idle">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="17 8 12 3 7 8" />
+                      <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                    <span class="deed-drop-primary">Click to select document or drag and drop</span>
+                    <span class="deed-drop-secondary">Accepted formats: PDF, JPG, JPEG, PNG · Maximum size 15 MB</span>
                   </div>
-                  <div class="admin-table-wrap">
-                    <table class="admin-table" id="deedTable">
-                      <thead>
-                        <tr>
-                          <th>Type</th>
-                          <th>File Name</th>
-                          <th>Reg Number</th>
-                          <th>Verdict</th>
-                          <th>Risk Score</th>
-                          <th>Date</th>
-                          <th>Action</th>
-                        </tr>
-                      </thead>
-                      <tbody id="deedTableBody">
-                        <tr>
-                          <td colspan="7" style="text-align:center; color:rgba(10,25,47,.4); padding:16px;">Loading
-                            documents...</td>
-                        </tr>
-                      </tbody>
-                    </table>
+                  <div class="deed-file-preview" id="deed-file-preview" style="display:none;">
+                    <div class="deed-file-meta">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                      </svg>
+                      <div class="deed-file-text">
+                        <span id="deed-file-name"></span>
+                        <span id="deed-file-size"></span>
+                      </div>
+                    </div>
+                    <button type="button" class="deed-clear-file-btn" id="deed-clear-file-btn">Remove file</button>
                   </div>
                 </div>
               </div>
+
+              <div class="tool-actions">
+                <button type="button" class="btn-sm deed-primary-btn" id="run-deed-scan-btn">Verify &amp; Scan Document</button>
+              </div>
+            </form>
+
+            <div id="deed-scan-output" class="deed-scan-output" style="display:none;" aria-live="polite"></div>
+
+            <div class="deed-repo-section">
+              <div class="deed-repo-head">
+                <h4>Your Stored Verification Documents</h4>
+                <button type="button" class="btn-sm ghost deed-refresh-btn" id="deedRefreshListBtn">Refresh List</button>
+              </div>
+              <div class="admin-table-wrap">
+                <table class="admin-table" id="deedTable">
+                  <thead>
+                    <tr>
+                      <th>Category</th>
+                      <th>File Name</th>
+                      <th>Reg Number</th>
+                      <th>Verdict</th>
+                      <th>Risk Score</th>
+                      <th>Date</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="deedTableBody">
+                    <tr>
+                      <td colspan="7" class="deed-table-empty">Loading documents...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
+          </div>
+        </div>
 
             <!-- GIS & CADASTRAL PROJECTION ENGINE (Tool 2) -->
             <div id="userView-gis" style="display:none;">
@@ -5878,7 +6390,7 @@
       if (view === 'materials') loadMaterials();
       if (view === 'build') loadMilestones();
       if (view === 'wallet') loadWalletHistory();
-      if (view === 'deed') loadUserDocuments();
+      if (view === 'deed' && typeof window.loadUserDocuments === 'function') window.loadUserDocuments();
     }
     document.querySelectorAll('.side-link[data-view]').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
 
@@ -5938,111 +6450,7 @@
       } catch (e) { showError(box, 'Search is unavailable right now.'); }
     });
 
-    /* deed scanner */
-    /* ================= TOOL 1: R2 DEED SCANNER & REPOSITORY ================= */
-    async function loadUserDocuments() {
-      const tbody = $('deedTableBody');
-      if (!tbody) return;
-      try {
-        const res = await api('/api/documents');
-        if (res.status === 'success' && res.documents && res.documents.length) {
-          tbody.innerHTML = res.documents.map(d => {
-            const cls = d.verdict === 'clear' ? 'v-clear' : d.verdict === 'review' ? 'v-review' : 'v-risk';
-            const lbl = d.verdict === 'clear' ? 'Verified' : d.verdict === 'review' ? 'Review' : 'High Risk';
-            const dlBtn = d.r2Key ? `<a href="${API_BASE}/api/documents/download?key=${encodeURIComponent(d.r2Key)}" target="_blank" class="admin-top-btn" style="padding:3px 8px; font-size:11px; display:inline-flex; border-color:var(--line); color:var(--ink);">Download</a>` : '—';
-            return `<tr>
-          <td><span class="admin-role-tag">${esc(d.docType.replace(/_/g, ' '))}</span></td>
-          <td style="font-weight:600;">${esc(d.fileName || 'document.pdf')}</td>
-          <td>${esc(d.regNumber || '—')}</td>
-          <td><span class="verdict ${cls}" style="font-size:10px; padding:2px 8px;">${lbl}</span></td>
-          <td><b>${d.riskScore ?? 0}</b>/100</td>
-          <td style="font-size:11px;">${new Date(d.createdAt).toLocaleDateString()}</td>
-          <td>${dlBtn}</td>
-        </tr>`;
-          }).join('');
-        } else {
-          tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:rgba(10,25,47,.45); padding:16px;">No documents uploaded yet. Attach your deed or survey plan above.</td></tr>';
-        }
-      } catch (e) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#dc2626; padding:16px;">Could not load document repository.</td></tr>';
-      }
-    }
-
-    if ($('deedRefreshListBtn')) {
-      $('deedRefreshListBtn').addEventListener('click', loadUserDocuments);
-    }
-
-    $('deedFile').addEventListener('change', e => {
-      const f = e.target.files[0];
-      $('deedDrop').textContent = f ? `Attached: ${f.name}` : 'Click to attach the document · PDF, JPG or PNG';
-      if ($('deedDropText')) {
-        $('deedDropText').textContent = f ? `Selected: ${f.name} (${(f.size / 1024).toFixed(1)} KB)` : 'Click to attach document or drag and drop · PDF, PNG, JPG (Up to 15MB)';
-      }
-    });
-
-    $('deedScanBtn').addEventListener('click', async () => {
-      const u = session.get();
-      const box = $('deedResult');
-      const file = $('deedFile').files[0];
-      const docType = $('deedType').value;
-      const regNumber = $('deedReg').value.trim();
-      const notes = $('deedNotes') ? $('deedNotes').value.trim() : '';
-
-      box.className = 'result-box show';
-      box.innerHTML = 'Uploading file to Cloudflare R2 & executing forensic analysis…';
-
-      try {
-        let d;
-        if (file) {
-          const formData = new FormData();
-          formData.append('file', file);
-          formData.append('docType', docType);
-          formData.append('regNumber', regNumber);
-          formData.append('notes', notes);
-          if (u) formData.append('email', u.email || u.gmail);
-
-          const resp = await fetch(`${API_BASE}/api/documents/upload`, {
-            method: 'POST',
-            credentials: 'include',
-            body: formData
-          });
-          d = await resp.json();
-        } else {
-          d = await api('/api/tools/deed-scan', {
-            method: 'POST',
-            body: {
-              email: u ? (u.email || u.gmail) : '',
-              docType,
-              regNumber,
-              fileName: 'manual_verification.pdf'
-            }
-          });
-        }
-
-        if (d.status !== 'success') return showError(box, d.message || 'Verification failed.');
-
-        const cls = d.verdict === 'clear' ? 'v-clear' : d.verdict === 'review' ? 'v-review' : 'v-risk';
-        const label = d.verdict === 'clear' ? 'Forensic Title Clear' : d.verdict === 'review' ? 'Manual Registry Review Required' : 'High Risk / Unmatched Syntax';
-        const r2Notice = d.r2Key ? `<div class="kv-row" style="margin-top:8px;"><span class="k">Cloudflare R2 Storage Key</span><span class="v" style="font-family:var(--mono); font-size:11px;">${esc(d.r2Key)}</span></div>` : '';
-        const engineNotice = d.aiEngine ? `<div class="kv-row"><span class="k">Analysis Engine</span><span class="v" style="font-weight:600; color:var(--blue);">${esc(d.aiEngine)}</span></div>` : '';
-        const flagsHtml = d.flags && d.flags.length
-          ? `<ul class="flag-list">${d.flags.map(f => `<li>${esc(f)}</li>`).join('')}</ul>`
-          : '<p style="margin-top:10px; font-size:12.5px; color:#065f46;">All standard statutory metadata fields confirmed. Document safely committed to trust storage.</p>';
-
-        box.innerHTML = `
-          <span class="verdict ${cls}">${label} · Risk Score ${d.riskScore}/100</span>
-          <div class="kv-row" style="margin-top:12px;"><span class="k">Registration Number</span><span class="v">${esc(d.regNumber || 'Not provided')}</span></div>
-          <div class="kv-row"><span class="k">Document Type</span><span class="v">${esc(d.docType)}</span></div>
-          ${engineNotice}
-          ${r2Notice}
-          ${flagsHtml}
-        `;
-
-        loadUserDocuments();
-      } catch (e) {
-        showError(box, 'Could not complete upload to R2 storage. Check network and try again.');
-      }
-    });
+    /* Tool 1 (AI Deed Document Scanner) moved cleanly to /js/deed-scanner.js */
 
 /* ================= TOOL 2: MINNA DATUM <-> WGS-84 GIS ENGINE ================= */
 let gisMode = 'cadastral';
@@ -7017,6 +7425,7 @@ async function loadMilestones() {
     const initialRoute = getRouteFromPath();
     navigate(initialRoute, false);
   </script>
+  <script src="/js/deed-scanner.js?v=20261130"></script>
 </body>
 
 </html>
