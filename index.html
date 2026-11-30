@@ -6081,6 +6081,39 @@
             <div class="dash-note">Field intelligence compiled from verified community monitoring, SURCON cadastral
               boundary conflict records, and Alausa & AGIS judicial litigation audits.</div>
           </div>
+
+          <div class="dash-card" id="omoReportCard">
+            <h3>Custom Area Inspection Request &amp; Field Incident Report</h3>
+            <p>Need a compliance desk verification for an unmapped area, or observed double-sale claims, youth levy
+              extortion, or disputed litigation facts? Submit a structured request below.</p>
+            <div class="tool-form two">
+              <div>
+                <label for="omoReportArea">Corridor / Community Area</label>
+                <input type="text" id="omoReportArea" placeholder="e.g. Ibeju-Lekki, Sangotedo, Guzape...">
+              </div>
+              <div>
+                <label for="omoReportType">Request / Incident Type</label>
+                <select id="omoReportType">
+                  <option value="custom_inspection">Custom Area Inspection Request (Compliance Desk)</option>
+                  <option value="extortion">Youth / Omonile Levy Demand (Extortion)</option>
+                  <option value="double_allocation">Suspected Double Allocation / Overlapping Sale</option>
+                  <option value="boundary_encroachment">Boundary Encroachment / Customary Dispute</option>
+                  <option value="harassment">Site Work Disruption / Harassment</option>
+                </select>
+              </div>
+            </div>
+            <div class="tool-form" style="margin-top:12px;">
+              <div>
+                <label for="omoReportDesc">Factual Details, Location &amp; Reference</label>
+                <textarea id="omoReportDesc" rows="3"
+                  placeholder="Include community/town, LGA/state, scheme or plot reference, and verifiable details (avoid unverified personal allegations)..."></textarea>
+              </div>
+            </div>
+            <div class="tool-actions" style="margin-top:14px;">
+              <button type="button" class="btn-sm" id="omoReportBtn">Submit to Compliance Desk</button>
+            </div>
+            <div id="omoReportMsg" style="margin-top:10px;"></div>
+          </div>
         </div>
 
         <!-- STATUTORY & 3-SECTOR FCT FEE CALCULATORS (Tool 4) -->
@@ -6162,36 +6195,6 @@
                   </select>
                 </div>
               </div>
-              <div class="dash-card" style="margin-top:16px;">
-                <h3>Report Field Incident or Challenge Area Data</h3>
-                <p>Observed double-sale claims, youth levy extortion, site disruption, or disputed litigation facts?
-                  Submit a structured report for compliance desk review.</p>
-                <div class="tool-form two">
-                  <div>
-                    <label>Corridor / Community Area</label>
-                    <input type="text" id="omoReportArea" placeholder="e.g. Ibeju-Lekki, Sangotedo, Guzape...">
-                  </div>
-                  <div>
-                    <label>Incident / Challenge Type</label>
-                    <select id="omoReportType">
-                      <option value="extortion">Youth / Omonile Levy Demand (Extortion)</option>
-                      <option value="double_allocation">Suspected Double Allocation / Overlapping Sale</option>
-                      <option value="boundary_encroachment">Boundary Encroachment / Customary Dispute</option>
-                      <option value="harassment">Site Work Disruption / Harassment</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="tool-form" style="margin-top:12px;">
-                  <div>
-                    <label for="omoReportDesc">Factual Details &amp; Reference</label>
-                    <textarea id="omoReportDesc" rows="3" placeholder="Include scheme/plot reference, approximate date observed, and verifiable details (avoid unverified personal allegations)..."></textarea>
-                  </div>
-                </div>
-                <div class="tool-actions" style="margin-top:14px;">
-                  <button type="button" class="btn-sm" id="omoReportBtn">Submit Field Report</button>
-                </div>
-                <div id="omoReportMsg" style="margin-top:10px;"></div>
-              </div>
             </div>
 
             <!-- TAB 3: ESCROW CONSTRUCTION (FCT) -->
@@ -6221,13 +6224,6 @@
                   <label>Projected Project Profit (₦ for CIT)</label>
                   <input type="text" id="feeConProfit" inputmode="numeric" value="30,000,000">
                 </div>
-                <div class="fee-print-brand">
-                  <div>
-                    <strong>APEXXCRESTWAY</strong>
-                    <span>Statutory &amp; Transaction Fee Estimate</span>
-                  </div>
-                  <span id="feePrintDate"></span>
-                </div>
                 <div>
                   <label>Rate Scenario</label>
                   <select id="feeConScenario">
@@ -6249,11 +6245,11 @@
                 <div>
                   <label>State Jurisdiction</label>
                   <select id="feeLegacyState">
-                    <option value="Lagos" selected>Lagos State</option>
-                    <option value="Abuja">FCT Abuja (Legacy)</option>
-                    <option value="Ogun">Ogun State</option>
-                    <option value="Rivers">Rivers State</option>
-                    <option value="Oyo">Oyo State</option>
+                    <option value="Lagos" selected>Lagos State (Using FCT Abuja Baseline)</option>
+                    <option value="Abuja">FCT Abuja (Planning Baseline)</option>
+                    <option value="Ogun">Ogun State (Using FCT Abuja Baseline)</option>
+                    <option value="Rivers">Rivers State (Using FCT Abuja Baseline)</option>
+                    <option value="Oyo">Oyo State (Using FCT Abuja Baseline)</option>
                   </select>
                 </div>
                 <div>
@@ -6271,9 +6267,17 @@
               <button type="button" class="btn-sm" id="feeBtn"
                 style="background:#1d4ed8; color:#fff; border:none;">Calculate Sector Fee Schedule</button>
             </div>
+            <div class="fee-print-brand">
+              <div>
+                <strong>APEXXCRESTWAY</strong>
+                <span>Statutory &amp; Transaction Fee Planning Baseline</span>
+              </div>
+              <span id="feePrintDate"></span>
+            </div>
             <div class="result-box" id="feeResult"></div>
-            <div class="dash-note">FCT sector figures are planning estimates referencing AGIS, FCDA, FCTA, and Nigeria
-              Tax Act 2025 / NRS schedules. Confirm current official schedules before quoting a client.</div>
+            <div class="dash-note">Planning Baseline (Subject to AGIS / FCDA billing assessment). FCT sector figures
+              reference AGIS, FCDA, FCTA, and Nigeria Tax Act 2025 / NRS schedules; other states currently inherit the
+              FCT Abuja baseline until state-specific schedules are verified.</div>
           </div>
         </div>
 
@@ -7828,8 +7832,31 @@
       try {
         const d = await api(`/api/tools/omonile-risk?area=${encodeURIComponent(area)}`);
         if (d.status !== 'success') {
-          box.innerHTML = `<p style="font-size:12.5px; color:rgba(8,24,48,.65);">No verified field dossier on file for "${esc(area)}" yet. Raise a field verification request with the desk in chat or submit an observation below.</p>`;
-          if ($('omoReportArea') && !$('omoReportArea').value.trim()) $('omoReportArea').value = area;
+          box.innerHTML = `
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div style="font-size:13.5px; font-weight:800; color:var(--ink);">Unmapped Area: "${esc(area)}"</div>
+              <p style="font-size:12.5px; color:rgba(8,24,48,.7); line-height:1.5;">No verified field dossier is on file for this area yet. To avoid guesswork or inaccurate risk ratings, please submit a custom inspection request to our compliance desk.</p>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button type="button" class="btn-sm" id="omoRouteInspectionBtn">Submit Custom Inspection Request</button>
+                <button type="button" class="btn-sm ghost" id="omoRouteChatBtn">Open Compliance Desk Chat</button>
+              </div>
+            </div>`;
+          if ($('omoReportArea')) $('omoReportArea').value = area;
+          if ($('omoReportType')) $('omoReportType').value = 'custom_inspection';
+          const routeBtn = $('omoRouteInspectionBtn');
+          if (routeBtn) {
+            routeBtn.addEventListener('click', () => {
+              if ($('omoReportArea')) $('omoReportArea').value = area;
+              if ($('omoReportType')) $('omoReportType').value = 'custom_inspection';
+              const card = $('omoReportCard');
+              if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              setTimeout(() => { if ($('omoReportDesc')) $('omoReportDesc').focus(); }, 250);
+            });
+          }
+          const chatBtn = $('omoRouteChatBtn');
+          if (chatBtn) {
+            chatBtn.addEventListener('click', () => switchView('chat'));
+          }
           return;
         }
         const badge = r => `<span class="verdict ${r === 'low' ? 'v-clear' : r === 'medium' ? 'v-review' : 'v-risk'}" style="font-size:10.5px; padding:4px 10px;">${(r || '—').toUpperCase()}</span>`;
@@ -7879,7 +7906,7 @@
           if (msgBox) msgBox.innerHTML = '<div class="msg-box msg-err">Field reporting service is temporarily unreachable.</div>';
         } finally {
           btn.disabled = false;
-          btn.textContent = 'Submit Field Report';
+          btn.textContent = 'Submit to Compliance Desk';
         }
       });
     }
