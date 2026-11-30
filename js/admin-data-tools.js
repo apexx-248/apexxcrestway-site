@@ -1,0 +1,479 @@
+/**
+ * APEXXCRESTWAY — Phase 2 Admin Data Tools Workspace
+ * Provides staff editors for:
+ *  - Tool 4: FCT Sector Fee Items (sector_fee_items) & State Fee Schedules
+ *  - Tool 7: Supply Chain Materials Price Logging (material_prices)
+ *  - Tool 3: Area Risk Profiles & Incident / Disputed Claims Moderation
+ */
+(() => {
+  'use strict';
+
+  const API_ORIGIN = (typeof API_BASE !== 'undefined' && API_BASE)
+    ? API_BASE
+    : 'https://apexxcrestway-api.apexxcrestway.workers.dev';
+
+  const byId = (id) => document.getElementById(id);
+
+  function escHtml(v) {
+    return (v ?? '').toString()
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function ngnFmt(n) {
+    return '₦' + Math.round(Number(n || 0)).toLocaleString('en-NG');
+  }
+
+  function todayIsoDate() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  async function adminApi(path, opts = {}) {
+    const res = await fetch(API_ORIGIN + path, {
+      method: opts.method || 'GET',
+      credentials: 'include',
+      cache: 'no-store',
+      headers: opts.body ? { 'Content-Type': 'application/json' } : {},
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    });
+    return res.json();
+  }
+
+  function openDataOpsWorkspace(initialTab = 'fees') {
+    const emptyPrompt = byId('adminEmptyPrompt');
+    const clientView = byId('adminClientViewContainer');
+    const dataOpsPane = byId('adminDataOpsPane');
+    const detailPane = byId('adminActiveClientPane');
+    const workspace = byId('adminWorkspace');
+
+    if (emptyPrompt) emptyPrompt.style.display = 'none';
+    if (clientView) clientView.style.display = 'none';
+    if (dataOpsPane) dataOpsPane.style.display = 'flex';
+    if (detailPane) detailPane.style.display = 'flex';
+    if (workspace) workspace.classList.add('mobile-detail-open');
+
+    const dropdown = byId('adminSystemDropdown');
+    if (dropdown) dropdown.style.display = 'none';
+
+    switchDataOpsTab(initialTab);
+  }
+
+  function closeDataOpsWorkspace() {
+    const dataOpsPane = byId('adminDataOpsPane');
+    const emptyPrompt = byId('adminEmptyPrompt');
+    if (dataOpsPane) dataOpsPane.style.display = 'none';
+    if (emptyPrompt && (!byId('adminClientViewContainer') || byId('adminClientViewContainer').style.display === 'none')) {
+      emptyPrompt.style.display = 'flex';
+    }
+    const workspace = byId('adminWorkspace');
+    if (workspace && window.innerWidth <= 900) {
+      workspace.classList.remove('mobile-detail-open');
+    }
+  }
+
+  function switchDataOpsTab(tab) {
+    document.querySelectorAll('.admin-ops-tab-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.opsTab === tab);
+    });
+    ['fees', 'materials', 'omonile'].forEach((t) => {
+      const el = byId(`adminOpsTab-${t}`);
+      if (el) el.style.display = t === tab ? 'block' : 'none';
+    });
+    if (tab === 'fees') loadAdminFeeItems();
+    if (tab === 'materials') loadAdminMaterialsList();
+    if (tab === 'omonile') loadAdminOmonileData();
+  }
+
+  // ==================== TOOL 4: ADMIN FEE RATE EDITOR ====================
+  async function loadAdminFeeItems() {
+    const wrap = byId('adminFeeItemsTableWrap');
+    const stateWrap = byId('adminStateFeeTableWrap');
+    const sector = byId('adminFeeSectorSelect')?.value || 'land';
+    if (!wrap) return;
+    wrap.innerHTML = '<div class="admin-empty-state">Loading fee schedule lines...</div>';
+
+    try {
+      const [secRes, stateRes] = await Promise.all([
+        adminApi(`/api/calculator/sector-items?state=FCT&sector=${encodeURIComponent(sector)}`),
+        adminApi('/api/calculator/rates')
+      ]);
+
+      const items = secRes.items || [];
+      wrap.innerHTML = items.length ? `
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Fee Item</th>
+              <th>Basis</th>
+              <th>Min Rate</th>
+              <th>Default Rate</th>
+              <th>Max Rate</th>
+              <th>Include</th>
+              <th>Last Verified</th>
+              <th>Save</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${items.map((it) => `
+              <tr data-fee-id="${it.id}">
+                <td><strong>${escHtml(it.item_code)}</strong></td>
+                <td style="min-width:180px;">
+                  <div style="font-weight:600;">${escHtml(it.fee_item)}</div>
+                  <div style="font-size:10.5px; color:#64748b;">${escHtml(it.payer)} · ${escHtml(it.fee_group)}</div>
+                </td>
+                <td>${escHtml(it.basis)}</td>
+                <td><input type="number" step="any" class="adm-in-min" value="${it.min_rate}" style="width:76px; padding:4px 6px; border:1px solid #cbd5e1; border-radius:4px;"></td>
+                <td><input type="number" step="any" class="adm-in-def" value="${it.default_rate}" style="width:76px; padding:4px 6px; border:1px solid #cbd5e1; border-radius:4px;"></td>
+                <td><input type="number" step="any" class="adm-in-max" value="${it.max_rate}" style="width:76px; padding:4px 6px; border:1px solid #cbd5e1; border-radius:4px;"></td>
+                <td style="text-align:center;"><input type="checkbox" class="adm-in-inc" ${it.include_default ? 'checked' : ''}></td>
+                <td style="min-width:140px;">
+                  <div style="display:flex; gap:4px; align-items:center;">
+                    <input type="date" class="adm-in-ver" value="${escHtml(it.last_verified || '')}" style="width:112px; padding:3px 5px; border:1px solid #cbd5e1; border-radius:4px; font-size:11px;">
+                    <button type="button" class="adm-stamp-today admin-top-btn" style="padding:3px 6px; font-size:10px; border-color:#cbd5e1; color:#334155;">Today</button>
+                  </div>
+                </td>
+                <td>
+                  <button type="button" class="adm-save-sector-fee admin-top-btn" style="padding:4px 10px; font-size:11px; border-color:#1d4ed8; color:#1d4ed8;">Save</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      ` : '<div class="admin-empty-state">No fee items loaded.</div>';
+
+      wrap.querySelectorAll('.adm-stamp-today').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const tr = e.target.closest('tr');
+          const verInput = tr.querySelector('.adm-in-ver');
+          if (verInput) verInput.value = todayIsoDate();
+        });
+      });
+
+      wrap.querySelectorAll('.adm-save-sector-fee').forEach((btn) => {
+        btn.addEventListener('click', async (e) => {
+          const tr = e.target.closest('tr');
+          const id = parseInt(tr.dataset.feeId, 10);
+          const orig = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = '...';
+          try {
+            const resp = await adminApi('/api/admin/calculator/sector-item', {
+              method: 'POST',
+              body: {
+                id,
+                minRate: parseFloat(tr.querySelector('.adm-in-min').value),
+                defaultRate: parseFloat(tr.querySelector('.adm-in-def').value),
+                maxRate: parseFloat(tr.querySelector('.adm-in-max').value),
+                includeDefault: tr.querySelector('.adm-in-inc').checked,
+                lastVerified: tr.querySelector('.adm-in-ver').value
+              }
+            });
+            btn.textContent = resp.status === 'success' ? 'Saved' : 'Error';
+            setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 1600);
+          } catch (_) {
+            btn.textContent = 'Error';
+            setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 1600);
+          }
+        });
+      });
+
+      if (stateWrap) {
+        const rates = stateRes.rates || [];
+        stateWrap.innerHTML = rates.length ? `
+          <table class="admin-table">
+            <thead>
+              <tr><th>State</th><th>Agency %</th><th>Legal %</th><th>Survey (₦)</th><th>Stamp %</th><th>Consent %</th><th>CGT %</th><th>Effective</th><th>Save</th></tr>
+            </thead>
+            <tbody>
+              ${rates.map((r) => `
+                <tr data-state-name="${escHtml(r.state)}">
+                  <td><strong>${escHtml(r.state)}</strong></td>
+                  <td><input type="number" step="0.1" class="st-agency" value="${r.agency_fee_pct}" style="width:58px; padding:3px; border:1px solid #cbd5e1; border-radius:4px;"></td>
+                  <td><input type="number" step="0.1" class="st-legal" value="${r.legal_fee_pct}" style="width:58px; padding:3px; border:1px solid #cbd5e1; border-radius:4px;"></td>
+                  <td><input type="number" step="1000" class="st-survey" value="${r.survey_fee_ngn}" style="width:88px; padding:3px; border:1px solid #cbd5e1; border-radius:4px;"></td>
+                  <td><input type="number" step="0.1" class="st-stamp" value="${r.stamp_duty_pct}" style="width:58px; padding:3px; border:1px solid #cbd5e1; border-radius:4px;"></td>
+                  <td><input type="number" step="0.1" class="st-consent" value="${r.consent_fee_pct}" style="width:58px; padding:3px; border:1px solid #cbd5e1; border-radius:4px;"></td>
+                  <td><input type="number" step="0.1" class="st-cgt" value="${r.capital_gains_pct}" style="width:58px; padding:3px; border:1px solid #cbd5e1; border-radius:4px;"></td>
+                  <td style="font-size:11px;">${escHtml((r.effective_date || '').slice(0, 10))}</td>
+                  <td><button type="button" class="st-save-btn admin-top-btn" style="padding:3px 9px; font-size:11px; border-color:#1d4ed8; color:#1d4ed8;">Save</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        ` : '<div class="admin-empty-state">No state schedules found.</div>';
+
+        stateWrap.querySelectorAll('.st-save-btn').forEach((btn) => {
+          btn.addEventListener('click', async (e) => {
+            const tr = e.target.closest('tr');
+            btn.disabled = true;
+            btn.textContent = '...';
+            try {
+              const resp = await adminApi('/api/admin/calculator/state-schedule', {
+                method: 'POST',
+                body: {
+                  state: tr.dataset.stateName,
+                  agencyPct: parseFloat(tr.querySelector('.st-agency').value),
+                  legalPct: parseFloat(tr.querySelector('.st-legal').value),
+                  surveyNgn: parseFloat(tr.querySelector('.st-survey').value),
+                  stampPct: parseFloat(tr.querySelector('.st-stamp').value),
+                  consentPct: parseFloat(tr.querySelector('.st-consent').value),
+                  cgtPct: parseFloat(tr.querySelector('.st-cgt').value)
+                }
+              });
+              btn.textContent = resp.status === 'success' ? 'Saved' : 'Error';
+              setTimeout(() => { btn.textContent = 'Save'; btn.disabled = false; }, 1600);
+            } catch (_) {
+              btn.textContent = 'Save';
+              btn.disabled = false;
+            }
+          });
+        });
+      }
+    } catch (_) {
+      wrap.innerHTML = '<div class="admin-empty-state">Unable to load fee schedules.</div>';
+    }
+  }
+
+  // ==================== TOOL 7: ADMIN MATERIALS PRICE ENTRY ====================
+  async function loadAdminMaterialsList() {
+    const wrap = byId('adminMatListWrap');
+    if (!wrap) return;
+    wrap.innerHTML = '<div class="admin-empty-state">Loading material log...</div>';
+    try {
+      const res = await adminApi('/api/construction/materials');
+      const rows = (res.history || res.materials || []).slice().reverse().slice(0, 30);
+      wrap.innerHTML = rows.length ? `
+        <table class="admin-table">
+          <thead>
+            <tr><th>Material</th><th>Category</th><th>Region</th><th>Unit</th><th>Price (₦)</th><th>Source Notes</th><th>Logged Date</th></tr>
+          </thead>
+          <tbody>
+            ${rows.map((m) => `
+              <tr>
+                <td style="font-weight:600;">${escHtml(m.material)}</td>
+                <td><span class="admin-pill-badge badge-role">${escHtml(m.category || 'cement')}</span></td>
+                <td>${escHtml(m.region || 'Lagos')}</td>
+                <td>${escHtml(m.unit)}</td>
+                <td><strong>${ngnFmt(m.price_ngn)}</strong></td>
+                <td style="font-size:11px;">${escHtml(m.source_notes || '—')}</td>
+                <td style="font-size:11px;">${escHtml((m.recorded_at || '').slice(0, 16))}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      ` : '<div class="admin-empty-state">No material price entries yet.</div>';
+    } catch (_) {
+      wrap.innerHTML = '<div class="admin-empty-state">Unable to load material prices.</div>';
+    }
+  }
+
+  async function submitAdminMaterialPrice() {
+    const msg = byId('adminMatMsg');
+    const btn = byId('adminMatSaveBtn');
+    const material = byId('adminMatName')?.value.trim();
+    const category = byId('adminMatCat')?.value || 'cement';
+    const unit = byId('adminMatUnit')?.value.trim();
+    const priceNgn = parseFloat((byId('adminMatPrice')?.value || '').replace(/[^0-9.]/g, '')) || 0;
+    const region = byId('adminMatRegion')?.value || 'Lagos';
+    const sourceNotes = byId('adminMatSource')?.value.trim();
+
+    if (!material || !unit || priceNgn <= 0) {
+      if (msg) msg.innerHTML = '<div class="msg-box msg-err">Enter material name, unit, and valid Naira price.</div>';
+      return;
+    }
+
+    if (btn) { btn.disabled = true; btn.textContent = 'Logging...'; }
+    try {
+      const res = await adminApi('/api/construction/materials/update', {
+        method: 'POST',
+        body: { material, category, unit, priceNgn, region, sourceNotes }
+      });
+      if (res.status === 'success') {
+        if (msg) msg.innerHTML = `<div class="msg-box msg-ok">${escHtml(res.message)}</div>`;
+        if (byId('adminMatPrice')) byId('adminMatPrice').value = '';
+        await loadAdminMaterialsList();
+        if (typeof window.loadMaterials === 'function') window.loadMaterials();
+      } else {
+        if (msg) msg.innerHTML = `<div class="msg-box msg-err">${escHtml(res.message || 'Failed to log price.')}</div>`;
+      }
+    } catch (_) {
+      if (msg) msg.innerHTML = '<div class="msg-box msg-err">Network error logging price.</div>';
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = 'Log Material Price'; }
+    }
+  }
+
+  // ==================== TOOL 3: ADMIN AREA RISK & REPORT DISPUTES ====================
+  async function loadAdminOmonileData() {
+    const profilesWrap = byId('adminOmoProfilesWrap');
+    const reportsWrap = byId('adminOmoReportsWrap');
+    if (!profilesWrap || !reportsWrap) return;
+
+    try {
+      const res = await adminApi('/api/admin/omonile');
+      const profiles = res.profiles || [];
+      const reports = res.reports || [];
+
+      profilesWrap.innerHTML = profiles.length ? `
+        <table class="admin-table">
+          <thead>
+            <tr><th>Area</th><th>State / LGA</th><th>Double-Sale</th><th>Youth Risk</th><th>Reports</th><th>Updated</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            ${profiles.map((p) => `
+              <tr>
+                <td style="font-weight:700;">${escHtml(p.area)}</td>
+                <td>${escHtml(p.state || '—')}${p.lga ? ` / ${escHtml(p.lga)}` : ''}</td>
+                <td><span class="admin-pill-badge badge-status">${escHtml((p.double_sale_risk || '—').toUpperCase())}</span></td>
+                <td><span class="admin-pill-badge badge-status">${escHtml((p.youth_disruption_risk || '—').toUpperCase())}</span></td>
+                <td>${p.reports_count ?? 0}</td>
+                <td style="font-size:11px;">${escHtml((p.updated_at || '').slice(0, 10))}</td>
+                <td><button type="button" class="adm-omo-edit admin-top-btn" data-area="${escHtml(p.area)}" style="padding:3px 8px; font-size:11px; border-color:#1d4ed8; color:#1d4ed8;">Edit</button></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      ` : '<div class="admin-empty-state">No area risk profiles recorded yet.</div>';
+
+      profilesWrap.querySelectorAll('.adm-omo-edit').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = profiles.find((x) => x.area === btn.dataset.area);
+          if (!item) return;
+          if (byId('adminOmoArea')) byId('adminOmoArea').value = item.area || '';
+          if (byId('adminOmoState')) byId('adminOmoState').value = item.state || 'Lagos';
+          if (byId('adminOmoLga')) byId('adminOmoLga').value = item.lga || '';
+          if (byId('adminOmoDouble')) byId('adminOmoDouble').value = item.double_sale_risk || 'medium';
+          if (byId('adminOmoYouth')) byId('adminOmoYouth').value = item.youth_disruption_risk || 'medium';
+          if (byId('adminOmoReps')) byId('adminOmoReps').value = item.community_reps || '';
+          if (byId('adminOmoLitigation')) byId('adminOmoLitigation').value = item.litigation_history || '';
+          if (byId('adminOmoNotes')) byId('adminOmoNotes').value = item.notes || '';
+        });
+      });
+
+      reportsWrap.innerHTML = reports.length ? `
+        <table class="admin-table">
+          <thead>
+            <tr><th>ID</th><th>Area &amp; Type</th><th>Description / Reporter</th><th>Status</th><th>Moderate</th></tr>
+          </thead>
+          <tbody>
+            ${reports.map((r) => `
+              <tr data-report-id="${r.id}">
+                <td>#${r.id}</td>
+                <td>
+                  <div style="font-weight:700;">${escHtml(r.area)}</div>
+                  <div style="font-size:11px; color:#64748b;">${escHtml(r.issue_type)}</div>
+                </td>
+                <td style="max-width:260px;">
+                  <div>${escHtml(r.description)}</div>
+                  <div style="font-size:10.5px; color:#64748b; margin-top:3px;">${escHtml(r.reporter_email || 'Anonymous')} · ${escHtml((r.created_at || '').slice(0, 10))}</div>
+                </td>
+                <td><span class="admin-pill-badge badge-status">${escHtml((r.status || 'pending').toUpperCase())}</span></td>
+                <td style="display:flex; gap:4px; flex-wrap:wrap;">
+                  <button type="button" class="adm-rep-action admin-top-btn" data-st="verified" style="padding:3px 7px; font-size:10.5px; border-color:#047857; color:#047857;">Verify</button>
+                  <button type="button" class="adm-rep-action admin-top-btn" data-st="disputed" style="padding:3px 7px; font-size:10.5px; border-color:#1d4ed8; color:#1d4ed8;">Disputed</button>
+                  <button type="button" class="adm-rep-action admin-top-btn" data-st="dismissed" style="padding:3px 7px; font-size:10.5px; border-color:#dc2626; color:#dc2626;">Dismiss</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      ` : '<div class="admin-empty-state">No community incident reports or disputes submitted yet.</div>';
+
+      reportsWrap.querySelectorAll('.adm-rep-action').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const tr = btn.closest('tr');
+          const id = tr.dataset.reportId;
+          const st = btn.dataset.st;
+          btn.disabled = true;
+          try {
+            await adminApi(`/api/admin/omonile-reports/${id}/status`, {
+              method: 'POST',
+              body: { status: st }
+            });
+            await loadAdminOmonileData();
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      });
+    } catch (_) {
+      profilesWrap.innerHTML = '<div class="admin-empty-state">Unable to load area risk records.</div>';
+      reportsWrap.innerHTML = '';
+    }
+  }
+
+  async function submitAdminOmonileUpsert() {
+    const msg = byId('adminOmoMsg');
+    const btn = byId('adminOmoSaveBtn');
+    const body = {
+      area: byId('adminOmoArea')?.value.trim(),
+      state: byId('adminOmoState')?.value.trim() || 'Lagos',
+      lga: byId('adminOmoLga')?.value.trim(),
+      doubleSaleRisk: byId('adminOmoDouble')?.value || 'medium',
+      youthDisruptionRisk: byId('adminOmoYouth')?.value || 'medium',
+      communityReps: byId('adminOmoReps')?.value.trim(),
+      litigationHistory: byId('adminOmoLitigation')?.value.trim(),
+      notes: byId('adminOmoNotes')?.value.trim()
+    };
+    if (!body.area) {
+      if (msg) msg.innerHTML = '<div class="msg-box msg-err">Area name is required.</div>';
+      return;
+    }
+    if (btn) { btn.disabled = true; btn.textContent = 'Saving...'; }
+    try {
+      const res = await adminApi('/api/admin/omonile/upsert', { method: 'POST', body });
+      if (res.status === 'success') {
+        if (msg) msg.innerHTML = `<div class="msg-box msg-ok">${escHtml(res.message)}</div>`;
+        await loadAdminOmonileData();
+      } else {
+        if (msg) msg.innerHTML = `<div class="msg-box msg-err">${escHtml(res.message || 'Save failed.')}</div>`;
+      }
+    } catch (_) {
+      if (msg) msg.innerHTML = '<div class="msg-box msg-err">Network error saving profile.</div>';
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = 'Save Area Risk Profile'; }
+    }
+  }
+
+  function initAdminDataTools() {
+    const openFeesBtn = byId('adminOpenOpsFeesBtn');
+    const openMatBtn = byId('adminOpenOpsMaterialsBtn');
+    const openOmoBtn = byId('adminOpenOpsOmonileBtn');
+    const backBtn = byId('adminDataOpsBackBtn');
+
+    if (openFeesBtn) openFeesBtn.addEventListener('click', () => openDataOpsWorkspace('fees'));
+    if (openMatBtn) openMatBtn.addEventListener('click', () => openDataOpsWorkspace('materials'));
+    if (openOmoBtn) openOmoBtn.addEventListener('click', () => openDataOpsWorkspace('omonile'));
+    if (backBtn) backBtn.addEventListener('click', closeDataOpsWorkspace);
+
+    document.querySelectorAll('.admin-ops-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchDataOpsTab(btn.dataset.opsTab));
+    });
+
+    if (byId('adminFeeSectorSelect')) {
+      byId('adminFeeSectorSelect').addEventListener('change', loadAdminFeeItems);
+    }
+    if (byId('adminMatSaveBtn')) {
+      byId('adminMatSaveBtn').addEventListener('click', submitAdminMaterialPrice);
+    }
+    if (byId('adminOmoSaveBtn')) {
+      byId('adminOmoSaveBtn').addEventListener('click', submitAdminOmonileUpsert);
+    }
+  }
+
+  window.ApexxAdminDataTools = {
+    openDataOpsWorkspace,
+    closeDataOpsWorkspace,
+    switchDataOpsTab
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAdminDataTools);
+  } else {
+    initAdminDataTools();
+  }
+})();
