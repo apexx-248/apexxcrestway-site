@@ -1,0 +1,482 @@
+/**
+ * APEXXCRESTWAY — Phase 2/3 3-Sector FCT Fee Calculators & Linked Tool 6/8/10 Engine
+ * Handles Land (FCT), Real Estate Sale (FCT), Escrow Construction (FCT),
+ * Legacy Multi-State Schedules, and escrow/construction budget handoffs.
+ */
+(() => {
+  'use strict';
+
+  const API_ORIGIN = (typeof API_BASE !== 'undefined' && API_BASE)
+    ? API_BASE
+    : 'https://apexxcrestway-api.apexxcrestway.workers.dev';
+
+  const SECTOR_CALC_URL = `${API_ORIGIN}/api/calculator/sector`;
+  const LEGACY_CALC_URL = `${API_ORIGIN}/api/tools/fee-calculator`;
+  const BUDGET_SUMMARY_URL = `${API_ORIGIN}/api/construction/budget-summary`;
+  const WALLET_SCHEDULE_URL = `${API_ORIGIN}/api/wallet/fee-schedule`;
+
+  let activeSector = 'land'; // 'land' | 'real_estate' | 'escrow_construction' | 'legacy'
+  let includeOverrides = {};
+  let lastConstructionResult = null;
+  let escrowValueManuallyEdited = false;
+
+  const byId = (id) => document.getElementById(id);
+
+  function escHtml(v) {
+    return (v ?? '').toString()
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function ngnFmt(n) {
+    return '₦' + Math.round(Number(n || 0)).toLocaleString('en-NG');
+  }
+
+  function numVal(str) {
+    return parseFloat((str ?? '').toString().replace(/[^0-9.]/g, '')) || 0;
+  }
+
+  function bindNumericFormatter(inputEl, extraOnInput) {
+    if (!inputEl) return;
+    inputEl.addEventListener('input', (e) => {
+      const n = numVal(e.target.value);
+      e.target.value = n ? Math.round(n).toLocaleString('en-NG') : '';
+      if (typeof extraOnInput === 'function') extraOnInput(n);
+    });
+  }
+
+  function formatRateCell(item) {
+    if (['BUILD', 'ESCROW', 'PROFIT', 'SALE', 'LAND', 'GAIN', 'HOLD'].includes(item.basis)) {
+      return `${Math.round(item.selectedRate * 10000) / 100}%`;
+    }
+    return ngnFmt(item.selectedRate);
+  }
+
+  function renderSectorResult(data) {
+    const box = byId('feeResult');
+    if (!box) return;
+    box.className = 'result-box show';
+
+    const pctDisplay = (Math.round(data.pctOfBase * 100) / 100).toFixed(2);
+
+    const groupsHtml = (data.groups || []).map((g) => `
+      <div class="fee-summary-tile">
+        <div class="fee-tile-label">${escHtml(g.group)}</div>
+        <div class="fee-tile-val">${ngnFmt(g.amountNgn)}</div>
+        <div class="fee-tile-sub">${(Math.round(g.pctOfBase * 100) / 100).toFixed(2)}% of base</div>
+      </div>
+    `).join('');
+
+    const payersHtml = (data.whoPays || []).map((p) => `
+      <div class="fee-payer-row">
+        <span class="fee-payer-name">${escHtml(p.payer)}</span>
+        <span class="fee-payer-share">${p.sharePct.toFixed(1)}% share</span>
+        <span class="fee-payer-amt">${ngnFmt(p.amountNgn)}</span>
+      </div>
+    `).join('');
+
+    const cashFlowHtml = (data.cashFlowItems && data.cashFlowItems.length)
+      ? `<div class="fee-cashflow-card">
+           <div class="fee-section-title">Cash-Flow Items (Timing Only — Not Extra Sunk Cost)</div>
+           ${data.cashFlowItems.map((cf) => `
+             <div class="fee-kv-row">
+               <div>
+                 <div class="fee-kv-k">${escHtml(cf.item)}</div>
+                 <div class="fee-kv-sub">${escHtml(cf.rangeLabel)} · Default ${(cf.rate * 100).toFixed(1)}%</div>
+               </div>
+               <div class="fee-kv-v">${ngnFmt(cf.amountNgn)}</div>
+             </div>
+           `).join('')}
+         </div>`
+      : '';
+
+    const itemsRowsHtml = (data.items || []).map((it) => `
+      <tr class="${it.included ? '' : 'fee-row-excluded'}">
+        <td class="fee-code-cell">${escHtml(it.code)}</td>
+        <td>
+          <div class="fee-item-title">${escHtml(it.feeItem)}</div>
+          <div class="fee-item-meta">${escHtml(it.category)} · ${escHtml(it.timing)} · Paid to ${escHtml(it.paidTo)}</div>
+          ${it.notes ? `<div class="fee-item-note">${escHtml(it.notes)}</div>` : ''}
+        </td>
+        <td class="fee-mono-cell">${escHtml(it.basis)}</td>
+        <td class="fee-mono-cell">${formatRateCell(it)}</td>
+        <td><span class="fee-payer-pill">${escHtml(it.payer)}</span></td>
+        <td style="text-align:center;">
+          <input type="checkbox" class="fee-include-toggle" data-item-code="${escHtml(it.code)}" ${it.included ? 'checked' : ''} aria-label="Include ${escHtml(it.feeItem)}">
+        </td>
+        <td class="fee-amt-cell">${ngnFmt(it.selectedNgn)}</td>
+      </tr>
+    `).join('');
+
+    const escrowHandoffBtn = data.sector === 'escrow_construction'
+      ? `<div class="fee-escrow-handoff">
+           <button type="button" class="btn-sm" id="feeApplyToEscrowBtn" style="background:#1d4ed8; color:#fff; border:none;">
+             Open Construction Escrow With This Schedule
+           </button>
+           <span class="fee-handoff-hint">Transfers contract value, milestones count, and E01-E08 fee breakdown to Tool 6 (Milestone Escrow).</span>
+         </div>`
+      : '';
+
+    const notesHtml = (data.notes || []).length
+      ? `<div class="fee-notes-card">
+           <div class="fee-section-title">Verification &amp; Source Notes (${escHtml(data.state)} ${escHtml(data.sector.replace(/_/g, ' ').toUpperCase())})</div>
+           <ul>${data.notes.map((n) => `<li>${escHtml(n)}</li>`).join('')}</ul>
+         </div>`
+      : '';
+
+    box.innerHTML = `
+      <div class="fee-plan-banner">
+        <strong>Planning Estimate (${escHtml(data.state)} · ${escHtml(data.scenario)} Scenario${data.districtTier ? ` · ${escHtml(data.districtTier)} Tier ${data.tierMultiplier}x` : ''})</strong>
+        <span>Confirm every rate against official AGIS / FCDA / NRS schedules before quoting a client.</span>
+      </div>
+
+      <div class="fee-hero-total">
+        <div>
+          <div class="fee-hero-label">Total ${escHtml(data.sector.replace(/_/g, ' '))} Costs</div>
+          <div class="fee-hero-base">Base Value: ${ngnFmt(data.primaryBase)}</div>
+        </div>
+        <div class="fee-hero-right">
+          <div class="fee-hero-amount">${ngnFmt(data.totalCostNgn)}</div>
+          <div class="fee-hero-pct">${pctDisplay}% of base value</div>
+        </div>
+      </div>
+
+      <div class="fee-groups-grid">${groupsHtml}</div>
+
+      <div class="fee-split-card">
+        <div class="fee-section-title">Who Pays Breakdown</div>
+        ${payersHtml}
+      </div>
+
+      ${cashFlowHtml}
+      ${escrowHandoffBtn}
+
+      <div class="fee-schedule-wrap">
+        <div class="fee-section-title">Detailed Fee Schedule (Toggle lines to include/exclude)</div>
+        <div class="admin-table-wrap">
+          <table class="admin-table fee-schedule-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Fee Item</th>
+                <th>Basis</th>
+                <th>Rate</th>
+                <th>Payer</th>
+                <th>Include</th>
+                <th>Selected ₦</th>
+              </tr>
+            </thead>
+            <tbody>${itemsRowsHtml}</tbody>
+          </table>
+        </div>
+      </div>
+
+      ${notesHtml}
+    `;
+
+    // Attach Include? toggle listeners
+    box.querySelectorAll('.fee-include-toggle').forEach((chk) => {
+      chk.addEventListener('change', (e) => {
+        const code = e.target.dataset.itemCode;
+        includeOverrides[code] = e.target.checked;
+        runFeeCalculation();
+      });
+    });
+
+    const handoffBtn = byId('feeApplyToEscrowBtn');
+    if (handoffBtn && data.sector === 'escrow_construction') {
+      handoffBtn.addEventListener('click', () => {
+        lastConstructionResult = data;
+        applyConstructionScheduleToEscrow(data);
+      });
+    }
+  }
+
+  function applyConstructionScheduleToEscrow(data) {
+    if (byId('escrowSector')) byId('escrowSector').value = 'escrow_construction';
+    if (byId('escrowMilestonesGroup')) byId('escrowMilestonesGroup').style.display = 'grid';
+    if (byId('escrowAmount')) byId('escrowAmount').value = Math.round(data.bases.ESCROW || data.primaryBase).toLocaleString('en-NG');
+    if (byId('escrowMilestonesCount')) byId('escrowMilestonesCount').value = String(data.bases.MILE || 6);
+    if (byId('escrowPartiesKyc')) byId('escrowPartiesKyc').value = String(data.bases.PARTY || 2);
+    if (byId('escrowScenario')) byId('escrowScenario').value = (data.scenario || 'Default').toLowerCase();
+    if (typeof window.switchView === 'function') {
+      window.switchView('escrow');
+    } else {
+      const navBtn = document.querySelector('.side-link[data-view="escrow"]');
+      if (navBtn) navBtn.click();
+    }
+  }
+
+  function renderLegacyResult(d) {
+    const box = byId('feeResult');
+    if (!box) return;
+    const b = d.breakdown;
+    const row = (k, v, sub = '') => `
+      <div class="kv-row">
+        <span class="k">${k} ${sub ? `<small style="opacity:.7; font-size:11px;">(${sub})</small>` : ''}</span>
+        <span class="v">${ngnFmt(v)}</span>
+      </div>`;
+
+    box.className = 'result-box show';
+    box.innerHTML = `
+      <div style="font-size:14px; font-weight:800; color:var(--ink); margin-bottom:12px;">
+        Statutory Outlay Breakdown · ${escHtml(d.state)}
+      </div>
+      ${row('Purchase Price', d.propertyPrice)}
+      ${row('Agency & Brokerage Fee', b.agencyFee, `${b.agencyPct}% standard`)}
+      ${row('Legal Conveyance Fee', b.legalFee, `${b.legalPct}% NBA scale`)}
+      ${row('Registered Cadastral Survey', b.surveyFee, 'SURCON regulated')}
+      ${row('Statutory Stamp Duty', b.stampDuty, `${b.stampPct}% FIRS / NRS`)}
+      ${row('Governor\'s Consent / Ministerial Fee', b.governorConsentFee, `${b.consentPct}% State Lands Bureau`)}
+      ${row('Capital Gains Tax Reserve', b.capitalGainsTax, `${b.cgtPct}% CGT Act`)}
+      <div class="kv-row" style="background:#f8fafc; padding:8px 10px; border-radius:6px; margin:8px 0;">
+        <span class="k" style="font-weight:700;">Total Statutory Closing Costs</span>
+        <span class="v" style="font-weight:800; color:#1d4ed8;">${ngnFmt(b.totalHiddenFees)} (${b.feePercentageOfPrice}% of price)</span>
+      </div>
+      <div class="kv-row total" style="border-top:2px solid var(--ink); padding-top:10px; margin-top:8px;">
+        <span class="k" style="font-size:15px; font-weight:800;">Net Acquisition Outlay</span>
+        <span class="v" style="font-size:16px; font-weight:800; color:#1d4ed8;">${ngnFmt(d.grandTotal)}</span>
+      </div>
+    `;
+  }
+
+  async function runFeeCalculation() {
+    const box = byId('feeResult');
+    if (!box) return;
+
+    box.className = 'result-box show';
+    box.innerHTML = 'Calculating sector schedule...';
+
+    try {
+      if (activeSector === 'legacy') {
+        const price = numVal(byId('feeLegacyPrice')?.value);
+        const state = byId('feeLegacyState')?.value || 'Lagos';
+        const titleType = byId('feeLegacyTitle')?.value || 'governor_consent';
+        if (price <= 0) {
+          box.innerHTML = '<div class="msg-box msg-err">Enter a valid property purchase price.</div>';
+          return;
+        }
+        const r = await fetch(LEGACY_CALC_URL, {
+          method: 'POST',
+          credentials: 'include',
+          cache: 'no-store',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ priceNgn: price, state, titleType })
+        });
+        const d = await r.json();
+        if (d.status !== 'success') {
+          box.innerHTML = `<div class="msg-box msg-err">${escHtml(d.message || 'Calculation failed.')}</div>`;
+          return;
+        }
+        renderLegacyResult(d);
+        return;
+      }
+
+      let payload = { state: 'FCT', sector: activeSector, includeOverrides };
+
+      if (activeSector === 'land') {
+        payload = {
+          ...payload,
+          districtTier: byId('feeLandTier')?.value || 'Mid',
+          landValue: numVal(byId('feeLandValue')?.value),
+          plotSizeSqm: numVal(byId('feeLandSqm')?.value),
+          sellerGain: numVal(byId('feeLandSellerGain')?.value),
+          delayMonths: parseFloat(byId('feeLandDelay')?.value || '0') || 0,
+          scenario: byId('feeLandScenario')?.value || 'default'
+        };
+      } else if (activeSector === 'real_estate') {
+        payload = {
+          ...payload,
+          districtTier: byId('feeReTier')?.value || 'Mid',
+          salePrice: numVal(byId('feeReSalePrice')?.value),
+          scenario: byId('feeReScenario')?.value || 'default'
+        };
+      } else if (activeSector === 'escrow_construction') {
+        const cost = numVal(byId('feeConCost')?.value);
+        const escVal = numVal(byId('feeConEscrow')?.value);
+        payload = {
+          ...payload,
+          constructionCost: cost,
+          builtUpAreaSqm: numVal(byId('feeConSqm')?.value),
+          escrowValue: escVal > 0 ? escVal : cost,
+          milestonesCount: parseInt(byId('feeConMilestones')?.value || '6', 10) || 6,
+          partiesKycCount: parseInt(byId('feeConParties')?.value || '2', 10) || 2,
+          projectedProfit: numVal(byId('feeConProfit')?.value),
+          scenario: byId('feeConScenario')?.value || 'default'
+        };
+      }
+
+      const resp = await fetch(SECTOR_CALC_URL, {
+        method: 'POST',
+        credentials: 'include',
+        cache: 'no-store',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await resp.json();
+      if (!resp.ok || data.status !== 'success') {
+        box.innerHTML = `<div class="msg-box msg-err">${escHtml(data.message || 'Could not compute fee schedule.')}</div>`;
+        return;
+      }
+      if (activeSector === 'escrow_construction') lastConstructionResult = data;
+      renderSectorResult(data);
+    } catch (_) {
+      box.innerHTML = '<div class="msg-box msg-err">Fee schedule API is unreachable right now.</div>';
+    }
+  }
+
+  function switchFeeSectorTab(sector) {
+    activeSector = sector;
+    includeOverrides = {};
+    document.querySelectorAll('.fee-sector-tab').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.sector === sector);
+    });
+    ['land', 'real_estate', 'escrow_construction', 'legacy'].forEach((s) => {
+      const panel = byId(`feePanel-${s}`);
+      if (panel) panel.style.display = s === sector ? 'block' : 'none';
+    });
+    const res = byId('feeResult');
+    if (res) {
+      res.className = 'result-box';
+      res.innerHTML = '';
+    }
+  }
+
+  async function loadConstructionBudgetSummary() {
+    const wrap = byId('buildBudgetSummary');
+    if (!wrap) return;
+    wrap.innerHTML = '<div class="dash-note" style="margin-top:0;">Loading construction budget reserves &amp; escalation controls...</div>';
+    try {
+      const dealId = sessionStorage.getItem('apexx_deal_id') || '';
+      const url = dealId ? `${BUDGET_SUMMARY_URL}?dealId=${encodeURIComponent(dealId)}` : BUDGET_SUMMARY_URL;
+      const resp = await fetch(url, { credentials: 'include', cache: 'no-store' });
+      const d = await resp.json();
+      if (d.status !== 'success') throw new Error();
+
+      const c = d.budgetControls || {};
+      const lines = [
+        c.contingency && ['C09 Contingency Reserve', c.contingency.selectedNgn, `${(c.contingency.selectedRate * 100).toFixed(1)}%`],
+        c.priceEscalationReserve && ['C10 Material Escalation Reserve', c.priceEscalationReserve.selectedNgn, `${(c.priceEscalationReserve.selectedRate * 100).toFixed(1)}%`],
+        c.variationsReserve && ['C14 Variations / Change Orders', c.variationsReserve.selectedNgn, `${(c.variationsReserve.selectedRate * 100).toFixed(1)}%`],
+        c.documentedSiteLevies && ['H01 Receipted Site Community Levies', c.documentedSiteLevies.selectedNgn, `${(c.documentedSiteLevies.selectedRate * 100).toFixed(2)}%`],
+        c.milestoneInspectionFee && [`E02 Independent Inspection (${d.milestonesCount} milestones)`, c.milestoneInspectionFee.selectedNgn, `${ngnFmt(c.milestoneInspectionFee.selectedRate)}/visit`],
+        c.constructionVat && ['T01 VAT on Construction Services', c.constructionVat.selectedNgn, '7.5% NRS']
+      ].filter(Boolean);
+
+      const matRows = (d.materialsBenchmarkSnapshot || []).map((m) =>
+        `<span class="fee-mat-chip">${escHtml(m.material)}: ${ngnFmt(m.price_ngn)} (${escHtml(m.unit)})</span>`
+      ).join('');
+
+      wrap.innerHTML = `
+        <div class="fee-budget-card">
+          <div class="fee-kv-row">
+            <span class="fee-kv-k"><b>${d.isLiveDeal ? `Linked Escrow Contract (${escHtml(d.dealCode || '#' + d.sourceDealId)})` : 'Reference FCT Planning Baseline (No active construction deal selected)'}</b></span>
+            <span class="fee-kv-v">${ngnFmt(d.contractSumNgn)}</span>
+          </div>
+          ${lines.map(([lbl, val, tag]) => `
+            <div class="fee-kv-row">
+              <span class="fee-kv-k">${escHtml(lbl)} <small>(${escHtml(tag)})</small></span>
+              <span class="fee-kv-v">${ngnFmt(val)}</span>
+            </div>
+          `).join('')}
+          ${(d.cashFlowSchedule || []).length ? `
+            <div style="margin-top:10px; padding-top:8px; border-top:1px solid #e2e8f0;">
+              <div class="fee-section-title">Escrow Cash-Flow Mechanics</div>
+              ${d.cashFlowSchedule.map((cf) => `
+                <div class="fee-kv-row">
+                  <span class="fee-kv-k">${escHtml(cf.item)} (${escHtml(cf.rangeLabel)})</span>
+                  <span class="fee-kv-v">${ngnFmt(cf.amountNgn)}</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+          ${matRows ? `
+            <div style="margin-top:10px; padding-top:8px; border-top:1px solid #e2e8f0;">
+              <div class="fee-section-title">Tracked Supply-Chain Benchmarks Hedged by C10</div>
+              <div class="fee-mat-chips">${matRows}</div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    } catch (_) {
+      wrap.innerHTML = '<div class="dash-note" style="margin-top:0;">Construction budget reserve summary is temporarily unavailable.</div>';
+    }
+  }
+
+  async function loadWalletFeeSchedule() {
+    const wrap = byId('walletPlanningFees');
+    if (!wrap) return;
+    try {
+      const resp = await fetch(WALLET_SCHEDULE_URL, { credentials: 'include', cache: 'no-store' });
+      const d = await resp.json();
+      if (d.status !== 'success' || !Array.isArray(d.planningAssumptions)) return;
+      wrap.innerHTML = `
+        <div class="fee-section-title" style="margin-bottom:8px;">Planned Settlement &amp; Compliance Cost Parameters (From Escrow Schedule E03–E06)</div>
+        ${d.planningAssumptions.map((r) => `
+          <div class="fee-kv-row">
+            <div>
+              <div class="fee-kv-k"><b>${escHtml(r.item_code)}</b> · ${escHtml(r.fee_item)}</div>
+              <div class="fee-kv-sub">${escHtml(r.timing)} · ${escHtml(r.paid_to)}${r.notes ? ` · ${escHtml(r.notes)}` : ''}</div>
+            </div>
+            <div class="fee-kv-v">${['ESCROW'].includes(r.basis) ? `${(r.default_rate * 100).toFixed(2)}% (${(r.min_rate * 100).toFixed(2)}–${(r.max_rate * 100).toFixed(2)}%)` : `${ngnFmt(r.default_rate)} (${ngnFmt(r.min_rate)}–${ngnFmt(r.max_rate)})`}</div>
+          </div>
+        `).join('')}
+      `;
+    } catch (_) { }
+  }
+
+  function initFeeAndEscrowControllers() {
+    document.querySelectorAll('.fee-sector-tab').forEach((btn) => {
+      btn.addEventListener('click', () => switchFeeSectorTab(btn.dataset.sector));
+    });
+
+    [
+      'feeLandValue', 'feeLandSqm', 'feeLandSellerGain',
+      'feeReSalePrice', 'feeConSqm', 'feeConEscrow', 'feeConProfit', 'feeLegacyPrice'
+    ].forEach((id) => bindNumericFormatter(byId(id)));
+
+    bindNumericFormatter(byId('feeConCost'), (val) => {
+      const escEl = byId('feeConEscrow');
+      if (escEl && !escrowValueManuallyEdited) {
+        escEl.value = val ? Math.round(val).toLocaleString('en-NG') : '';
+      }
+    });
+    if (byId('feeConEscrow')) {
+      byId('feeConEscrow').addEventListener('input', () => { escrowValueManuallyEdited = true; });
+    }
+
+    if (byId('feeBtn')) {
+      byId('feeBtn').addEventListener('click', runFeeCalculation);
+    }
+
+    if (byId('escrowSector')) {
+      byId('escrowSector').addEventListener('change', (e) => {
+        const isCon = e.target.value === 'escrow_construction';
+        if (byId('escrowMilestonesGroup')) byId('escrowMilestonesGroup').style.display = isCon ? 'grid' : 'none';
+      });
+    }
+
+    loadConstructionBudgetSummary();
+    loadWalletFeeSchedule();
+  }
+
+  window.ApexxFeeCalculators = {
+    initFeeAndEscrowControllers,
+    switchFeeSectorTab,
+    runFeeCalculation,
+    loadConstructionBudgetSummary,
+    loadWalletFeeSchedule,
+    getLastConstructionResult: () => lastConstructionResult
+  };
+  window.loadConstructionBudgetSummary = loadConstructionBudgetSummary;
+  window.loadWalletFeeSchedule = loadWalletFeeSchedule;
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initFeeAndEscrowControllers);
+  } else {
+    initFeeAndEscrowControllers();
+  }
+})();
