@@ -2192,7 +2192,12 @@
     }
 
     .tool-form input,
-    .tool-form select {
+    .tool-form select,
+    .tool-form textarea,
+    .tool-form-three input,
+    .tool-form-three select,
+    .fee-grid-3 input,
+    .fee-grid-3 select {
       width: 100%;
       height: 42px;
       border-radius: var(--r-tight);
@@ -2201,10 +2206,64 @@
       font-size: 13.5px;
       font-family: inherit;
       outline: none;
+      background: #fff;
+      color: var(--ink);
+      box-sizing: border-box;
+    }
+
+    .tool-form textarea {
+      height: auto;
+      min-height: 84px;
+      padding: 10px 13px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .tool-form-three {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width:720px) {
+      .tool-form-three {
+        grid-template-columns: 1fr 1fr 1.2fr;
+      }
+    }
+
+    .omo-search-grid {
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width:640px) {
+      .omo-search-grid {
+        grid-template-columns: 1.8fr 1.2fr;
+      }
+    }
+
+    .gis-mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tool-form-three label,
+    .fee-grid-3 label {
+      font-size: 11.5px;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 5px;
     }
 
     .tool-form input:focus,
-    .tool-form select:focus {
+    .tool-form select:focus,
+    .tool-form textarea:focus,
+    .tool-form-three input:focus,
+    .tool-form-three select:focus,
+    .fee-grid-3 input:focus,
+    .fee-grid-3 select:focus {
       border-color: var(--blue);
     }
 
@@ -4537,21 +4596,23 @@
         background: #ffffff !important;
         color: #081830 !important;
       }
-      body > :not(#userShell),
-      #userShell > .user-topbar,
+
+      body> :not(#userShell),
+      #userShell>.user-topbar,
       #userShell .user-sidebar,
-      #userShell .user-main > :not(#userView-fees),
-      #userView-fees > .dash-card > :not(#feeResult):not(.fee-print-brand),
+      #userShell .user-main> :not(#userView-fees),
+      #userView-fees>.dash-card> :not(#feeResult):not(.fee-print-brand),
       #feePrintBtn,
       #feeLegacyPrintBtn,
       #feeApplyToEscrowBtn {
         display: none !important;
       }
+
       #userShell,
       .user-body,
       .user-main,
       #userView-fees,
-      #userView-fees > .dash-card {
+      #userView-fees>.dash-card {
         display: block !important;
         width: 100% !important;
         max-width: none !important;
@@ -4563,6 +4624,7 @@
         height: auto !important;
         overflow: visible !important;
       }
+
       .fee-print-brand {
         display: flex !important;
         justify-content: space-between;
@@ -4573,15 +4635,18 @@
         font-size: 12px;
         color: #081830;
       }
+
       .fee-print-brand strong {
         display: block;
         font-size: 16px;
         letter-spacing: 0.06em;
       }
+
       .fee-print-brand span {
         color: #475569;
         font-size: 11px;
       }
+
       #feeResult {
         display: block !important;
         border: none !important;
@@ -4590,6 +4655,7 @@
         margin: 0 !important;
         background: #ffffff !important;
       }
+
       #feeResult table,
       #feeResult tr {
         break-inside: avoid;
@@ -4604,11 +4670,13 @@
       margin-top: 14px;
       align-items: end;
     }
+
     @media (max-width: 640px) {
       .mat-controls-bar {
         grid-template-columns: 1fr;
       }
     }
+
     .mat-controls-bar label {
       display: block;
       font-size: 11px;
@@ -4618,6 +4686,7 @@
       color: rgba(8, 24, 48, 0.65);
       margin-bottom: 5px;
     }
+
     .mat-controls-bar select {
       width: 100%;
       padding: 8px 10px;
@@ -4627,6 +4696,7 @@
       background: #ffffff;
       color: #081830;
     }
+
     .mat-chart-box {
       margin-top: 14px;
       padding: 14px 16px;
@@ -4634,6 +4704,7 @@
       border-radius: 8px;
       background: #f8fafc;
     }
+
     .mat-chart-head {
       display: flex;
       justify-content: space-between;
@@ -4642,15 +4713,18 @@
       gap: 8px;
       margin-bottom: 10px;
     }
+
     .mat-chart-title {
       font-size: 13px;
       font-weight: 700;
       color: #081830;
     }
+
     .mat-chart-sub {
       font-size: 11.5px;
       color: #475569;
     }
+
     .mat-pills {
       display: flex;
       flex-wrap: wrap;
@@ -4658,6 +4732,7 @@
       gap: 6px;
       margin-top: 4px;
     }
+
     .mat-pill {
       display: inline-block;
       font-size: 10.5px;
@@ -4667,10 +4742,12 @@
       background: #eef2ff;
       color: #1e40af;
     }
+
     .mat-pill.region {
       background: #f1f5f9;
       color: #334155;
     }
+
     .mat-delta {
       display: inline-block;
       font-size: 11px;
@@ -4679,14 +4756,17 @@
       border-radius: 999px;
       margin-top: 3px;
     }
+
     .mat-delta.up {
       background: #fee2e2;
       color: #991b1b;
     }
+
     .mat-delta.down {
       background: #dcfce7;
       color: #166534;
     }
+
     .mat-delta.flat {
       background: #f1f5f9;
       color: #475569;
@@ -4702,6 +4782,7 @@
       overflow-y: auto;
       padding: 18px 22px 28px;
     }
+
     .admin-ops-header {
       display: flex;
       justify-content: space-between;
@@ -4710,17 +4791,20 @@
       gap: 12px;
       margin-bottom: 14px;
     }
+
     .admin-ops-header h3 {
       margin: 0;
       font-size: 17px;
       font-weight: 800;
       color: #081830;
     }
+
     .admin-ops-header p {
       margin: 2px 0 0;
       font-size: 12.5px;
       color: #475569;
     }
+
     .admin-ops-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -4729,6 +4813,7 @@
       border-bottom: 1px solid #e2e8f0;
       padding-bottom: 10px;
     }
+
     .admin-ops-tab-btn {
       padding: 7px 14px;
       border-radius: 6px;
@@ -4739,11 +4824,13 @@
       font-weight: 600;
       cursor: pointer;
     }
+
     .admin-ops-tab-btn.active {
       background: #1d4ed8;
       color: #ffffff;
       border-color: #1d4ed8;
     }
+
     .admin-ops-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
@@ -4751,17 +4838,20 @@
       padding: 16px;
       margin-bottom: 16px;
     }
+
     .admin-ops-card h4 {
       margin: 0 0 10px;
       font-size: 14px;
       font-weight: 700;
       color: #081830;
     }
+
     .admin-ops-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 10px;
     }
+
     .admin-ops-pane label {
       display: block;
       font-size: 11px;
@@ -4771,6 +4861,7 @@
       text-transform: uppercase;
       letter-spacing: 0.03em;
     }
+
     .admin-ops-pane input[type="text"],
     .admin-ops-pane input[type="number"],
     .admin-ops-pane input[type="date"],
@@ -4785,15 +4876,148 @@
       color: #081830;
       box-sizing: border-box;
     }
+
     .admin-ops-pane .admin-table input[type="number"],
     .admin-ops-pane .admin-table input[type="date"] {
       padding: 5px 6px;
       font-size: 12px;
       min-width: 78px;
     }
+
     @media (max-width: 640px) {
       .admin-ops-pane {
         padding: 14px;
+      }
+
+      /* USER DASHBOARD TOPBAR & MOBILE HEADER FIX */
+      .user-topbar {
+        padding: 8px 12px;
+        height: 52px;
+        min-height: 52px;
+        box-sizing: border-box;
+      }
+
+      .user-topbar .left {
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .user-topbar .left img {
+        height: 26px;
+      }
+
+      .user-topbar .title {
+        font-size: 13.5px;
+        white-space: nowrap;
+      }
+
+      .user-topbar .right {
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .user-topbar .user-email {
+        display: none !important;
+      }
+
+      .user-topbar button,
+      #userDashboardAdminPill {
+        height: 32px;
+        padding: 0 10px;
+        font-size: 11.5px;
+      }
+
+      /* USER DASHBOARD BODY & PADDING */
+      .user-main {
+        padding: 14px 12px 24px;
+      }
+
+      .dash-card {
+        padding: 14px 12px;
+        border-radius: 8px;
+        margin-bottom: 14px;
+      }
+
+      .dash-card h3 {
+        font-size: 15px;
+      }
+
+      /* FORM SINGLE COLUMN ON MOBILE VIEWPORTS */
+      .tool-form.two,
+      .tool-form-three,
+      .fee-grid-3,
+      .omo-search-grid,
+      .admin-ops-grid {
+        grid-template-columns: 1fr !important;
+        gap: 10px;
+      }
+
+      /* INPUTS & SELECTS PROPER TOUCH TARGET & CHEVRON */
+      .tool-form input,
+      .tool-form select,
+      .tool-form-three input,
+      .tool-form-three select,
+      .fee-grid-3 input,
+      .fee-grid-3 select,
+      .omo-search-grid select,
+      .omo-search-grid input {
+        height: 44px;
+        font-size: 14px;
+      }
+
+      select.mobile-select-custom,
+      .tool-form select,
+      .tool-form-three select,
+      .fee-grid-3 select,
+      .omo-search-grid select {
+        padding-right: 32px !important;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        -webkit-appearance: none;
+        appearance: none;
+      }
+
+      /* CADASTRAL & GPS MODE BUTTONS */
+      .gis-mode-tabs {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .gis-mode-tabs .btn-sm {
+        width: 100%;
+        height: auto;
+        min-height: 42px;
+        padding: 10px 14px;
+        line-height: 1.35;
+        text-align: center;
+        white-space: normal;
+      }
+
+      /* FEE SECTOR TABS SMOOTH HORIZONTAL SCROLL */
+      .fee-sector-tabs {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 6px;
+        padding-bottom: 8px;
+        margin: 10px 0 14px;
+      }
+
+      .fee-sector-tab {
+        flex-shrink: 0;
+        white-space: nowrap;
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+
+      /* OVERVIEW CHIPS */
+      .dash-card .chip.light {
+        font-size: 11.5px;
+        padding: 6px 10px;
+        line-height: 1.3;
       }
     }
   </style>
@@ -5665,7 +5889,8 @@
           <div class="dash-card deed-scanner-card">
             <div class="deed-scanner-head">
               <h3>AI Deed Document Scanner</h3>
-              <p>Upload a Deed of Assignment, Certificate of Occupancy, Survey Plan, Governor's Consent, or Excision / Gazette for Cloudflare R2 archival and verification against Nigerian Lands Bureau standards.</p>
+              <p>Upload a Deed of Assignment, Certificate of Occupancy, Survey Plan, Governor's Consent, or Excision /
+                Gazette for Cloudflare R2 archival and verification against Nigerian Lands Bureau standards.</p>
             </div>
 
             <form id="deed-scanner-form" class="deed-scanner-form" novalidate>
@@ -5699,7 +5924,8 @@
                 <label class="deed-field-label" for="deed-file-input">Upload Deed Document</label>
                 <div class="deed-dropzone" id="deed-dropzone" tabindex="0" role="button"
                   aria-label="Upload deed document (PDF, JPG, JPEG, or PNG up to 15 MB)">
-                  <input type="file" id="deed-file-input" name="file" accept=".pdf,.jpg,.jpeg,.png" style="display:none;">
+                  <input type="file" id="deed-file-input" name="file" accept=".pdf,.jpg,.jpeg,.png"
+                    style="display:none;">
                   <div class="deed-dropzone-idle" id="deed-dropzone-idle">
                     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -5712,8 +5938,8 @@
                   </div>
                   <div class="deed-file-preview" id="deed-file-preview" style="display:none;">
                     <div class="deed-file-meta">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                         <polyline points="14 2 14 8 20 8" />
                       </svg>
@@ -5728,7 +5954,8 @@
               </div>
 
               <div class="tool-actions">
-                <button type="button" class="btn-sm deed-primary-btn" id="run-deed-scan-btn">Verify &amp; Scan Document</button>
+                <button type="button" class="btn-sm deed-primary-btn" id="run-deed-scan-btn">Verify &amp; Scan
+                  Document</button>
               </div>
             </form>
 
@@ -5737,7 +5964,8 @@
             <div class="deed-repo-section">
               <div class="deed-repo-head">
                 <h4>Your Stored Verification Documents</h4>
-                <button type="button" class="btn-sm ghost deed-refresh-btn" id="deedRefreshListBtn">Refresh List</button>
+                <button type="button" class="btn-sm ghost deed-refresh-btn" id="deedRefreshListBtn">Refresh
+                  List</button>
               </div>
               <div class="admin-table-wrap">
                 <table class="admin-table" id="deedTable">
@@ -5763,90 +5991,181 @@
           </div>
         </div>
 
-            <!-- GIS & CADASTRAL PROJECTION ENGINE (Tool 2) -->
-            <div id="userView-gis" style="display:none;">
-              <div class="dash-card">
-                <h3>Cadastral Coordinate Engine & Master Plan Verifier</h3>
-                <p>Convert metric survey beacon coordinates (Minna Datum / Clarke 1880 UTM) to global WGS-84 GPS coordinates, inspect live satellite parcel imagery, and verify boundaries against government committed acquisitions and excision zones.</p>
+        <!-- GIS & CADASTRAL PROJECTION ENGINE (Tool 2) -->
+        <div id="userView-gis" style="display:none;">
+          <div class="dash-card">
+            <h3>Cadastral Coordinate Engine & Master Plan Verifier</h3>
+            <p>Convert metric survey beacon coordinates (Minna Datum / Clarke 1880 UTM) to global WGS-84 GPS
+              coordinates, inspect live satellite parcel imagery, and verify boundaries against government committed
+              acquisitions and excision zones.</p>
 
-                <div style="display:flex; gap:8px; margin-bottom:14px;">
-                  <button class="btn-sm" id="gisModeCadastral" style="background:#0A192F; color:#C5A880; border:1px solid #C5A880;">Cadastral Survey Plan (Minna Datum)</button>
-                  <button class="btn-sm ghost" id="gisModeGps">GPS Coordinates (WGS-84)</button>
-                </div>
+            <div class="gis-mode-tabs">
+              <button class="btn-sm" id="gisModeCadastral"
+                style="background:#0A192F; color:#C5A880; border:1px solid #C5A880;">Cadastral Survey Plan (Minna Datum)</button>
+              <button class="btn-sm ghost" id="gisModeGps">GPS Coordinates (WGS-84)</button>
+            </div>
 
-                <!-- CADASTRAL FORM -->
-                <div id="gisCadastralFields">
-                  <div class="tool-form" style="grid-template-columns:1fr 1fr 1.2fr; display:grid; gap:12px;">
-                    <div>
-                      <label>Northing (m)</label>
-                      <input type="text" id="gisNorthing" placeholder="e.g. 712000.00" value="712000.00">
-                    </div>
-                    <div>
-                      <label>Easting (m)</label>
-                      <input type="text" id="gisEasting" placeholder="e.g. 548000.00" value="548000.00">
-                    </div>
-                    <div>
-                      <label>Nigerian UTM Zone</label>
-                      <select id="gisUtmZone">
-                        <option value="31" selected>Zone 31N · Lagos & West Nigeria (CM 3°E)</option>
-                        <option value="32">Zone 32N · Abuja & Central Nigeria (CM 9°E)</option>
-                        <option value="33">Zone 33N · East Nigeria (CM 15°E)</option>
-                      </select>
-                    </div>
-                  </div>
+            <!-- CADASTRAL FORM -->
+            <div id="gisCadastralFields">
+              <div class="tool-form-three">
+                <div>
+                  <label>Northing (m)</label>
+                  <input type="text" id="gisNorthing" placeholder="e.g. 712000.00" value="712000.00">
                 </div>
-
-                <!-- GPS FORM -->
-                <div id="gisGpsFields" style="display:none;">
-                  <div class="tool-form two">
-                    <div><label>Latitude (°N)</label><input type="text" id="gisLat" placeholder="e.g. 6.442311"></div>
-                    <div><label>Longitude (°E)</label><input type="text" id="gisLng" placeholder="e.g. 3.433285"></div>
-                  </div>
+                <div>
+                  <label>Easting (m)</label>
+                  <input type="text" id="gisEasting" placeholder="e.g. 548000.00" value="548000.00">
                 </div>
-
-                <div class="tool-actions" style="margin-top:14px;">
-                  <button class="btn-sm" id="gisCheckBtn">Convert & Verify Boundaries</button>
-                  <button class="btn-sm ghost" id="gisLocateBtn">Use My Device GPS</button>
+                <div>
+                  <label>Nigerian UTM Zone</label>
+                  <select id="gisUtmZone">
+                    <option value="31" selected>Zone 31N · Lagos & West Nigeria (CM 3°E)</option>
+                    <option value="32">Zone 32N · Abuja & Central Nigeria (CM 9°E)</option>
+                    <option value="33">Zone 33N · East Nigeria (CM 15°E)</option>
+                  </select>
                 </div>
-                <div class="result-box" id="gisResult"></div>
-                <div id="gisMapContainer" style="display:none; margin-top:14px;">
-                  <div id="gisMap" style="height:340px; width:100%; border-radius:8px; border:1px solid var(--line); overflow:hidden;"></div>
-                </div>
-                <div class="dash-note">Mathematical engine computes full Transverse Mercator reverse projection on the Clarke 1880 RGS Ellipsoid and applies official Molodensky Datum Shift parameters (ΔX=-92m, ΔY=-93m, ΔZ=+122m) established by SURCON and OSGOF.</div>
               </div>
             </div>
 
-            <!-- OMONILE & COMMUNITY RISK PROFILER (Tool 3) -->
-            <div id="userView-omonile" style="display:none;">
-              <div class="dash-card">
-                <h3>Community Risk Profiler (Omonile & Customary Claims)</h3>
-                <p>Empirical field risk intelligence on ancestral family claims, double-sale exposure, youth mobilization levies, and statutory litigation history across Nigerian high-growth corridors.</p>
-                <div class="tool-form" style="grid-template-columns: 1.8fr 1.2fr; display: grid; gap: 12px;">
-                  <div>
-                    <label>Select Growth Corridor</label>
-                    <select id="omoAreaSelect">
-                      <option value="Ibeju-Lekki" selected>Ibeju-Lekki (Free Trade Zone & Refinery Corridor, Lagos)</option>
-                      <option value="Epe">Epe Corridor (Alaro City & Expressway, Lagos)</option>
-                      <option value="Sangotedo">Sangotedo & Ogombo (Eti-Osa, Lagos)</option>
-                      <option value="Guzape">Guzape & Guzape II (Abuja FCT)</option>
-                      <option value="Lugbe">Lugbe & Airport Road Axis (Abuja FCT)</option>
-                      <option value="Maitama II">Maitama II & Katampe Extension (Abuja FCT)</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label>Or Search Custom Area</label>
-                    <input type="text" id="omoArea" placeholder="e.g. Ibeju-Lekki, Epe, Guzape...">
-                  </div>
+            <!-- GPS FORM -->
+            <div id="gisGpsFields" style="display:none;">
+              <div class="tool-form two">
+                <div><label>Latitude (°N)</label><input type="text" id="gisLat" placeholder="e.g. 6.442311"></div>
+                <div><label>Longitude (°E)</label><input type="text" id="gisLng" placeholder="e.g. 3.433285"></div>
+              </div>
+            </div>
+
+            <div class="tool-actions" style="margin-top:14px;">
+              <button class="btn-sm" id="gisCheckBtn">Convert & Verify Boundaries</button>
+              <button class="btn-sm ghost" id="gisLocateBtn">Use My Device GPS</button>
+            </div>
+            <div class="result-box" id="gisResult"></div>
+            <div id="gisMapContainer" style="display:none; margin-top:14px;">
+              <div id="gisMap"
+                style="height:340px; width:100%; border-radius:8px; border:1px solid var(--line); overflow:hidden;">
+              </div>
+            </div>
+            <div class="dash-note">Mathematical engine computes full Transverse Mercator reverse projection on the
+              Clarke 1880 RGS Ellipsoid and applies official Molodensky Datum Shift parameters (ΔX=-92m, ΔY=-93m,
+              ΔZ=+122m) established by SURCON and OSGOF.</div>
+          </div>
+        </div>
+
+        <!-- OMONILE & COMMUNITY RISK PROFILER (Tool 3) -->
+        <div id="userView-omonile" style="display:none;">
+          <div class="dash-card">
+            <h3>Community Risk Profiler (Omonile & Customary Claims)</h3>
+            <p>Empirical field risk intelligence on ancestral family claims, double-sale exposure, youth mobilization
+              levies, and statutory litigation history across Nigerian high-growth corridors.</p>
+            <div class="tool-form omo-search-grid">
+              <div>
+                <label>Select Growth Corridor</label>
+                <select id="omoAreaSelect">
+                  <option value="Ibeju-Lekki" selected>Ibeju-Lekki (Free Trade Zone & Refinery Corridor, Lagos)</option>
+                  <option value="Epe">Epe Corridor (Alaro City & Expressway, Lagos)</option>
+                  <option value="Sangotedo">Sangotedo & Ogombo (Eti-Osa, Lagos)</option>
+                  <option value="Guzape">Guzape & Guzape II (Abuja FCT)</option>
+                  <option value="Lugbe">Lugbe & Airport Road Axis (Abuja FCT)</option>
+                  <option value="Maitama II">Maitama II & Katampe Extension (Abuja FCT)</option>
+                </select>
+              </div>
+              <div>
+                <label>Or Search Custom Area</label>
+                <input type="text" id="omoArea" placeholder="e.g. Ibeju-Lekki, Epe, Guzape...">
+              </div>
+            </div>
+            <div class="tool-actions" style="margin-top:14px;">
+              <button class="btn-sm" id="omoBtn">Check Corridor Risk Profile</button>
+            </div>
+            <div class="result-box" id="omoResult"></div>
+            <div class="dash-note">Field intelligence compiled from verified community monitoring, SURCON cadastral
+              boundary conflict records, and Alausa & AGIS judicial litigation audits.</div>
+          </div>
+        </div>
+
+        <!-- STATUTORY & 3-SECTOR FCT FEE CALCULATORS (Tool 4) -->
+        <div id="userView-fees" style="display:none;">
+          <div class="dash-card">
+            <h3>Transaction &amp; Construction Fee Calculators</h3>
+            <p>Select your transaction sector below. Land, Real Estate Sale, and Escrow Construction schedules are
+              strictly separated so fees, taxes, and cash-flow reserves remain transparent.</p>
+
+            <div class="fee-sector-tabs" role="tablist" aria-label="Fee Calculator Sectors">
+              <button type="button" class="fee-sector-tab active" data-sector="land">Land Acquisition (FCT)</button>
+              <button type="button" class="fee-sector-tab" data-sector="real_estate">Real Estate Sale (FCT)</button>
+              <button type="button" class="fee-sector-tab" data-sector="escrow_construction">Escrow Construction
+                (FCT)</button>
+              <button type="button" class="fee-sector-tab" data-sector="legacy">Other States Schedule</button>
+            </div>
+
+            <!-- TAB 1: LAND (FCT) -->
+            <div id="feePanel-land">
+              <div class="fee-grid-3">
+                <div>
+                  <label>District Tier (FCT Abuja)</label>
+                  <select id="feeLandTier">
+                    <option value="Prime">Prime (3.0x — Maitama, Asokoro, Wuse II, CBD, Guzape)</option>
+                    <option value="Mid" selected>Mid (1.5x — Gwarinpa, Jabi, Utako, Life Camp, Lugbe, Kubwa, Dawaki)
+                    </option>
+                    <option value="Outer">Outer (1.0x — Kuje, Kwali, Abaji, Bwari, Gwagwalada, Karshi)</option>
+                  </select>
                 </div>
-                <div class="tool-actions" style="margin-top:14px;">
-                  <button class="btn-sm" id="omoBtn">Check Corridor Risk Profile</button>
+                <div>
+                  <label>Land Purchase Value (₦)</label>
+                  <input type="text" id="feeLandValue" inputmode="numeric" value="50,000,000">
                 </div>
-                <div class="result-box" id="omoResult"></div>
-                <div class="dash-note">Field intelligence compiled from verified community monitoring, SURCON cadastral boundary conflict records, and Alausa & AGIS judicial litigation audits.</div>
+                <div>
+                  <label>Plot Size (sqm)</label>
+                  <input type="text" id="feeLandSqm" inputmode="numeric" value="600">
+                </div>
+                <div>
+                  <label>Seller's Estimated Gain (₦ for CGT)</label>
+                  <input type="text" id="feeLandSellerGain" inputmode="numeric" value="15,000,000">
+                </div>
+                <div>
+                  <label>Approval Delay (months)</label>
+                  <input type="number" id="feeLandDelay" min="0" max="60" value="3">
+                </div>
+                <div>
+                  <label>Rate Scenario</label>
+                  <select id="feeLandScenario">
+                    <option value="min">Minimum (Conservative Low)</option>
+                    <option value="default" selected>Default (Market Midpoint)</option>
+                    <option value="max">Maximum (Conservative High)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: REAL ESTATE (FCT) -->
+            <div id="feePanel-real_estate" style="display:none;">
+              <div class="fee-grid-3">
+                <div>
+                  <label>District Tier (FCT Abuja)</label>
+                  <select id="feeReTier">
+                    <option value="Prime">Prime (3.0x — Maitama, Asokoro, Wuse II, CBD, Guzape)</option>
+                    <option value="Mid" selected>Mid (1.5x — Gwarinpa, Jabi, Utako, Life Camp, Lugbe, Kubwa, Dawaki)
+                    </option>
+                    <option value="Outer">Outer (1.0x — Kuje, Kwali, Abaji, Bwari, Gwagwalada, Karshi)</option>
+                  </select>
+                </div>
+                <div>
+                  <label>Completed Property Sale Price (₦)</label>
+                  <input type="text" id="feeReSalePrice" inputmode="numeric" value="250,000,000">
+                </div>
+                <div>
+                  <label>Rate Scenario</label>
+                  <select id="feeReScenario">
+                    <option value="min">Minimum (Conservative Low)</option>
+                    <option value="default" selected>Default (Market Midpoint)</option>
+                    <option value="max">Maximum (Conservative High)</option>
+                  </select>
+                </div>
               </div>
               <div class="dash-card" style="margin-top:16px;">
                 <h3>Report Field Incident or Challenge Area Data</h3>
-                <p>Observed double-sale claims, youth levy extortion, site disruption, or disputed litigation facts? Submit a structured report for compliance desk review.</p>
+                <p>Observed double-sale claims, youth levy extortion, site disruption, or disputed litigation facts?
+                  Submit a structured report for compliance desk review.</p>
                 <div class="tool-form two">
                   <div>
                     <label>Corridor / Community Area</label>
@@ -5862,9 +6181,11 @@
                     </select>
                   </div>
                 </div>
-                <div style="margin-top:12px;">
-                  <label>Factual Details &amp; Reference</label>
-                  <textarea id="omoReportDesc" rows="3" placeholder="Include scheme/plot reference, approximate date observed, and verifiable details (avoid unverified personal allegations)..."></textarea>
+                <div class="tool-form" style="margin-top:12px;">
+                  <div>
+                    <label for="omoReportDesc">Factual Details &amp; Reference</label>
+                    <textarea id="omoReportDesc" rows="3" placeholder="Include scheme/plot reference, approximate date observed, and verifiable details (avoid unverified personal allegations)..."></textarea>
+                  </div>
                 </div>
                 <div class="tool-actions" style="margin-top:14px;">
                   <button type="button" class="btn-sm" id="omoReportBtn">Submit Field Report</button>
@@ -5873,151 +6194,32 @@
               </div>
             </div>
 
-            <!-- STATUTORY & 3-SECTOR FCT FEE CALCULATORS (Tool 4) -->
-            <div id="userView-fees" style="display:none;">
-              <div class="dash-card">
-                <h3>Transaction &amp; Construction Fee Calculators</h3>
-                <p>Select your transaction sector below. Land, Real Estate Sale, and Escrow Construction schedules are strictly separated so fees, taxes, and cash-flow reserves remain transparent.</p>
-
-                <div class="fee-sector-tabs" role="tablist" aria-label="Fee Calculator Sectors">
-                  <button type="button" class="fee-sector-tab active" data-sector="land">Land Acquisition (FCT)</button>
-                  <button type="button" class="fee-sector-tab" data-sector="real_estate">Real Estate Sale (FCT)</button>
-                  <button type="button" class="fee-sector-tab" data-sector="escrow_construction">Escrow Construction (FCT)</button>
-                  <button type="button" class="fee-sector-tab" data-sector="legacy">Other States Schedule</button>
+            <!-- TAB 3: ESCROW CONSTRUCTION (FCT) -->
+            <div id="feePanel-escrow_construction" style="display:none;">
+              <div class="fee-grid-3">
+                <div>
+                  <label>Construction Cost Contract Sum (₦)</label>
+                  <input type="text" id="feeConCost" inputmode="numeric" value="120,000,000">
                 </div>
-
-                <!-- TAB 1: LAND (FCT) -->
-                <div id="feePanel-land">
-                  <div class="fee-grid-3">
-                    <div>
-                      <label>District Tier (FCT Abuja)</label>
-                      <select id="feeLandTier">
-                        <option value="Prime">Prime (3.0x — Maitama, Asokoro, Wuse II, CBD, Guzape)</option>
-                        <option value="Mid" selected>Mid (1.5x — Gwarinpa, Jabi, Utako, Life Camp, Lugbe, Kubwa, Dawaki)</option>
-                        <option value="Outer">Outer (1.0x — Kuje, Kwali, Abaji, Bwari, Gwagwalada, Karshi)</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label>Land Purchase Value (₦)</label>
-                      <input type="text" id="feeLandValue" inputmode="numeric" value="50,000,000">
-                    </div>
-                    <div>
-                      <label>Plot Size (sqm)</label>
-                      <input type="text" id="feeLandSqm" inputmode="numeric" value="600">
-                    </div>
-                    <div>
-                      <label>Seller's Estimated Gain (₦ for CGT)</label>
-                      <input type="text" id="feeLandSellerGain" inputmode="numeric" value="15,000,000">
-                    </div>
-                    <div>
-                      <label>Approval Delay (months)</label>
-                      <input type="number" id="feeLandDelay" min="0" max="60" value="3">
-                    </div>
-                    <div>
-                      <label>Rate Scenario</label>
-                      <select id="feeLandScenario">
-                        <option value="min">Minimum (Conservative Low)</option>
-                        <option value="default" selected>Default (Market Midpoint)</option>
-                        <option value="max">Maximum (Conservative High)</option>
-                      </select>
-                    </div>
-                  </div>
+                <div>
+                  <label>Built-up Area (sqm)</label>
+                  <input type="text" id="feeConSqm" inputmode="numeric" value="400">
                 </div>
-
-                <!-- TAB 2: REAL ESTATE (FCT) -->
-                <div id="feePanel-real_estate" style="display:none;">
-                  <div class="fee-grid-3">
-                    <div>
-                      <label>District Tier (FCT Abuja)</label>
-                      <select id="feeReTier">
-                        <option value="Prime">Prime (3.0x — Maitama, Asokoro, Wuse II, CBD, Guzape)</option>
-                        <option value="Mid" selected>Mid (1.5x — Gwarinpa, Jabi, Utako, Life Camp, Lugbe, Kubwa, Dawaki)</option>
-                        <option value="Outer">Outer (1.0x — Kuje, Kwali, Abaji, Bwari, Gwagwalada, Karshi)</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label>Completed Property Sale Price (₦)</label>
-                      <input type="text" id="feeReSalePrice" inputmode="numeric" value="250,000,000">
-                    </div>
-                    <div>
-                      <label>Rate Scenario</label>
-                      <select id="feeReScenario">
-                        <option value="min">Minimum (Conservative Low)</option>
-                        <option value="default" selected>Default (Market Midpoint)</option>
-                        <option value="max">Maximum (Conservative High)</option>
-                      </select>
-                    </div>
-                  </div>
+                <div>
+                  <label>Escrow Value (₦)</label>
+                  <input type="text" id="feeConEscrow" inputmode="numeric" value="120,000,000">
                 </div>
-
-                <!-- TAB 3: ESCROW CONSTRUCTION (FCT) -->
-                <div id="feePanel-escrow_construction" style="display:none;">
-                  <div class="fee-grid-3">
-                    <div>
-                      <label>Construction Cost Contract Sum (₦)</label>
-                      <input type="text" id="feeConCost" inputmode="numeric" value="120,000,000">
-                    </div>
-                    <div>
-                      <label>Built-up Area (sqm)</label>
-                      <input type="text" id="feeConSqm" inputmode="numeric" value="400">
-                    </div>
-                    <div>
-                      <label>Escrow Value (₦)</label>
-                      <input type="text" id="feeConEscrow" inputmode="numeric" value="120,000,000">
-                    </div>
-                    <div>
-                      <label>Escrow Milestones (count)</label>
-                      <input type="number" id="feeConMilestones" min="1" max="24" value="6">
-                    </div>
-                    <div>
-                      <label>Parties to KYC (count)</label>
-                      <input type="number" id="feeConParties" min="1" max="20" value="2">
-                    </div>
-                    <div>
-                      <label>Projected Project Profit (₦ for CIT)</label>
-                      <input type="text" id="feeConProfit" inputmode="numeric" value="30,000,000">
-                    </div>
-                    <div>
-                      <label>Rate Scenario</label>
-                      <select id="feeConScenario">
-                        <option value="min">Minimum (Conservative Low)</option>
-                        <option value="default" selected>Default (Market Midpoint)</option>
-                        <option value="max">Maximum (Conservative High)</option>
-                      </select>
-                    </div>
-                  </div>
+                <div>
+                  <label>Escrow Milestones (count)</label>
+                  <input type="number" id="feeConMilestones" min="1" max="24" value="6">
                 </div>
-
-                <!-- TAB 4: OTHER STATES LEGACY SCHEDULE -->
-                <div id="feePanel-legacy" style="display:none;">
-                  <div class="fee-grid-3">
-                    <div>
-                      <label>Property / Land Price (₦)</label>
-                      <input type="text" id="feeLegacyPrice" inputmode="numeric" value="50,000,000">
-                    </div>
-                    <div>
-                      <label>State Jurisdiction</label>
-                      <select id="feeLegacyState">
-                        <option value="Lagos" selected>Lagos State</option>
-                        <option value="Abuja">FCT Abuja (Legacy)</option>
-                        <option value="Ogun">Ogun State</option>
-                        <option value="Rivers">Rivers State</option>
-                        <option value="Oyo">Oyo State</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label>Title &amp; Transaction Type</label>
-                      <select id="feeLegacyTitle">
-                        <option value="governor_consent" selected>Governor's Consent / Deed Assignment</option>
-                        <option value="cofo_direct">Direct Allocation / Primary C of O</option>
-                        <option value="gazette_excision">Gazetted Excision / Community Regularisation</option>
-                      </select>
-                    </div>
-                  </div>
+                <div>
+                  <label>Parties to KYC (count)</label>
+                  <input type="number" id="feeConParties" min="1" max="20" value="2">
                 </div>
-
-                <div class="tool-actions" style="margin-top:16px;">
-                  <button type="button" class="btn-sm" id="feeBtn" style="background:#1d4ed8; color:#fff; border:none;">Calculate Sector Fee Schedule</button>
+                <div>
+                  <label>Projected Project Profit (₦ for CIT)</label>
+                  <input type="text" id="feeConProfit" inputmode="numeric" value="30,000,000">
                 </div>
                 <div class="fee-print-brand">
                   <div>
@@ -6026,164 +6228,217 @@
                   </div>
                   <span id="feePrintDate"></span>
                 </div>
-                <div class="result-box" id="feeResult"></div>
-                <div class="dash-note">FCT sector figures are planning estimates referencing AGIS, FCDA, FCTA, and Nigeria Tax Act 2025 / NRS schedules. Confirm current official schedules before quoting a client.</div>
+                <div>
+                  <label>Rate Scenario</label>
+                  <select id="feeConScenario">
+                    <option value="min">Minimum (Conservative Low)</option>
+                    <option value="default" selected>Default (Market Midpoint)</option>
+                    <option value="max">Maximum (Conservative High)</option>
+                  </select>
+                </div>
               </div>
             </div>
 
-            <!-- ESCROW (Tool 6 — Wired to E01-E08 & Cash-Flow Mechanics) -->
-            <div id="userView-escrow" style="display:none;">
-              <div class="dash-card">
-                <h3>Milestone-Based Escrow</h3>
-                <p>Configure Land Acquisition (3 fixed tranches: 20% / 40% / 40%) or Escrow Construction tranches with full E01-E08 escrow fee transparency and mobilization/retention schedules.</p>
-                <div class="fee-grid-3">
-                  <div>
-                    <label>Contract Sector</label>
-                    <select id="escrowSector">
-                      <option value="land" selected>Land Acquisition (3 Milestones)</option>
-                      <option value="escrow_construction">Escrow Construction (Configurable Tranches)</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label>Deal / Contract Value (₦)</label>
-                    <input type="text" id="escrowAmount" inputmode="numeric" placeholder="45,000,000" value="120,000,000">
-                  </div>
-                  <div>
-                    <label>Settlement Currency</label>
-                    <select id="escrowCurrency">
-                      <option value="NGN" selected>NGN</option>
-                      <option value="USD">USD (Applies E05 FX Spread)</option>
-                      <option value="GBP">GBP (Applies E05 FX Spread)</option>
-                      <option value="EUR">EUR (Applies E05 FX Spread)</option>
-                    </select>
-                  </div>
+            <!-- TAB 4: OTHER STATES LEGACY SCHEDULE -->
+            <div id="feePanel-legacy" style="display:none;">
+              <div class="fee-grid-3">
+                <div>
+                  <label>Property / Land Price (₦)</label>
+                  <input type="text" id="feeLegacyPrice" inputmode="numeric" value="50,000,000">
                 </div>
-                <div id="escrowMilestonesGroup" class="fee-grid-3" style="display:none; margin-top:10px;">
-                  <div>
-                    <label>Construction Milestones (count)</label>
-                    <input type="number" id="escrowMilestonesCount" min="2" max="12" value="6">
-                  </div>
-                  <div>
-                    <label>Parties to KYC (count)</label>
-                    <input type="number" id="escrowPartiesKyc" min="1" max="20" value="2">
-                  </div>
-                  <div>
-                    <label>Fee Scenario</label>
-                    <select id="escrowScenario">
-                      <option value="min">Minimum</option>
-                      <option value="default" selected>Default</option>
-                      <option value="max">Maximum</option>
-                    </select>
-                  </div>
+                <div>
+                  <label>State Jurisdiction</label>
+                  <select id="feeLegacyState">
+                    <option value="Lagos" selected>Lagos State</option>
+                    <option value="Abuja">FCT Abuja (Legacy)</option>
+                    <option value="Ogun">Ogun State</option>
+                    <option value="Rivers">Rivers State</option>
+                    <option value="Oyo">Oyo State</option>
+                  </select>
                 </div>
-                <div class="tool-actions"><button type="button" class="btn-sm" id="escrowCreateBtn">Open Escrow Deal</button></div>
-                <div class="result-box" id="escrowResult"></div>
-                <div class="dash-note">This opens a tracked escrow request on our side — it does not yet move or hold real funds, since we don't have a licensed banking partner in place. Apexx Crestway is a technology and trust intermediary, not a bank or a licensed escrow agent in its own right, and won't claim to be one before that partnership is real.</div>
+                <div>
+                  <label>Title &amp; Transaction Type</label>
+                  <select id="feeLegacyTitle">
+                    <option value="governor_consent" selected>Governor's Consent / Deed Assignment</option>
+                    <option value="cofo_direct">Direct Allocation / Primary C of O</option>
+                    <option value="gazette_excision">Gazetted Excision / Community Regularisation</option>
+                  </select>
+                </div>
               </div>
             </div>
 
-            <!-- LIVE BUILD & BUDGET CONTROLS (Tool 8) -->
-            <div id="userView-build" style="display:none;">
-              <div class="dash-card">
-                <h3>Live Construction Dashboard &amp; Tranches</h3>
-                <p>Independent, time-stamped and geo-located progress tranches tied directly to verified escrow inspections.</p>
-                <div id="buildMilestones" style="margin-top:14px;"></div>
+            <div class="tool-actions" style="margin-top:16px;">
+              <button type="button" class="btn-sm" id="feeBtn"
+                style="background:#1d4ed8; color:#fff; border:none;">Calculate Sector Fee Schedule</button>
+            </div>
+            <div class="result-box" id="feeResult"></div>
+            <div class="dash-note">FCT sector figures are planning estimates referencing AGIS, FCDA, FCTA, and Nigeria
+              Tax Act 2025 / NRS schedules. Confirm current official schedules before quoting a client.</div>
+          </div>
+        </div>
+
+        <!-- ESCROW (Tool 6 — Wired to E01-E08 & Cash-Flow Mechanics) -->
+        <div id="userView-escrow" style="display:none;">
+          <div class="dash-card">
+            <h3>Milestone-Based Escrow</h3>
+            <p>Configure Land Acquisition (3 fixed tranches: 20% / 40% / 40%) or Escrow Construction tranches with full
+              E01-E08 escrow fee transparency and mobilization/retention schedules.</p>
+            <div class="fee-grid-3">
+              <div>
+                <label>Contract Sector</label>
+                <select id="escrowSector">
+                  <option value="land" selected>Land Acquisition (3 Milestones)</option>
+                  <option value="escrow_construction">Escrow Construction (Configurable Tranches)</option>
+                </select>
               </div>
-              <div class="dash-card">
-                <h3>Construction Budget Reserves &amp; Cash-Flow Controls</h3>
-                <p>Tracks contingency (C09), price escalation buffer (C10 hedged against Tool 7 materials benchmarks), variations (C14), construction VAT (T01), and cash-flow retention/mobilization holds.</p>
-                <div id="buildBudgetSummary" style="margin-top:14px;"></div>
+              <div>
+                <label>Deal / Contract Value (₦)</label>
+                <input type="text" id="escrowAmount" inputmode="numeric" placeholder="45,000,000" value="120,000,000">
               </div>
-              <div class="dash-card">
-                <h3>Drone and Site Photo Evidence</h3>
-                <p>Our inspectors upload time-stamped, geo-tagged drone footage and photographs against each milestone independently — customers view verified results here.</p>
-                <div class="dash-note" style="margin-top:0;">Evidence for your active milestones will appear above once an inspector visit is scheduled and completed.</div>
+              <div>
+                <label>Settlement Currency</label>
+                <select id="escrowCurrency">
+                  <option value="NGN" selected>NGN</option>
+                  <option value="USD">USD (Applies E05 FX Spread)</option>
+                  <option value="GBP">GBP (Applies E05 FX Spread)</option>
+                  <option value="EUR">EUR (Applies E05 FX Spread)</option>
+                </select>
               </div>
             </div>
-
-            <!-- MATERIALS (Tool 7) -->
-            <div id="userView-materials" style="display:none;">
-              <div class="dash-card">
-                <h3>Supply Chain &amp; Building Materials Price Index</h3>
-                <p>Empirical market prices for foundational construction materials across major Nigerian hubs (Lagos, Abuja, Ogun). Sourced directly from accredited distributors and manufacturers.</p>
-                <div class="mat-controls-bar">
-                  <div>
-                    <label for="matRegionFilter">Region Filter</label>
-                    <select id="matRegionFilter">
-                      <option value="all" selected>All Regions</option>
-                      <option value="Lagos">Lagos</option>
-                      <option value="Abuja">Abuja</option>
-                      <option value="Ogun">Ogun</option>
-                      <option value="Rivers">Rivers</option>
-                      <option value="Oyo">Oyo</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label for="matChartSelect">Historical Trend Series</label>
-                    <select id="matChartSelect">
-                      <option value="">Loading materials…</option>
-                    </select>
-                  </div>
-                </div>
-                <div id="materialChartContainer" class="mat-chart-box"></div>
-                <div id="materialList" style="margin-top:14px;"></div>
-                <div class="tool-actions" style="margin-top:14px;">
-                  <button class="btn-sm ghost" id="materialRefreshBtn">Refresh Materials Index</button>
-                </div>
-                <div class="dash-note">Real-time market intelligence used to audit contractor milestone disbursement claims and hedge bulk procurement against inflation shocks.</div>
+            <div id="escrowMilestonesGroup" class="fee-grid-3" style="display:none; margin-top:10px;">
+              <div>
+                <label>Construction Milestones (count)</label>
+                <input type="number" id="escrowMilestonesCount" min="2" max="12" value="6">
+              </div>
+              <div>
+                <label>Parties to KYC (count)</label>
+                <input type="number" id="escrowPartiesKyc" min="1" max="20" value="2">
+              </div>
+              <div>
+                <label>Fee Scenario</label>
+                <select id="escrowScenario">
+                  <option value="min">Minimum</option>
+                  <option value="default" selected>Default</option>
+                  <option value="max">Maximum</option>
+                </select>
               </div>
             </div>
+            <div class="tool-actions"><button type="button" class="btn-sm" id="escrowCreateBtn">Open Escrow
+                Deal</button></div>
+            <div class="result-box" id="escrowResult"></div>
+            <div class="dash-note">This opens a tracked escrow request on our side — it does not yet move or hold real
+              funds, since we don't have a licensed banking partner in place. Apexx Crestway is a technology and trust
+              intermediary, not a bank or a licensed escrow agent in its own right, and won't claim to be one before
+              that partnership is real.</div>
+          </div>
+        </div>
 
-            <!-- WALLET (Tool 10) -->
-            <div id="userView-wallet" style="display:none;">
-              <div class="dash-card">
-                <h3>Digital wallet and cross-border payments</h3>
-                <p>Settle from USD, GBP or EUR straight into a Naira escrow account, once a licensed payment partner is in place.</p>
-                <div class="tool-pending" data-pending="COMING SOON — NO PAYMENT PARTNER CONNECTED YET">
-                  <div class="tool-pending-content">
-                    <div class="tool-form two">
-                      <div><label>Currency</label><select id="walletCurrency">
-                          <option>USD</option>
-                          <option>GBP</option>
-                          <option>EUR</option>
-                        </select></div>
-                      <div><label>Amount</label><input type="text" id="walletAmount" inputmode="decimal" placeholder="25,000"></div>
-                    </div>
-                    <div class="tool-actions"><button class="btn-sm" id="walletConvertBtn">Preview conversion</button></div>
-                    <div class="result-box" id="walletResult"></div>
-                  </div>
-                </div>
-                <div id="walletPlanningFees" style="margin-top:16px; padding:14px; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px;"></div>
-                <div class="dash-note">No licensed payment service provider is connected yet, and the AML/KYC checks a real version of this needs haven't been built. Live FX quotes stay paused until a payment partner is live; the settlement parameters above (E03-E06) reflect our Escrow Construction planning model.</div>
+        <!-- LIVE BUILD & BUDGET CONTROLS (Tool 8) -->
+        <div id="userView-build" style="display:none;">
+          <div class="dash-card">
+            <h3>Live Construction Dashboard &amp; Tranches</h3>
+            <p>Independent, time-stamped and geo-located progress tranches tied directly to verified escrow inspections.</p>
+            <div id="buildMilestones" style="margin-top:14px;"></div>
+          </div>
+          <div class="dash-card">
+            <h3>Construction Budget Reserves &amp; Cash-Flow Controls</h3>
+            <p>Tracks contingency (C09), price escalation buffer (C10 hedged against Tool 7 materials benchmarks), variations (C14), construction VAT (T01), and cash-flow retention/mobilization holds.</p>
+            <div id="buildBudgetSummary" style="margin-top:14px;"></div>
+          </div>
+          <div class="dash-card">
+            <h3>Drone and Site Photo Evidence</h3>
+            <p>Our inspectors upload time-stamped, geo-tagged drone footage and photographs against each milestone independently — customers view verified results here.</p>
+            <div class="dash-note" style="margin-top:0;">Evidence for your active milestones will appear above once an inspector visit is scheduled and completed.</div>
+          </div>
+        </div>
+
+        <!-- MATERIALS (Tool 7) -->
+        <div id="userView-materials" style="display:none;">
+          <div class="dash-card">
+            <h3>Supply Chain &amp; Building Materials Price Index</h3>
+            <p>Empirical market prices for foundational construction materials across major Nigerian hubs (Lagos, Abuja, Ogun). Sourced directly from accredited distributors and manufacturers.</p>
+            <div class="mat-controls-bar">
+              <div>
+                <label for="matRegionFilter">Region Filter</label>
+                <select id="matRegionFilter">
+                  <option value="all" selected>All Regions</option>
+                  <option value="Lagos">Lagos</option>
+                  <option value="Abuja">Abuja</option>
+                  <option value="Ogun">Ogun</option>
+                  <option value="Rivers">Rivers</option>
+                  <option value="Oyo">Oyo</option>
+                </select>
               </div>
-              <div class="dash-card">
-                <h3>Transaction history</h3>
-                <div id="walletHistory" style="margin-top:12px;"></div>
+              <div>
+                <label for="matChartSelect">Historical Trend Series</label>
+                <select id="matChartSelect">
+                  <option value="">Loading materials…</option>
+                </select>
               </div>
             </div>
+            <div id="materialChartContainer" class="mat-chart-box"></div>
+            <div id="materialList" style="margin-top:14px;"></div>
+            <div class="tool-actions" style="margin-top:14px;">
+              <button class="btn-sm ghost" id="materialRefreshBtn">Refresh Materials Index</button>
+            </div>
+            <div class="dash-note">Real-time market intelligence used to audit contractor milestone disbursement claims and hedge bulk procurement against inflation shocks.</div>
+          </div>
+        </div>
 
-                      <!-- CHAT -->
-                      <div id="userView-chat" style="display:none;">
-                        <div class="dash-chat-wrap">
-                          <div class="dash-chat-head">
-                            <div class="av">A</div>
-                            <div>
-                              <div class="name">Apexx Crestway desk</div>
-                              <div class="status"><span class="dot"></span>Online · average reply 11 minutes</div>
-                            </div>
-                          </div>
-                          <div class="dash-chat-body" id="dashChatBody">
-                            <div class="dash-chat-empty">Say hello. You're talking to our customer care team, not a bot.
-                            </div>
-                          </div>
-                          <div class="dash-chat-input">
-                            <input type="text" id="dashChatInput" placeholder="Type a message…">
-                            <button id="dashChatSendBtn">Send</button>
-                          </div>
-                        </div>
-                      </div>
-      </main>
+        <!-- WALLET (Tool 10) -->
+        <div id="userView-wallet" style="display:none;">
+          <div class="dash-card">
+            <h3>Digital wallet and cross-border payments</h3>
+            <p>Settle from USD, GBP or EUR straight into a Naira escrow account, once a licensed payment partner is in place.</p>
+            <div class="tool-pending" data-pending="COMING SOON — NO PAYMENT PARTNER CONNECTED YET">
+              <div class="tool-pending-content">
+                <div class="tool-form two">
+                  <div><label>Currency</label><select id="walletCurrency">
+                      <option>USD</option>
+                      <option>GBP</option>
+                      <option>EUR</option>
+                    </select></div>
+                  <div><label>Amount</label><input type="text" id="walletAmount" inputmode="decimal" placeholder="25,000"></div>
+                </div>
+                <div class="tool-actions"><button class="btn-sm" id="walletConvertBtn">Preview conversion</button></div>
+                <div class="result-box" id="walletResult"></div>
+              </div>
+            </div>
+            <div id="walletPlanningFees"
+              style="margin-top:16px; padding:14px; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px;">
+            </div>
+            <div class="dash-note">No licensed payment service provider is connected yet, and the AML/KYC checks a real
+              version of this needs haven't been built. Live FX quotes stay paused until a payment partner is live; the
+              settlement parameters above (E03-E06) reflect our Escrow Construction planning model.</div>
+          </div>
+          <div class="dash-card">
+            <h3>Transaction history</h3>
+            <div id="walletHistory" style="margin-top:12px;"></div>
+          </div>
+        </div>
+
+  <!-- CHAT -->
+  <div id="userView-chat" style="display:none;">
+    <div class="dash-chat-wrap">
+      <div class="dash-chat-head">
+        <div class="av">A</div>
+        <div>
+          <div class="name">Apexx Crestway desk</div>
+          <div class="status"><span class="dot"></span>Online · average reply 11 minutes</div>
+        </div>
+      </div>
+      <div class="dash-chat-body" id="dashChatBody">
+        <div class="dash-chat-empty">Say hello. You're talking to our customer care team, not a bot.
+        </div>
+      </div>
+      <div class="dash-chat-input">
+        <input type="text" id="dashChatInput" placeholder="Type a message…">
+        <button id="dashChatSendBtn">Send</button>
+      </div>
     </div>
+  </div>
+  </main>
+  </div>
   </div>
 
   <!-- ===== ADMIN (gate + dashboard, one routed page) ===== -->
@@ -6401,21 +6656,27 @@
             <div class="admin-ops-header">
               <div>
                 <h3>Operations Data &amp; Rate Desk</h3>
-                <p>Manage verified statutory fee schedules, regional material snapshots, and community risk / dispute moderation.</p>
+                <p>Manage verified statutory fee schedules, regional material snapshots, and community risk / dispute
+                  moderation.</p>
               </div>
-              <button type="button" id="adminDataOpsBackBtn" class="btn-sm ghost" style="padding:6px 12px; height:auto;">Close Data Desk</button>
+              <button type="button" id="adminDataOpsBackBtn" class="btn-sm ghost"
+                style="padding:6px 12px; height:auto;">Close Data Desk</button>
             </div>
 
             <div class="admin-ops-tabs">
-              <button type="button" class="admin-ops-tab-btn active" data-ops-tab="fees">Fee Rates &amp; Verification (Tool 4)</button>
-              <button type="button" class="admin-ops-tab-btn" data-ops-tab="materials">Materials Index Logger (Tool 7)</button>
-              <button type="button" class="admin-ops-tab-btn" data-ops-tab="omonile">Area Risk &amp; Disputes (Tool 3)</button>
+              <button type="button" class="admin-ops-tab-btn active" data-ops-tab="fees">Fee Rates &amp; Verification
+                (Tool 4)</button>
+              <button type="button" class="admin-ops-tab-btn" data-ops-tab="materials">Materials Index Logger (Tool
+                7)</button>
+              <button type="button" class="admin-ops-tab-btn" data-ops-tab="omonile">Area Risk &amp; Disputes (Tool
+                3)</button>
             </div>
 
             <!-- TAB 1: TOOL 4 FEES -->
             <div id="adminOpsTab-fees">
               <div class="admin-ops-card">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                <div
+                  style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
                   <h4 style="margin:0;">FCT Sector Line Items</h4>
                   <div style="min-width:220px;">
                     <select id="adminFeeSectorSelect">
@@ -6528,11 +6789,13 @@
                 <div class="admin-ops-grid" style="margin-top:10px;">
                   <div>
                     <label for="adminOmoLitigation">Litigation &amp; Gazette History</label>
-                    <textarea id="adminOmoLitigation" rows="2" placeholder="Sourced case numbers, excise/gazette references..."></textarea>
+                    <textarea id="adminOmoLitigation" rows="2"
+                      placeholder="Sourced case numbers, excise/gazette references..."></textarea>
                   </div>
                   <div>
                     <label for="adminOmoNotes">Advisory Notes</label>
-                    <textarea id="adminOmoNotes" rows="2" placeholder="Field guidance for legal and cadastral due diligence..."></textarea>
+                    <textarea id="adminOmoNotes" rows="2"
+                      placeholder="Field guidance for legal and cadastral due diligence..."></textarea>
                   </div>
                 </div>
                 <div style="margin-top:12px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
@@ -7332,6 +7595,10 @@
     const VIEWS = ['overview', 'search', 'interests', 'profile', 'deed', 'gis', 'omonile', 'fees', 'escrow', 'build', 'materials', 'wallet', 'chat'];
     function switchView(view) {
       document.querySelectorAll('.side-link[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+      const activeSideBtn = document.querySelector(`.side-link[data-view="${view}"]`);
+      if (activeSideBtn && window.innerWidth <= 900) {
+        activeSideBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
       VIEWS.forEach(v => { const el = $('userView-' + v); if (el) el.style.display = v === view ? 'block' : 'none'; });
       clearInterval(chatTimer);
       if (view === 'chat') { refreshChat(); chatTimer = setInterval(refreshChat, 4000); }
@@ -7404,138 +7671,138 @@
 
     /* Tool 1 (AI Deed Document Scanner) moved cleanly to /js/deed-scanner.js */
 
-/* ================= TOOL 2: MINNA DATUM <-> WGS-84 GIS ENGINE ================= */
-let gisMode = 'cadastral';
-let gisMapInstance = null;
-let gisMarkerInstance = null;
+    /* ================= TOOL 2: MINNA DATUM <-> WGS-84 GIS ENGINE ================= */
+    let gisMode = 'cadastral';
+    let gisMapInstance = null;
+    let gisMarkerInstance = null;
 
-if ($('gisModeCadastral') && $('gisModeGps')) {
-  $('gisModeCadastral').addEventListener('click', () => {
-    gisMode = 'cadastral';
-    $('gisModeCadastral').className = 'btn-sm';
-    $('gisModeCadastral').style = 'background:#0A192F; color:#C5A880; border:1px solid #C5A880;';
-    $('gisModeGps').className = 'btn-sm ghost';
-    $('gisModeGps').style = '';
-    $('gisCadastralFields').style.display = 'block';
-    $('gisGpsFields').style.display = 'none';
-  });
-  $('gisModeGps').addEventListener('click', () => {
-    gisMode = 'gps';
-    $('gisModeGps').className = 'btn-sm';
-    $('gisModeGps').style = 'background:#0A192F; color:#C5A880; border:1px solid #C5A880;';
-    $('gisModeCadastral').className = 'btn-sm ghost';
-    $('gisModeCadastral').style = '';
-    $('gisCadastralFields').style.display = 'none';
-    $('gisGpsFields').style.display = 'block';
-  });
-}
-
-function renderGisSatelliteMap(lat, lng, labelText) {
-  const container = $('gisMapContainer');
-  const mapEl = $('gisMap');
-  if (!container || !mapEl) return;
-  container.style.display = 'block';
-
-  // Use Mapbox GL JS if a Mapbox public token is configured; otherwise use Leaflet + Esri World Imagery
-  if (window.MAPBOX_TOKEN && typeof mapboxgl !== 'undefined') {
-    mapboxgl.accessToken = window.MAPBOX_TOKEN;
-    if (!gisMapInstance || !(gisMapInstance instanceof mapboxgl.Map)) {
-      mapEl.innerHTML = '';
-      gisMapInstance = new mapboxgl.Map({
-        container: 'gisMap',
-        style: 'mapbox://styles/mapbox/satellite-streets-v12',
-        center: [lng, lat],
-        zoom: 16
+    if ($('gisModeCadastral') && $('gisModeGps')) {
+      $('gisModeCadastral').addEventListener('click', () => {
+        gisMode = 'cadastral';
+        $('gisModeCadastral').className = 'btn-sm';
+        $('gisModeCadastral').style = 'background:#0A192F; color:#C5A880; border:1px solid #C5A880;';
+        $('gisModeGps').className = 'btn-sm ghost';
+        $('gisModeGps').style = '';
+        $('gisCadastralFields').style.display = 'block';
+        $('gisGpsFields').style.display = 'none';
       });
-      gisMarkerInstance = new mapboxgl.Marker({ color: '#C6A86F' })
-        .setLngLat([lng, lat])
-        .setPopup(new mapboxgl.Popup().setText(labelText))
-        .addTo(gisMapInstance);
-    } else {
-      gisMapInstance.flyTo({ center: [lng, lat], zoom: 16 });
-      if (gisMarkerInstance) gisMarkerInstance.setLngLat([lng, lat]);
+      $('gisModeGps').addEventListener('click', () => {
+        gisMode = 'gps';
+        $('gisModeGps').className = 'btn-sm';
+        $('gisModeGps').style = 'background:#0A192F; color:#C5A880; border:1px solid #C5A880;';
+        $('gisModeCadastral').className = 'btn-sm ghost';
+        $('gisModeCadastral').style = '';
+        $('gisCadastralFields').style.display = 'none';
+        $('gisGpsFields').style.display = 'block';
+      });
     }
-    return;
-  }
 
-  if (typeof L !== 'undefined') {
-    if (!gisMapInstance || typeof gisMapInstance.setView !== 'function') {
-      mapEl.innerHTML = '';
-      gisMapInstance = L.map('gisMap').setView([lat, lng], 16);
-      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 19,
-        attribution: 'Esri World Imagery'
-      }).addTo(gisMapInstance);
-      gisMarkerInstance = L.circleMarker([lat, lng], {
-        radius: 9,
-        color: '#0A192F',
-        weight: 2,
-        fillColor: '#C6A86F',
-        fillOpacity: 1
-      }).addTo(gisMapInstance).bindPopup(labelText).openPopup();
-    } else {
-      gisMapInstance.setView([lat, lng], 16);
-      if (gisMarkerInstance) {
-        gisMarkerInstance.setLatLng([lat, lng]).bindPopup(labelText).openPopup();
+    function renderGisSatelliteMap(lat, lng, labelText) {
+      const container = $('gisMapContainer');
+      const mapEl = $('gisMap');
+      if (!container || !mapEl) return;
+      container.style.display = 'block';
+
+      // Use Mapbox GL JS if a Mapbox public token is configured; otherwise use Leaflet + Esri World Imagery
+      if (window.MAPBOX_TOKEN && typeof mapboxgl !== 'undefined') {
+        mapboxgl.accessToken = window.MAPBOX_TOKEN;
+        if (!gisMapInstance || !(gisMapInstance instanceof mapboxgl.Map)) {
+          mapEl.innerHTML = '';
+          gisMapInstance = new mapboxgl.Map({
+            container: 'gisMap',
+            style: 'mapbox://styles/mapbox/satellite-streets-v12',
+            center: [lng, lat],
+            zoom: 16
+          });
+          gisMarkerInstance = new mapboxgl.Marker({ color: '#C6A86F' })
+            .setLngLat([lng, lat])
+            .setPopup(new mapboxgl.Popup().setText(labelText))
+            .addTo(gisMapInstance);
+        } else {
+          gisMapInstance.flyTo({ center: [lng, lat], zoom: 16 });
+          if (gisMarkerInstance) gisMarkerInstance.setLngLat([lng, lat]);
+        }
+        return;
       }
-      setTimeout(() => gisMapInstance.invalidateSize(), 120);
+
+      if (typeof L !== 'undefined') {
+        if (!gisMapInstance || typeof gisMapInstance.setView !== 'function') {
+          mapEl.innerHTML = '';
+          gisMapInstance = L.map('gisMap').setView([lat, lng], 16);
+          L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            maxZoom: 19,
+            attribution: 'Esri World Imagery'
+          }).addTo(gisMapInstance);
+          gisMarkerInstance = L.circleMarker([lat, lng], {
+            radius: 9,
+            color: '#0A192F',
+            weight: 2,
+            fillColor: '#C6A86F',
+            fillOpacity: 1
+          }).addTo(gisMapInstance).bindPopup(labelText).openPopup();
+        } else {
+          gisMapInstance.setView([lat, lng], 16);
+          if (gisMarkerInstance) {
+            gisMarkerInstance.setLatLng([lat, lng]).bindPopup(labelText).openPopup();
+          }
+          setTimeout(() => gisMapInstance.invalidateSize(), 120);
+        }
+      }
     }
-  }
-}
 
-$('gisLocateBtn').addEventListener('click', () => {
-  if (!navigator.geolocation) return showError($('gisResult'), 'Geolocation is not supported by your browser.');
-  navigator.geolocation.getCurrentPosition(
-    p => {
-      if (gisMode === 'cadastral' && $('gisModeGps')) $('gisModeGps').click();
-      $('gisLat').value = p.coords.latitude.toFixed(6);
-      $('gisLng').value = p.coords.longitude.toFixed(6);
-      $('gisCheckBtn').click();
-    },
-    () => showError($('gisResult'), 'Location permission denied. Enter Northing / Easting manually.')
-  );
-});
+    $('gisLocateBtn').addEventListener('click', () => {
+      if (!navigator.geolocation) return showError($('gisResult'), 'Geolocation is not supported by your browser.');
+      navigator.geolocation.getCurrentPosition(
+        p => {
+          if (gisMode === 'cadastral' && $('gisModeGps')) $('gisModeGps').click();
+          $('gisLat').value = p.coords.latitude.toFixed(6);
+          $('gisLng').value = p.coords.longitude.toFixed(6);
+          $('gisCheckBtn').click();
+        },
+        () => showError($('gisResult'), 'Location permission denied. Enter Northing / Easting manually.')
+      );
+    });
 
-$('gisCheckBtn').addEventListener('click', async () => {
-  const box = $('gisResult');
-  let body = {};
+    $('gisCheckBtn').addEventListener('click', async () => {
+      const box = $('gisResult');
+      let body = {};
 
-  if (gisMode === 'cadastral' && $('gisNorthing')) {
-    const northing = parseFloat($('gisNorthing').value);
-    const easting = parseFloat($('gisEasting').value);
-    const utmZone = parseInt($('gisUtmZone').value, 10);
-    if (Number.isNaN(northing) || Number.isNaN(easting)) {
-      return showError(box, 'Enter valid Northing and Easting metric coordinates from your survey plan.');
-    }
-    body = { northing, easting, utm_zone: utmZone };
-  } else {
-    const lat = parseFloat($('gisLat').value);
-    const lng = parseFloat($('gisLng').value);
-    if (Number.isNaN(lat) || Number.isNaN(lng)) {
-      return showError(box, 'Enter both Latitude and Longitude decimal coordinates.');
-    }
-    body = { lat, lng };
-  }
+      if (gisMode === 'cadastral' && $('gisNorthing')) {
+        const northing = parseFloat($('gisNorthing').value);
+        const easting = parseFloat($('gisEasting').value);
+        const utmZone = parseInt($('gisUtmZone').value, 10);
+        if (Number.isNaN(northing) || Number.isNaN(easting)) {
+          return showError(box, 'Enter valid Northing and Easting metric coordinates from your survey plan.');
+        }
+        body = { northing, easting, utm_zone: utmZone };
+      } else {
+        const lat = parseFloat($('gisLat').value);
+        const lng = parseFloat($('gisLng').value);
+        if (Number.isNaN(lat) || Number.isNaN(lng)) {
+          return showError(box, 'Enter both Latitude and Longitude decimal coordinates.');
+        }
+        body = { lat, lng };
+      }
 
-  box.className = 'result-box show';
-  box.innerHTML = 'Computing Transverse Mercator projection & querying GIS acquisition boundaries…';
+      box.className = 'result-box show';
+      box.innerHTML = 'Computing Transverse Mercator projection & querying GIS acquisition boundaries…';
 
-  try {
-    const d = await api('/api/tools/gis-check', { method: 'POST', body });
-    if (d.status !== 'success') return showError(box, d.message || 'Geodetic projection check failed.');
+      try {
+        const d = await api('/api/tools/gis-check', { method: 'POST', body });
+        if (d.status !== 'success') return showError(box, d.message || 'Geodetic projection check failed.');
 
-    const isAcq = d.isGovernmentAcquisition;
-    const cls = isAcq ? 'v-risk' : (d.zoneType === 'excision' || d.zoneType === 'gazetted' ? 'v-review' : 'v-clear');
-    const label = isAcq ? 'Committed Government Acquisition (High Risk)' : (d.zoneType === 'excision' ? 'Gazetted Excision Zone' : 'Free / Allocable Title');
+        const isAcq = d.isGovernmentAcquisition;
+        const cls = isAcq ? 'v-risk' : (d.zoneType === 'excision' || d.zoneType === 'gazetted' ? 'v-review' : 'v-clear');
+        const label = isAcq ? 'Committed Government Acquisition (High Risk)' : (d.zoneType === 'excision' ? 'Gazetted Excision Zone' : 'Free / Allocable Title');
 
-    const mapsBtn = `<a href="${d.googleMapsUrl}" target="_blank" rel="noopener" class="btn-sm" style="display:inline-flex; align-items:center; gap:6px; font-size:11.5px; padding:6px 12px; margin-right:8px; text-decoration:none; background:#0A192F; color:#C5A880; border:1px solid #C5A880;">
+        const mapsBtn = `<a href="${d.googleMapsUrl}" target="_blank" rel="noopener" class="btn-sm" style="display:inline-flex; align-items:center; gap:6px; font-size:11.5px; padding:6px 12px; margin-right:8px; text-decoration:none; background:#0A192F; color:#C5A880; border:1px solid #C5A880;">
         <svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11" /></svg> Google Maps Pin
     </a>`;
-    const osmBtn = `<a href="${d.osmUrl}" target="_blank" rel="noopener" class="btn-sm ghost" style="display:inline-flex; align-items:center; gap:6px; font-size:11.5px; padding:6px 12px; text-decoration:none;">
+        const osmBtn = `<a href="${d.osmUrl}" target="_blank" rel="noopener" class="btn-sm ghost" style="display:inline-flex; align-items:center; gap:6px; font-size:11.5px; padding:6px 12px; text-decoration:none;">
         OpenStreetMap Terrain
     </a>`;
 
-    box.innerHTML = `
+        box.innerHTML = `
       <span class="verdict ${cls}">${label}</span>
       <div class="kv-row" style="margin-top:12px;"><span class="k">Converted WGS-84 GPS</span><span class="v" style="font-family:var(--mono);">${d.lat.toFixed(6)}° N, ${d.lng.toFixed(6)}° E</span></div>
       ${d.northing ? `<div class="kv-row"><span class="k">Minna UTM Datum</span><span class="v" style="font-family:var(--mono);">N: ${d.northing.toLocaleString()}m | E: ${d.easting.toLocaleString()}m (Zone ${d.utmZone}N)</span></div>` : ''}
@@ -7544,30 +7811,30 @@ $('gisCheckBtn').addEventListener('click', async () => {
       <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:8px;">${mapsBtn}${osmBtn}</div>
     `;
 
-    renderGisSatelliteMap(d.lat, d.lng, `${label} (${d.lat.toFixed(5)}°, ${d.lng.toFixed(5)}°)`);
-  } catch (e) {
-    showError(box, 'Cadastral Geodesy Engine is momentarily unreachable.');
-  }
-});
+        renderGisSatelliteMap(d.lat, d.lng, `${label} (${d.lat.toFixed(5)}°, ${d.lng.toFixed(5)}°)`);
+      } catch (e) {
+        showError(box, 'Cadastral Geodesy Engine is momentarily unreachable.');
+      }
+    });
 
-/* ================= TOOL 3: OMONILE & COMMUNITY RISK PROFILER ================= */
-$('omoBtn').addEventListener('click', async () => {
-  const box = $('omoResult');
-  const typedArea = $('omoArea') ? $('omoArea').value.trim() : '';
-  const selectedArea = $('omoAreaSelect') ? $('omoAreaSelect').value.trim() : '';
-  const area = typedArea || selectedArea;
-  if (!area) return showError(box, 'Enter or select an area to check.');
-  box.className = 'result-box show'; box.innerHTML = 'Querying field risk intelligence…';
-  try {
-    const d = await api(`/api/tools/omonile-risk?area=${encodeURIComponent(area)}`);
-    if (d.status !== 'success') {
-      box.innerHTML = `<p style="font-size:12.5px; color:rgba(8,24,48,.65);">No verified field dossier on file for "${esc(area)}" yet. Raise a field verification request with the desk in chat or submit an observation below.</p>`;
-      if ($('omoReportArea') && !$('omoReportArea').value.trim()) $('omoReportArea').value = area;
-      return;
-    }
-    const badge = r => `<span class="verdict ${r === 'low' ? 'v-clear' : r === 'medium' ? 'v-review' : 'v-risk'}" style="font-size:10.5px; padding:4px 10px;">${(r || '—').toUpperCase()}</span>`;
-    const metaLoc = [d.state, d.lga].filter(Boolean).map(esc).join(' · ');
-    box.innerHTML = `
+    /* ================= TOOL 3: OMONILE & COMMUNITY RISK PROFILER ================= */
+    $('omoBtn').addEventListener('click', async () => {
+      const box = $('omoResult');
+      const typedArea = $('omoArea') ? $('omoArea').value.trim() : '';
+      const selectedArea = $('omoAreaSelect') ? $('omoAreaSelect').value.trim() : '';
+      const area = typedArea || selectedArea;
+      if (!area) return showError(box, 'Enter or select an area to check.');
+      box.className = 'result-box show'; box.innerHTML = 'Querying field risk intelligence…';
+      try {
+        const d = await api(`/api/tools/omonile-risk?area=${encodeURIComponent(area)}`);
+        if (d.status !== 'success') {
+          box.innerHTML = `<p style="font-size:12.5px; color:rgba(8,24,48,.65);">No verified field dossier on file for "${esc(area)}" yet. Raise a field verification request with the desk in chat or submit an observation below.</p>`;
+          if ($('omoReportArea') && !$('omoReportArea').value.trim()) $('omoReportArea').value = area;
+          return;
+        }
+        const badge = r => `<span class="verdict ${r === 'low' ? 'v-clear' : r === 'medium' ? 'v-review' : 'v-risk'}" style="font-size:10.5px; padding:4px 10px;">${(r || '—').toUpperCase()}</span>`;
+        const metaLoc = [d.state, d.lga].filter(Boolean).map(esc).join(' · ');
+        box.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
         <div style="font-size:14px; font-weight:800;">${esc(d.area)}</div>
         ${metaLoc ? `<span class="mat-pill region">${metaLoc}</span>` : ''}
@@ -7579,85 +7846,85 @@ $('omoBtn').addEventListener('click', async () => {
       ${d.litigationHistory ? `<p style="margin-top:10px; font-size:12.5px; color:rgba(8,24,48,.7);"><b>Litigation history:</b> ${esc(d.litigationHistory)}</p>` : ''}
       ${d.notes ? `<p style="margin-top:8px; font-size:12.5px; color:rgba(8,24,48,.65);"><b>Advisory:</b> ${esc(d.notes)}</p>` : ''}
     `;
-    if ($('omoReportArea')) $('omoReportArea').value = d.area;
-  } catch (e) { showError(box, 'The risk database is unavailable right now.'); }
-});
-
-if ($('omoReportBtn')) {
-  $('omoReportBtn').addEventListener('click', async () => {
-    const btn = $('omoReportBtn');
-    const msgBox = $('omoReportMsg');
-    const area = $('omoReportArea') ? $('omoReportArea').value.trim() : '';
-    const issueType = $('omoReportType') ? $('omoReportType').value : 'extortion';
-    const description = $('omoReportDesc') ? $('omoReportDesc').value.trim() : '';
-    if (!area || !description) {
-      if (msgBox) msgBox.innerHTML = '<div class="msg-box msg-err">Enter both the corridor/area name and verifiable details.</div>';
-      return;
-    }
-    btn.disabled = true;
-    btn.textContent = 'Submitting report…';
-    if (msgBox) msgBox.innerHTML = '';
-    try {
-      const res = await api('/api/tools/omonile-report', {
-        method: 'POST',
-        body: { area, issueType, description }
-      });
-      if (res && res.status === 'success') {
-        if (msgBox) msgBox.innerHTML = `<div class="msg-box msg-ok">${esc(res.message || 'Field report submitted for moderation.')}</div>`;
-        if ($('omoReportDesc')) $('omoReportDesc').value = '';
-      } else {
-        if (msgBox) msgBox.innerHTML = `<div class="msg-box msg-err">${esc((res && res.message) || 'Could not submit field report.')}</div>`;
-      }
-    } catch (err) {
-      if (msgBox) msgBox.innerHTML = '<div class="msg-box msg-err">Field reporting service is temporarily unreachable.</div>';
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Submit Field Report';
-    }
-  });
-}
-
-/* Tool 4 (3-Sector FCT Fee Calculators & Linked Reserves) moved cleanly to /js/fee-calculator.js */
-
-/* escrow */
-$('escrowAmount').addEventListener('input', e => {
-  const n = numOnly(e.target.value);
-  e.target.value = n ? n.toLocaleString('en-NG') : '';
-});
-$('escrowCreateBtn').addEventListener('click', async () => {
-  const u = session.get(), box = $('escrowResult'), amt = numOnly($('escrowAmount').value);
-  if (!u) return showError(box, 'Log in to open an escrow deal.');
-  if (amt <= 0) return showError(box, 'Enter the deal value.');
-
-  const sector = $('escrowSector') ? $('escrowSector').value : 'land';
-  const currency = $('escrowCurrency') ? $('escrowCurrency').value : 'NGN';
-  const milestonesCount = $('escrowMilestonesCount') ? (parseInt($('escrowMilestonesCount').value, 10) || 6) : 3;
-  const partiesKycCount = $('escrowPartiesKyc') ? (parseInt($('escrowPartiesKyc').value, 10) || 2) : 2;
-  const scenario = $('escrowScenario') ? $('escrowScenario').value : 'default';
-
-  box.className = 'result-box show'; box.innerHTML = 'Opening escrow & computing E01-E08 mechanics…';
-  try {
-    const d = await api('/api/escrow/deals', {
-      method: 'POST',
-      body: {
-        gmail: u.gmail,
-        sector,
-        totalNgn: amt,
-        currency,
-        milestonesCount,
-        partiesKycCount,
-        scenario
-      }
+        if ($('omoReportArea')) $('omoReportArea').value = d.area;
+      } catch (e) { showError(box, 'The risk database is unavailable right now.'); }
     });
-    if (d.status !== 'success') return showError(box, d.message || 'Could not open the deal.');
-    sessionStorage.setItem('apexx_deal_id', d.dealId);
 
-    const tranchesHtml = (d.milestones || []).map(m =>
-      `<div class="kv-row"><span class="k">${esc(m.label)} (${m.pct}%)</span><span class="v">${ngn(amt * (m.pct / 100))}</span></div>`
-    ).join('');
+    if ($('omoReportBtn')) {
+      $('omoReportBtn').addEventListener('click', async () => {
+        const btn = $('omoReportBtn');
+        const msgBox = $('omoReportMsg');
+        const area = $('omoReportArea') ? $('omoReportArea').value.trim() : '';
+        const issueType = $('omoReportType') ? $('omoReportType').value : 'extortion';
+        const description = $('omoReportDesc') ? $('omoReportDesc').value.trim() : '';
+        if (!area || !description) {
+          if (msgBox) msgBox.innerHTML = '<div class="msg-box msg-err">Enter both the corridor/area name and verifiable details.</div>';
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = 'Submitting report…';
+        if (msgBox) msgBox.innerHTML = '';
+        try {
+          const res = await api('/api/tools/omonile-report', {
+            method: 'POST',
+            body: { area, issueType, description }
+          });
+          if (res && res.status === 'success') {
+            if (msgBox) msgBox.innerHTML = `<div class="msg-box msg-ok">${esc(res.message || 'Field report submitted for moderation.')}</div>`;
+            if ($('omoReportDesc')) $('omoReportDesc').value = '';
+          } else {
+            if (msgBox) msgBox.innerHTML = `<div class="msg-box msg-err">${esc((res && res.message) || 'Could not submit field report.')}</div>`;
+          }
+        } catch (err) {
+          if (msgBox) msgBox.innerHTML = '<div class="msg-box msg-err">Field reporting service is temporarily unreachable.</div>';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Submit Field Report';
+        }
+      });
+    }
 
-    const ef = d.escrowFees || {};
-    const escrowFeeRows = `
+    /* Tool 4 (3-Sector FCT Fee Calculators & Linked Reserves) moved cleanly to /js/fee-calculator.js */
+
+    /* escrow */
+    $('escrowAmount').addEventListener('input', e => {
+      const n = numOnly(e.target.value);
+      e.target.value = n ? n.toLocaleString('en-NG') : '';
+    });
+    $('escrowCreateBtn').addEventListener('click', async () => {
+      const u = session.get(), box = $('escrowResult'), amt = numOnly($('escrowAmount').value);
+      if (!u) return showError(box, 'Log in to open an escrow deal.');
+      if (amt <= 0) return showError(box, 'Enter the deal value.');
+
+      const sector = $('escrowSector') ? $('escrowSector').value : 'land';
+      const currency = $('escrowCurrency') ? $('escrowCurrency').value : 'NGN';
+      const milestonesCount = $('escrowMilestonesCount') ? (parseInt($('escrowMilestonesCount').value, 10) || 6) : 3;
+      const partiesKycCount = $('escrowPartiesKyc') ? (parseInt($('escrowPartiesKyc').value, 10) || 2) : 2;
+      const scenario = $('escrowScenario') ? $('escrowScenario').value : 'default';
+
+      box.className = 'result-box show'; box.innerHTML = 'Opening escrow & computing E01-E08 mechanics…';
+      try {
+        const d = await api('/api/escrow/deals', {
+          method: 'POST',
+          body: {
+            gmail: u.gmail,
+            sector,
+            totalNgn: amt,
+            currency,
+            milestonesCount,
+            partiesKycCount,
+            scenario
+          }
+        });
+        if (d.status !== 'success') return showError(box, d.message || 'Could not open the deal.');
+        sessionStorage.setItem('apexx_deal_id', d.dealId);
+
+        const tranchesHtml = (d.milestones || []).map(m =>
+          `<div class="kv-row"><span class="k">${esc(m.label)} (${m.pct}%)</span><span class="v">${ngn(amt * (m.pct / 100))}</span></div>`
+        ).join('');
+
+        const ef = d.escrowFees || {};
+        const escrowFeeRows = `
       <div style="margin-top:14px; padding-top:10px; border-top:1px solid var(--line);">
         <div class="fee-section-title">Escrow &amp; Payments Schedule (E01-E07 · ${esc(scenario)} Scenario)</div>
         <div class="kv-row"><span class="k">E01 Escrow / Trust Service Fee</span><span class="v">${ngn(ef.serviceFeeE01)}</span></div>
@@ -7670,37 +7937,37 @@ $('escrowCreateBtn').addEventListener('click', async () => {
       </div>
     `;
 
-    const cf = d.cashFlowItems || {};
-    const cashFlowHtml = d.sector === 'escrow_construction'
-      ? `<div style="margin-top:12px; padding:10px 12px; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px;">
+        const cf = d.cashFlowItems || {};
+        const cashFlowHtml = d.sector === 'escrow_construction'
+          ? `<div style="margin-top:12px; padding:10px 12px; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px;">
            <div class="fee-section-title">Construction Cash-Flow Timing Items</div>
            <div class="kv-row"><span class="k">Mobilization Advance (25%)</span><span class="v">${ngn(cf.mobilizationAdvance25Pct)}</span></div>
            <div class="kv-row"><span class="k">Retention Held Until Defects Period Ends (7.5%)</span><span class="v">${ngn(cf.retentionHoldback7_5Pct)}</span></div>
            <div class="kv-row"><span class="k">Performance Bond Face Value (7.5%)</span><span class="v">${ngn(cf.performanceBondFaceValue7_5Pct)}</span></div>
          </div>`
-      : '';
+          : '';
 
-    box.innerHTML = `<span class="verdict v-clear">Escrow opened · ${esc(d.dealCode || '#' + d.dealId)} (${esc(d.sector.replace(/_/g, ' '))})</span>` +
-      tranchesHtml +
-      escrowFeeRows +
-      cashFlowHtml +
-      `<p style="margin-top:12px; font-size:12.5px; color:rgba(8,24,48,.65);">Funds release only after each stage is independently verified. Track progress under Live build dashboard.</p>`;
-    loadMilestones();
-  } catch (e) { showError(box, 'Escrow is unavailable right now.'); }
-});
+        box.innerHTML = `<span class="verdict v-clear">Escrow opened · ${esc(d.dealCode || '#' + d.dealId)} (${esc(d.sector.replace(/_/g, ' '))})</span>` +
+          tranchesHtml +
+          escrowFeeRows +
+          cashFlowHtml +
+          `<p style="margin-top:12px; font-size:12.5px; color:rgba(8,24,48,.65);">Funds release only after each stage is independently verified. Track progress under Live build dashboard.</p>`;
+        loadMilestones();
+      } catch (e) { showError(box, 'Escrow is unavailable right now.'); }
+    });
 
-/* live build */
-async function loadMilestones() {
-  const wrap = $('buildMilestones');
-  const dealId = sessionStorage.getItem('apexx_deal_id');
-  if (typeof window.loadConstructionBudgetSummary === 'function') {
-    window.loadConstructionBudgetSummary();
-  }
-  if (!dealId) { wrap.innerHTML = '<div class="dash-note" style="margin-top:0;">No active build yet. Open an escrow deal and your milestones will appear here.</div>'; return; }
-  wrap.innerHTML = 'Loading milestones…';
-  try {
-    const d = await api(`/api/escrow/deals/${dealId}/milestones`);
-    wrap.innerHTML = (d.milestones || []).map((m, i) => `
+    /* live build */
+    async function loadMilestones() {
+      const wrap = $('buildMilestones');
+      const dealId = sessionStorage.getItem('apexx_deal_id');
+      if (typeof window.loadConstructionBudgetSummary === 'function') {
+        window.loadConstructionBudgetSummary();
+      }
+      if (!dealId) { wrap.innerHTML = '<div class="dash-note" style="margin-top:0;">No active build yet. Open an escrow deal and your milestones will appear here.</div>'; return; }
+      wrap.innerHTML = 'Loading milestones…';
+      try {
+        const d = await api(`/api/escrow/deals/${dealId}/milestones`);
+        wrap.innerHTML = (d.milestones || []).map((m, i) => `
       <div class="milestone">
         <div class="ms-dot ${m.status === 'verified' || m.status === 'VERIFIED' ? 'done' : ''}">${m.status === 'verified' || m.status === 'VERIFIED' ? '<svg class="i" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="5,13 10,18 19,7"/></svg>' : i + 1}</div>
         <div class="ms-body">
@@ -7708,8 +7975,8 @@ async function loadMilestones() {
           <div class="d">${m.status === 'verified' || m.status === 'VERIFIED' ? 'Verified ' + timeLabel(m.verified_at) : 'Awaiting independent verification'}</div>
         </div>
       </div>`).join('') || '<div class="dash-note" style="margin-top:0;">No milestones on this deal yet.</div>';
-  } catch (e) { wrap.innerHTML = '<div class="dash-note" style="margin-top:0;">Couldn\'t load milestones right now.</div>'; }
-}
+      } catch (e) { wrap.innerHTML = '<div class="dash-note" style="margin-top:0;">Couldn\'t load milestones right now.</div>'; }
+    }
     /* Drone/evidence upload UI removed from the customer dashboard — see the
        dash-card note above for why. The real inspector-facing upload flow
        belongs in the admin panel (Phase 3), not here. */
@@ -8385,9 +8652,9 @@ async function loadMilestones() {
               </thead>
               <tbody>
                 ${deeds.map(d => {
-                  const vCls = d.verdict === 'clear' ? 'v-clear' : d.verdict === 'high_risk' ? 'v-risk' : 'v-review';
-                  const dlBtn = d.r2_key ? `<a href="${API_BASE}/api/documents/download?key=${encodeURIComponent(d.r2_key)}" target="_blank" class="admin-top-btn" style="padding:3px 7px; font-size:10.5px; display:inline-flex; border-color:var(--line); color:var(--ink);">File</a>` : '';
-                  return `
+              const vCls = d.verdict === 'clear' ? 'v-clear' : d.verdict === 'high_risk' ? 'v-risk' : 'v-review';
+              const dlBtn = d.r2_key ? `<a href="${API_BASE}/api/documents/download?key=${encodeURIComponent(d.r2_key)}" target="_blank" class="admin-top-btn" style="padding:3px 7px; font-size:10.5px; display:inline-flex; border-color:var(--line); color:var(--ink);">File</a>` : '';
+              return `
                   <tr>
                     <td style="font-weight:700;">${esc((d.doc_type || '—').replace(/_/g, ' '))}</td>
                     <td>${esc(d.reg_number || '—')}</td>
@@ -8400,7 +8667,7 @@ async function loadMilestones() {
                       ${dlBtn}
                     </td>
                   </tr>`;
-                }).join('')}
+            }).join('')}
               </tbody>
             </table>
           </div>`;
