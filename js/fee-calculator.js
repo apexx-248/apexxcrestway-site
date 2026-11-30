@@ -129,8 +129,13 @@
 
     box.innerHTML = `
       <div class="fee-plan-banner">
-        <strong>Planning Estimate (${escHtml(data.state)} · ${escHtml(data.scenario)} Scenario${data.districtTier ? ` · ${escHtml(data.districtTier)} Tier ${data.tierMultiplier}x` : ''})</strong>
-        <span>Confirm every rate against official AGIS / FCDA / NRS schedules before quoting a client.</span>
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
+          <div>
+            <strong>Planning Estimate (${escHtml(data.state)} · ${escHtml(data.scenario)} Scenario${data.districtTier ? ` · ${escHtml(data.districtTier)} Tier ${data.tierMultiplier}x` : ''})</strong>
+            <div style="margin-top:2px;">Confirm every rate against official AGIS / FCDA / NRS schedules before quoting a client.</div>
+          </div>
+          <button type="button" class="btn-sm ghost" id="feePrintBtn" style="padding:5px 12px; height:auto; font-size:11.5px; background:#fff; border:1px solid #93c5fd; color:#1e40af;">Print / Save PDF Breakdown</button>
+        </div>
       </div>
 
       <div class="fee-hero-total">
@@ -193,6 +198,10 @@
         applyConstructionScheduleToEscrow(data);
       });
     }
+    const printBtn = byId('feePrintBtn');
+    if (printBtn) {
+      printBtn.addEventListener('click', () => window.print());
+    }
   }
 
   function applyConstructionScheduleToEscrow(data) {
@@ -222,8 +231,11 @@
 
     box.className = 'result-box show';
     box.innerHTML = `
-      <div style="font-size:14px; font-weight:800; color:var(--ink); margin-bottom:12px;">
-        Statutory Outlay Breakdown · ${escHtml(d.state)}
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <div style="font-size:14px; font-weight:800; color:var(--ink);">
+          Statutory Outlay Breakdown · ${escHtml(d.state)}
+        </div>
+        <button type="button" class="btn-sm ghost" id="feeLegacyPrintBtn" style="padding:5px 12px; height:auto; font-size:11.5px; background:#fff; border:1px solid #cbd5e1; color:#1e40af;">Print / Save PDF Breakdown</button>
       </div>
       ${row('Purchase Price', d.propertyPrice)}
       ${row('Agency & Brokerage Fee', b.agencyFee, `${b.agencyPct}% standard`)}
@@ -241,6 +253,10 @@
         <span class="v" style="font-size:16px; font-weight:800; color:#1d4ed8;">${ngnFmt(d.grandTotal)}</span>
       </div>
     `;
+    const legacyPrintBtn = byId('feeLegacyPrintBtn');
+    if (legacyPrintBtn) {
+      legacyPrintBtn.addEventListener('click', () => window.print());
+    }
   }
 
   async function runFeeCalculation() {
