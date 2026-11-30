@@ -53,7 +53,7 @@
     if (clientView) clientView.style.display = 'none';
     if (dataOpsPane) dataOpsPane.style.display = 'flex';
     if (detailPane) detailPane.style.display = 'flex';
-    if (workspace) workspace.classList.add('mobile-detail-open');
+    if (workspace) workspace.classList.add('mobile-detail-active');
 
     const dropdown = byId('adminSystemDropdown');
     if (dropdown) dropdown.style.display = 'none';
@@ -69,8 +69,8 @@
       emptyPrompt.style.display = 'flex';
     }
     const workspace = byId('adminWorkspace');
-    if (workspace && window.innerWidth <= 900) {
-      workspace.classList.remove('mobile-detail-open');
+    if (workspace && window.innerWidth <= 860) {
+      workspace.classList.remove('mobile-detail-active');
     }
   }
 
