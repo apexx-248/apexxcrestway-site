@@ -2978,6 +2978,299 @@
       max-width: 100%;
     }
 
+    /* ===== PHASE 2/3 3-SECTOR FEE CALCULATOR & ESCROW MECHANICS CSS ===== */
+    .fee-sector-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .fee-sector-tab {
+      padding: 8px 14px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+    }
+
+    .fee-sector-tab:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .fee-sector-tab.active {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .fee-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .fee-plan-banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: #1e40af;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 14px;
+    }
+
+    .fee-hero-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .fee-hero-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: #475569;
+    }
+
+    .fee-hero-base {
+      font-size: 12.5px;
+      color: #64748b;
+      margin-top: 3px;
+      font-family: var(--mono);
+    }
+
+    .fee-hero-right {
+      text-align: right;
+    }
+
+    .fee-hero-amount {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+      font-family: var(--mono);
+    }
+
+    .fee-hero-pct {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1d4ed8;
+      margin-top: 2px;
+    }
+
+    .fee-groups-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .fee-summary-tile {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .fee-tile-label {
+      font-size: 11.5px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .fee-tile-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+      font-family: var(--mono);
+      margin-top: 4px;
+    }
+
+    .fee-tile-sub {
+      font-size: 11px;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    .fee-split-card,
+    .fee-cashflow-card,
+    .fee-notes-card,
+    .fee-budget-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .fee-section-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: #475569;
+      margin-bottom: 10px;
+    }
+
+    .fee-payer-row,
+    .fee-kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 12.5px;
+    }
+
+    .fee-payer-row:last-child,
+    .fee-kv-row:last-child {
+      border-bottom: none;
+    }
+
+    .fee-payer-name,
+    .fee-kv-k {
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .fee-kv-sub {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .fee-payer-share {
+      font-size: 11.5px;
+      color: #64748b;
+      font-family: var(--mono);
+    }
+
+    .fee-payer-amt,
+    .fee-kv-v {
+      font-weight: 700;
+      color: #0f172a;
+      font-family: var(--mono);
+    }
+
+    .fee-escrow-handoff {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+
+    .fee-handoff-hint {
+      font-size: 12px;
+      color: #475569;
+    }
+
+    .fee-schedule-wrap {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .fee-schedule-table td,
+    .fee-schedule-table th {
+      font-family: var(--sans);
+      vertical-align: top;
+    }
+
+    .fee-code-cell,
+    .fee-mono-cell,
+    .fee-amt-cell {
+      font-family: var(--mono) !important;
+      white-space: nowrap;
+    }
+
+    .fee-amt-cell {
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .fee-item-title {
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .fee-item-meta {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .fee-item-note {
+      font-size: 11px;
+      color: #1d4ed8;
+      margin-top: 2px;
+    }
+
+    .fee-row-excluded {
+      opacity: .52;
+      background: #f8fafc;
+    }
+
+    .fee-payer-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+
+    .fee-notes-card ul {
+      margin: 0 0 0 18px;
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.55;
+    }
+
+    .fee-mat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .fee-mat-chip {
+      font-size: 11px;
+      font-family: var(--mono);
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+      padding: 4px 8px;
+      border-radius: 5px;
+    }
+
     /* chat */
     .dash-chat-wrap {
       display: flex;
@@ -5283,72 +5576,222 @@
               </div>
             </div>
 
-            <!-- STATUTORY CLOSING COST CALCULATOR (Tool 4) -->
+            <!-- STATUTORY & 3-SECTOR FCT FEE CALCULATORS (Tool 4) -->
             <div id="userView-fees" style="display:none;">
               <div class="dash-card">
-                <h3>Statutory Closing Cost & Fee Calculator</h3>
-                <p>Compute statutory closing costs, agency fees, legal conveyance, stamp duties, and Governor's Consent based on official state land bureau rate schedules.</p>
-                <div class="tool-form" style="grid-template-columns:1.5fr 1fr 1.2fr; display:grid; gap:12px;">
-                  <div>
-                    <label>Property / Land Price (₦)</label>
-                    <input type="text" id="feePrice" inputmode="numeric" placeholder="25,000,000" value="25,000,000">
-                  </div>
-                  <div>
-                    <label>State Jurisdiction</label>
-                    <select id="feeState">
-                      <option value="Lagos" selected>Lagos State</option>
-                      <option value="Abuja">FCT Abuja</option>
-                      <option value="Ogun">Ogun State</option>
-                      <option value="Rivers">Rivers State</option>
-                      <option value="Oyo">Oyo State</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label>Title & Transaction Type</label>
-                    <select id="feeTitleType">
-                      <option value="governor_consent" selected>Governor's Consent / Deed Assignment</option>
-                      <option value="cofo_direct">Direct Allocation / Primary C of O</option>
-                      <option value="gazette_excision">Gazetted Excision / Community Regularisation</option>
-                    </select>
+                <h3>Transaction &amp; Construction Fee Calculators</h3>
+                <p>Select your transaction sector below. Land, Real Estate Sale, and Escrow Construction schedules are strictly separated so fees, taxes, and cash-flow reserves remain transparent.</p>
+
+                <div class="fee-sector-tabs" role="tablist" aria-label="Fee Calculator Sectors">
+                  <button type="button" class="fee-sector-tab active" data-sector="land">Land Acquisition (FCT)</button>
+                  <button type="button" class="fee-sector-tab" data-sector="real_estate">Real Estate Sale (FCT)</button>
+                  <button type="button" class="fee-sector-tab" data-sector="escrow_construction">Escrow Construction (FCT)</button>
+                  <button type="button" class="fee-sector-tab" data-sector="legacy">Other States Schedule</button>
+                </div>
+
+                <!-- TAB 1: LAND (FCT) -->
+                <div id="feePanel-land">
+                  <div class="fee-grid-3">
+                    <div>
+                      <label>District Tier (FCT Abuja)</label>
+                      <select id="feeLandTier">
+                        <option value="Prime">Prime (3.0x — Maitama, Asokoro, Wuse II, CBD, Guzape)</option>
+                        <option value="Mid" selected>Mid (1.5x — Gwarinpa, Jabi, Utako, Life Camp, Lugbe, Kubwa, Dawaki)</option>
+                        <option value="Outer">Outer (1.0x — Kuje, Kwali, Abaji, Bwari, Gwagwalada, Karshi)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label>Land Purchase Value (₦)</label>
+                      <input type="text" id="feeLandValue" inputmode="numeric" value="50,000,000">
+                    </div>
+                    <div>
+                      <label>Plot Size (sqm)</label>
+                      <input type="text" id="feeLandSqm" inputmode="numeric" value="600">
+                    </div>
+                    <div>
+                      <label>Seller's Estimated Gain (₦ for CGT)</label>
+                      <input type="text" id="feeLandSellerGain" inputmode="numeric" value="15,000,000">
+                    </div>
+                    <div>
+                      <label>Approval Delay (months)</label>
+                      <input type="number" id="feeLandDelay" min="0" max="60" value="3">
+                    </div>
+                    <div>
+                      <label>Rate Scenario</label>
+                      <select id="feeLandScenario">
+                        <option value="min">Minimum (Conservative Low)</option>
+                        <option value="default" selected>Default (Market Midpoint)</option>
+                        <option value="max">Maximum (Conservative High)</option>
+                      </select>
+                    </div>
                   </div>
                 </div>
-                <div class="tool-actions" style="margin-top:14px;">
-                  <button class="btn-sm" id="feeBtn">Calculate True Acquisition Cost</button>
+
+                <!-- TAB 2: REAL ESTATE (FCT) -->
+                <div id="feePanel-real_estate" style="display:none;">
+                  <div class="fee-grid-3">
+                    <div>
+                      <label>District Tier (FCT Abuja)</label>
+                      <select id="feeReTier">
+                        <option value="Prime">Prime (3.0x — Maitama, Asokoro, Wuse II, CBD, Guzape)</option>
+                        <option value="Mid" selected>Mid (1.5x — Gwarinpa, Jabi, Utako, Life Camp, Lugbe, Kubwa, Dawaki)</option>
+                        <option value="Outer">Outer (1.0x — Kuje, Kwali, Abaji, Bwari, Gwagwalada, Karshi)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label>Completed Property Sale Price (₦)</label>
+                      <input type="text" id="feeReSalePrice" inputmode="numeric" value="250,000,000">
+                    </div>
+                    <div>
+                      <label>Rate Scenario</label>
+                      <select id="feeReScenario">
+                        <option value="min">Minimum (Conservative Low)</option>
+                        <option value="default" selected>Default (Market Midpoint)</option>
+                        <option value="max">Maximum (Conservative High)</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TAB 3: ESCROW CONSTRUCTION (FCT) -->
+                <div id="feePanel-escrow_construction" style="display:none;">
+                  <div class="fee-grid-3">
+                    <div>
+                      <label>Construction Cost Contract Sum (₦)</label>
+                      <input type="text" id="feeConCost" inputmode="numeric" value="120,000,000">
+                    </div>
+                    <div>
+                      <label>Built-up Area (sqm)</label>
+                      <input type="text" id="feeConSqm" inputmode="numeric" value="400">
+                    </div>
+                    <div>
+                      <label>Escrow Value (₦)</label>
+                      <input type="text" id="feeConEscrow" inputmode="numeric" value="120,000,000">
+                    </div>
+                    <div>
+                      <label>Escrow Milestones (count)</label>
+                      <input type="number" id="feeConMilestones" min="1" max="24" value="6">
+                    </div>
+                    <div>
+                      <label>Parties to KYC (count)</label>
+                      <input type="number" id="feeConParties" min="1" max="20" value="2">
+                    </div>
+                    <div>
+                      <label>Projected Project Profit (₦ for CIT)</label>
+                      <input type="text" id="feeConProfit" inputmode="numeric" value="30,000,000">
+                    </div>
+                    <div>
+                      <label>Rate Scenario</label>
+                      <select id="feeConScenario">
+                        <option value="min">Minimum (Conservative Low)</option>
+                        <option value="default" selected>Default (Market Midpoint)</option>
+                        <option value="max">Maximum (Conservative High)</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TAB 4: OTHER STATES LEGACY SCHEDULE -->
+                <div id="feePanel-legacy" style="display:none;">
+                  <div class="fee-grid-3">
+                    <div>
+                      <label>Property / Land Price (₦)</label>
+                      <input type="text" id="feeLegacyPrice" inputmode="numeric" value="50,000,000">
+                    </div>
+                    <div>
+                      <label>State Jurisdiction</label>
+                      <select id="feeLegacyState">
+                        <option value="Lagos" selected>Lagos State</option>
+                        <option value="Abuja">FCT Abuja (Legacy)</option>
+                        <option value="Ogun">Ogun State</option>
+                        <option value="Rivers">Rivers State</option>
+                        <option value="Oyo">Oyo State</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label>Title &amp; Transaction Type</label>
+                      <select id="feeLegacyTitle">
+                        <option value="governor_consent" selected>Governor's Consent / Deed Assignment</option>
+                        <option value="cofo_direct">Direct Allocation / Primary C of O</option>
+                        <option value="gazette_excision">Gazetted Excision / Community Regularisation</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tool-actions" style="margin-top:16px;">
+                  <button type="button" class="btn-sm" id="feeBtn" style="background:#1d4ed8; color:#fff; border:none;">Calculate Sector Fee Schedule</button>
                 </div>
                 <div class="result-box" id="feeResult"></div>
-                <div class="dash-note">Calculated in accordance with Lagos State Lands Bureau Regulations, FIRS Stamp Duties Act Cap S8, and NBA Legal Practitioners Remuneration Scale. Final settlement figures are locked in escrow prior to disbursement.</div>
+                <div class="dash-note">FCT sector figures are planning estimates referencing AGIS, FCDA, FCTA, and Nigeria Tax Act 2025 / NRS schedules. Confirm current official schedules before quoting a client.</div>
               </div>
             </div>
 
-            <!-- ESCROW (Tool 6) -->
+            <!-- ESCROW (Tool 6 — Wired to E01-E08 & Cash-Flow Mechanics) -->
             <div id="userView-escrow" style="display:none;">
               <div class="dash-card">
-                <h3>Milestone-based escrow</h3>
-                <p>Your funds sit in escrow and are released in tranches: 20% on title verification, 40% on physical allocation, 40% on deed execution. Nothing moves until the stage is independently verified.</p>
-                <div class="tool-form two">
-                  <div><label>Deal value (₦)</label><input type="text" id="escrowAmount" inputmode="numeric" placeholder="45,000,000"></div>
-                  <div><label>Settlement currency</label><select id="escrowCurrency">
-                      <option>NGN</option>
-                      <option>USD</option>
-                      <option>GBP</option>
-                      <option>EUR</option>
-                    </select></div>
+                <h3>Milestone-Based Escrow</h3>
+                <p>Configure Land Acquisition (3 fixed tranches: 20% / 40% / 40%) or Escrow Construction tranches with full E01-E08 escrow fee transparency and mobilization/retention schedules.</p>
+                <div class="fee-grid-3">
+                  <div>
+                    <label>Contract Sector</label>
+                    <select id="escrowSector">
+                      <option value="land" selected>Land Acquisition (3 Milestones)</option>
+                      <option value="escrow_construction">Escrow Construction (Configurable Tranches)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label>Deal / Contract Value (₦)</label>
+                    <input type="text" id="escrowAmount" inputmode="numeric" placeholder="45,000,000" value="120,000,000">
+                  </div>
+                  <div>
+                    <label>Settlement Currency</label>
+                    <select id="escrowCurrency">
+                      <option value="NGN" selected>NGN</option>
+                      <option value="USD">USD (Applies E05 FX Spread)</option>
+                      <option value="GBP">GBP (Applies E05 FX Spread)</option>
+                      <option value="EUR">EUR (Applies E05 FX Spread)</option>
+                    </select>
+                  </div>
                 </div>
-                <div class="tool-actions"><button class="btn-sm" id="escrowCreateBtn">Open escrow deal</button></div>
+                <div id="escrowMilestonesGroup" class="fee-grid-3" style="display:none; margin-top:10px;">
+                  <div>
+                    <label>Construction Milestones (count)</label>
+                    <input type="number" id="escrowMilestonesCount" min="2" max="12" value="6">
+                  </div>
+                  <div>
+                    <label>Parties to KYC (count)</label>
+                    <input type="number" id="escrowPartiesKyc" min="1" max="20" value="2">
+                  </div>
+                  <div>
+                    <label>Fee Scenario</label>
+                    <select id="escrowScenario">
+                      <option value="min">Minimum</option>
+                      <option value="default" selected>Default</option>
+                      <option value="max">Maximum</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="tool-actions"><button type="button" class="btn-sm" id="escrowCreateBtn">Open Escrow Deal</button></div>
                 <div class="result-box" id="escrowResult"></div>
                 <div class="dash-note">This opens a tracked escrow request on our side — it does not yet move or hold real funds, since we don't have a licensed banking partner in place. Apexx Crestway is a technology and trust intermediary, not a bank or a licensed escrow agent in its own right, and won't claim to be one before that partnership is real.</div>
               </div>
             </div>
 
-            <!-- LIVE BUILD & DRONE VERIFICATION (Tool 8) -->
+            <!-- LIVE BUILD & BUDGET CONTROLS (Tool 8) -->
             <div id="userView-build" style="display:none;">
               <div class="dash-card">
-                <h3>Live construction dashboard</h3>
-                <p>Independent, time-stamped and geo-located evidence of progress, streamed to you directly rather than through a relative or a realtor.</p>
+                <h3>Live Construction Dashboard &amp; Tranches</h3>
+                <p>Independent, time-stamped and geo-located progress tranches tied directly to verified escrow inspections.</p>
                 <div id="buildMilestones" style="margin-top:14px;"></div>
               </div>
               <div class="dash-card">
-                <h3>Drone and site photo evidence</h3>
+                <h3>Construction Budget Reserves &amp; Cash-Flow Controls</h3>
+                <p>Tracks contingency (C09), price escalation buffer (C10 hedged against Tool 7 materials benchmarks), variations (C14), construction VAT (T01), and cash-flow retention/mobilization holds.</p>
+                <div id="buildBudgetSummary" style="margin-top:14px;"></div>
+              </div>
+              <div class="dash-card">
+                <h3>Drone and Site Photo Evidence</h3>
                 <p>Our inspectors upload time-stamped, geo-tagged drone footage and photographs against each milestone independently — customers view verified results here.</p>
                 <div class="dash-note" style="margin-top:0;">Evidence for your active milestones will appear above once an inspector visit is scheduled and completed.</div>
               </div>
@@ -5357,7 +5800,7 @@
             <!-- MATERIALS (Tool 7) -->
             <div id="userView-materials" style="display:none;">
               <div class="dash-card">
-                <h3>Supply Chain & Building Materials Price Index</h3>
+                <h3>Supply Chain &amp; Building Materials Price Index</h3>
                 <p>Empirical market prices for foundational construction materials across major Nigerian hubs (Lagos, Abuja, Ogun). Sourced directly from accredited distributors and manufacturers.</p>
                 <div id="materialList" style="margin-top:14px;"></div>
                 <div class="tool-actions" style="margin-top:14px;">
@@ -5367,7 +5810,7 @@
               </div>
             </div>
 
-            <!-- WALLET -->
+            <!-- WALLET (Tool 10) -->
             <div id="userView-wallet" style="display:none;">
               <div class="dash-card">
                 <h3>Digital wallet and cross-border payments</h3>
@@ -5386,7 +5829,8 @@
                     <div class="result-box" id="walletResult"></div>
                   </div>
                 </div>
-                <div class="dash-note">No licensed payment service provider is connected yet, and the AML/KYC checks a real version of this needs haven't been built. The rates this would show today are placeholders, not real quotes, so it's paused rather than left running on numbers that aren't true.</div>
+                <div id="walletPlanningFees" style="margin-top:16px; padding:14px; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px;"></div>
+                <div class="dash-note">No licensed payment service provider is connected yet, and the AML/KYC checks a real version of this needs haven't been built. Live FX quotes stay paused until a payment partner is live; the settlement parameters above (E03-E06) reflect our Escrow Construction planning model.</div>
               </div>
               <div class="dash-card">
                 <h3>Transaction history</h3>
@@ -6389,9 +6833,13 @@
       if (view === 'chat') { refreshChat(); chatTimer = setInterval(refreshChat, 4000); }
       if (view === 'materials') loadMaterials();
       if (view === 'build') loadMilestones();
-      if (view === 'wallet') loadWalletHistory();
+      if (view === 'wallet') {
+        loadWalletHistory();
+        if (typeof window.loadWalletFeeSchedule === 'function') window.loadWalletFeeSchedule();
+      }
       if (view === 'deed' && typeof window.loadUserDocuments === 'function') window.loadUserDocuments();
     }
+    window.switchView = switchView;
     document.querySelectorAll('.side-link[data-view]').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
 
     /* interests */
@@ -6623,71 +7071,7 @@ $('omoBtn').addEventListener('click', async () => {
   } catch (e) { showError(box, 'The risk database is unavailable right now.'); }
 });
 
-/* ================= TOOL 4: STATUTORY CLOSING COST CALCULATOR ================= */
-$('feePrice').addEventListener('input', e => {
-  const n = numOnly(e.target.value);
-  e.target.value = n ? n.toLocaleString('en-NG') : '';
-});
-
-$('feeBtn').addEventListener('click', async () => {
-  const box = $('feeResult');
-  const price = numOnly($('feePrice').value);
-  const state = $('feeState') ? $('feeState').value : 'Lagos';
-  const titleType = $('feeTitleType') ? $('feeTitleType').value : 'governor_consent';
-
-  if (price <= 0) return showError(box, 'Enter a valid property purchase price.');
-
-  box.className = 'result-box show';
-  box.innerHTML = 'Querying statutory fee schedules & calculating legal outlays…';
-
-  try {
-    const d = await api('/api/tools/fee-calculator', {
-      method: 'POST',
-      body: { priceNgn: price, state, titleType }
-    });
-
-    if (d.status !== 'success') return showError(box, d.message || 'Could not calculate statutory fees.');
-
-    const b = d.breakdown;
-    const row = (k, v, sub = '') => `
-      <div class="kv-row">
-        <span class="k">${k} ${sub ? `<small style="opacity:.7; font-size:11px;">(${sub})</small>` : ''}</span>
-        <span class="v">${ngn(v)}</span>
-      </div>`;
-
-    box.innerHTML = `
-      <div style="font-size:14px; font-weight:800; color:var(--ink); margin-bottom:12px;">
-        Statutory Outlay Breakdown · ${esc(d.state)}
-      </div>
-      ${row('Purchase Price', d.propertyPrice)}
-      ${row('Agency & Brokerage Fee', b.agencyFee, `${b.agencyPct}% AEAN standard`)}
-      ${row('Legal Conveyance Fee', b.legalFee, `${b.legalPct}% NBA scale`)}
-      ${row('Registered Cadastral Survey', b.surveyFee, 'SURCON regulated')}
-      ${row('Statutory Stamp Duty', b.stampDuty, `${b.stampPct}% FIRS / LIRS`)}
-      ${row('Governor\'s Consent / Ministerial Fee', b.governorConsentFee, `${b.consentPct}% State Lands Bureau`)}
-      ${row('Capital Gains Tax Reserve', b.capitalGainsTax, `${b.cgtPct}% CGT Act`)}
-      <div class="kv-row" style="background:rgba(197,168,128,.1); padding:6px 10px; border-radius:6px; margin:8px 0;">
-        <span class="k" style="font-weight:700;">Total Statutory Closing Costs</span>
-        <span class="v" style="font-weight:800; color:var(--gold-dark);">${ngn(b.totalHiddenFees)} (${b.feePercentageOfPrice}% of price)</span>
-      </div>
-      <div class="kv-row total" style="border-top:2px solid var(--ink); padding-top:10px; margin-top:8px;">
-        <span class="k" style="font-size:15px; font-weight:800;">Net Acquisition Outlay</span>
-        <span class="v" style="font-size:16px; font-weight:800; color:var(--blue);">${ngn(d.grandTotal)}</span>
-      </div>
-      ${
-        d.legalReferences && d.legalReferences.length ? `
-        <div style="margin-top:14px; font-size:11.5px; color:rgba(8,24,48,.6); border-top:1px solid var(--line); padding-top:8px;">
-          <b>Governing Statutory Authorities:</b>
-          <ul style="margin:4px 0 0 16px; padding:0;">
-            ${d.legalReferences.map(r => `<li>${esc(r)}</li>`).join('')}
-          </ul>
-        </div>` : ''
-      }
-    `;
-  } catch (e) {
-    showError(box, 'Fee schedule engine is unavailable right now.');
-  }
-});
+/* Tool 4 (3-Sector FCT Fee Calculators & Linked Reserves) moved cleanly to /js/fee-calculator.js */
 
 /* escrow */
 $('escrowAmount').addEventListener('input', e => {
@@ -6698,14 +7082,62 @@ $('escrowCreateBtn').addEventListener('click', async () => {
   const u = session.get(), box = $('escrowResult'), amt = numOnly($('escrowAmount').value);
   if (!u) return showError(box, 'Log in to open an escrow deal.');
   if (amt <= 0) return showError(box, 'Enter the deal value.');
-  box.className = 'result-box show'; box.innerHTML = 'Opening escrow…';
+
+  const sector = $('escrowSector') ? $('escrowSector').value : 'land';
+  const currency = $('escrowCurrency') ? $('escrowCurrency').value : 'NGN';
+  const milestonesCount = $('escrowMilestonesCount') ? (parseInt($('escrowMilestonesCount').value, 10) || 6) : 3;
+  const partiesKycCount = $('escrowPartiesKyc') ? (parseInt($('escrowPartiesKyc').value, 10) || 2) : 2;
+  const scenario = $('escrowScenario') ? $('escrowScenario').value : 'default';
+
+  box.className = 'result-box show'; box.innerHTML = 'Opening escrow & computing E01-E08 mechanics…';
   try {
-    const d = await api('/api/escrow/deals', { method: 'POST', body: { gmail: u.gmail, totalNgn: amt } });
+    const d = await api('/api/escrow/deals', {
+      method: 'POST',
+      body: {
+        gmail: u.gmail,
+        sector,
+        totalNgn: amt,
+        currency,
+        milestonesCount,
+        partiesKycCount,
+        scenario
+      }
+    });
     if (d.status !== 'success') return showError(box, d.message || 'Could not open the deal.');
     sessionStorage.setItem('apexx_deal_id', d.dealId);
-    const tranches = [['Title verification', .2], ['Physical allocation', .4], ['Deed execution', .4]];
-    box.innerHTML = `<span class="verdict v-clear">Escrow opened · deal #${d.dealId}</span>` +
-      tranches.map(([l, p]) => `<div class="kv-row"><span class="k">${l} (${p * 100}%)</span><span class="v">${ngn(amt * p)}</span></div>`).join('') +
+
+    const tranchesHtml = (d.milestones || []).map(m =>
+      `<div class="kv-row"><span class="k">${esc(m.label)} (${m.pct}%)</span><span class="v">${ngn(amt * (m.pct / 100))}</span></div>`
+    ).join('');
+
+    const ef = d.escrowFees || {};
+    const escrowFeeRows = `
+      <div style="margin-top:14px; padding-top:10px; border-top:1px solid var(--line);">
+        <div class="fee-section-title">Escrow &amp; Payments Schedule (E01-E07 · ${esc(scenario)} Scenario)</div>
+        <div class="kv-row"><span class="k">E01 Escrow / Trust Service Fee</span><span class="v">${ngn(ef.serviceFeeE01)}</span></div>
+        <div class="kv-row"><span class="k">E02 Milestone Inspection &amp; Verification (${d.milestonesCount} releases)</span><span class="v">${ngn(ef.inspectionE02)}</span></div>
+        <div class="kv-row"><span class="k">E03 &amp; E04 Bank Transfer &amp; Capped Gateway Fees</span><span class="v">${ngn(ef.bankAndGatewayE03E04)}</span></div>
+        ${ef.fxSpreadE05 > 0 ? `<div class="kv-row"><span class="k">E05 Diaspora FX Conversion Spread (${esc(currency)})</span><span class="v">${ngn(ef.fxSpreadE05)}</span></div>` : ''}
+        <div class="kv-row"><span class="k">E06 KYC &amp; AML Screening (${partiesKycCount} parties)</span><span class="v">${ngn(ef.kycScreeningE06)}</span></div>
+        <div class="kv-row"><span class="k">E07 Escrow Legal Agreement</span><span class="v">${ngn(ef.legalAgreementE07)}</span></div>
+        <div class="kv-row"><span class="k"><b>Total Escrow &amp; Settlement Overhead</b></span><span class="v" style="color:#1d4ed8;"><b>${ngn(ef.totalEscrowPaymentFees)}</b></span></div>
+      </div>
+    `;
+
+    const cf = d.cashFlowItems || {};
+    const cashFlowHtml = d.sector === 'escrow_construction'
+      ? `<div style="margin-top:12px; padding:10px 12px; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px;">
+           <div class="fee-section-title">Construction Cash-Flow Timing Items</div>
+           <div class="kv-row"><span class="k">Mobilization Advance (25%)</span><span class="v">${ngn(cf.mobilizationAdvance25Pct)}</span></div>
+           <div class="kv-row"><span class="k">Retention Held Until Defects Period Ends (7.5%)</span><span class="v">${ngn(cf.retentionHoldback7_5Pct)}</span></div>
+           <div class="kv-row"><span class="k">Performance Bond Face Value (7.5%)</span><span class="v">${ngn(cf.performanceBondFaceValue7_5Pct)}</span></div>
+         </div>`
+      : '';
+
+    box.innerHTML = `<span class="verdict v-clear">Escrow opened · ${esc(d.dealCode || '#' + d.dealId)} (${esc(d.sector.replace(/_/g, ' '))})</span>` +
+      tranchesHtml +
+      escrowFeeRows +
+      cashFlowHtml +
       `<p style="margin-top:12px; font-size:12.5px; color:rgba(8,24,48,.65);">Funds release only after each stage is independently verified. Track progress under Live build dashboard.</p>`;
     loadMilestones();
   } catch (e) { showError(box, 'Escrow is unavailable right now.'); }
@@ -6715,16 +7147,19 @@ $('escrowCreateBtn').addEventListener('click', async () => {
 async function loadMilestones() {
   const wrap = $('buildMilestones');
   const dealId = sessionStorage.getItem('apexx_deal_id');
+  if (typeof window.loadConstructionBudgetSummary === 'function') {
+    window.loadConstructionBudgetSummary();
+  }
   if (!dealId) { wrap.innerHTML = '<div class="dash-note" style="margin-top:0;">No active build yet. Open an escrow deal and your milestones will appear here.</div>'; return; }
   wrap.innerHTML = 'Loading milestones…';
   try {
     const d = await api(`/api/escrow/deals/${dealId}/milestones`);
     wrap.innerHTML = (d.milestones || []).map((m, i) => `
       <div class="milestone">
-        <div class="ms-dot ${m.status === 'verified' ? 'done' : ''}">${m.status === 'verified' ? '<svg class="i" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="5,13 10,18 19,7"/></svg>' : i + 1}</div>
+        <div class="ms-dot ${m.status === 'verified' || m.status === 'VERIFIED' ? 'done' : ''}">${m.status === 'verified' || m.status === 'VERIFIED' ? '<svg class="i" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="5,13 10,18 19,7"/></svg>' : i + 1}</div>
         <div class="ms-body">
           <div class="t">${esc(m.label)} · ${m.pct}%</div>
-          <div class="d">${m.status === 'verified' ? 'Verified ' + timeLabel(m.verified_at) : 'Awaiting independent verification'}</div>
+          <div class="d">${m.status === 'verified' || m.status === 'VERIFIED' ? 'Verified ' + timeLabel(m.verified_at) : 'Awaiting independent verification'}</div>
         </div>
       </div>`).join('') || '<div class="dash-note" style="margin-top:0;">No milestones on this deal yet.</div>';
   } catch (e) { wrap.innerHTML = '<div class="dash-note" style="margin-top:0;">Couldn\'t load milestones right now.</div>'; }
@@ -7426,6 +7861,7 @@ async function loadMilestones() {
     navigate(initialRoute, false);
   </script>
   <script src="/js/deed-scanner.js?v=20261130"></script>
+  <script src="/js/fee-calculator.js?v=20261130"></script>
 </body>
 
 </html>
