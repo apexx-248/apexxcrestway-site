@@ -4888,6 +4888,96 @@
       .admin-ops-pane {
         padding: 14px;
       }
+
+      /* CHAT ATTACHMENTS MOBILE */
+      .chat-img-att {
+        max-width: 190px;
+      }
+    }
+
+    .chat-attach-btn {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .chat-attach-btn:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .chat-file-preview {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      background: #eff6ff;
+      border-top: 1px solid #bfdbfe;
+      font-size: 12px;
+      color: #1e3a8a;
+    }
+
+    .chat-file-preview.show {
+      display: flex;
+    }
+
+    .chat-file-preview button {
+      background: none;
+      border: none;
+      color: #1e40af;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .chat-img-att {
+      display: block;
+      max-width: 240px;
+      max-height: 200px;
+      border-radius: 8px;
+      object-fit: cover;
+      margin-top: 6px;
+      border: 1px solid rgba(8, 24, 48, 0.12);
+      background: #ffffff;
+    }
+
+    .chat-doc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #081830;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      max-width: 100%;
+    }
+
+    .msg-entry.out .chat-doc-pill {
+      background: rgba(255, 255, 255, 0.96);
+      color: #081830;
+    }
+
+    .chat-doc-pill span.sz {
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 500;
     }
   </style>
 </head>
@@ -6349,8 +6439,18 @@
         <div class="dash-chat-empty">Say hello. You're talking to our customer care team, not a bot.
         </div>
       </div>
+      <div class="chat-file-preview" id="dashChatFilePreview">
+        <span id="dashChatFileLabel"></span>
+        <button type="button" id="dashChatFileClear" aria-label="Remove attachment">×</button>
+      </div>
       <div class="dash-chat-input">
-        <input type="text" id="dashChatInput" placeholder="Type a message…">
+        <input type="file" id="dashChatFileInput" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt,.csv" style="display:none;">
+        <button type="button" class="chat-attach-btn" id="dashChatAttachBtn" title="Attach image or document" aria-label="Attach image or document">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+          </svg>
+        </button>
+        <input type="text" id="dashChatInput" placeholder="Type a message or attach a file…">
         <button id="dashChatSendBtn">Send</button>
       </div>
     </div>
@@ -6915,8 +7015,18 @@
               <div id="adminTab-chat" class="admin-tab-pane" style="display:none; height:100%;">
                 <div class="admin-chat-container">
                   <div class="admin-chat-messages" id="adminChatBody"></div>
+                  <div class="chat-file-preview" id="adminChatFilePreview">
+                    <span id="adminChatFileLabel"></span>
+                    <button type="button" id="adminChatFileClear" aria-label="Remove attachment">×</button>
+                  </div>
                   <div class="admin-chat-footer">
-                    <input type="text" id="adminChatInput" placeholder="Reply to member…">
+                    <input type="file" id="adminChatFileInput" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt,.csv" style="display:none;">
+                    <button type="button" class="chat-attach-btn" id="adminChatAttachBtn" title="Attach image or document" aria-label="Attach image or document">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+                      </svg>
+                    </button>
+                    <input type="text" id="adminChatInput" placeholder="Reply or attach a file…">
                     <button id="adminChatSendBtn">
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round">
@@ -8090,12 +8200,31 @@
         container.innerHTML = '<div class="dash-chat-empty">No correspondence yet. Messages here go to our client desk directly — no automated replies.</div>';
         return;
       }
+      const fmtBytes = (b) => {
+        const n = Number(b || 0);
+        if (!n) return '';
+        if (n < 1024) return n + ' B';
+        if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+        return (n / (1024 * 1024)).toFixed(1) + ' MB';
+      };
       container.innerHTML = messages.map(m => {
         const mine = m.sender === myRole;
         const who = mine ? 'You' : (myRole === 'admin' ? 'Client' : 'APEXXCRESTWAY desk');
+        let attHtml = '';
+        if (m.attachmentUrl) {
+          const fullUrl = m.attachmentUrl.startsWith('http') ? m.attachmentUrl : (API_BASE + m.attachmentUrl);
+          const isImg = (m.attachmentType || '').startsWith('image/') || /\.(jpg|jpeg|png|webp|gif)$/i.test(m.attachmentName || '');
+          if (isImg) {
+            attHtml = `<a href="${esc(fullUrl)}" target="_blank" rel="noopener"><img class="chat-img-att" src="${esc(fullUrl)}" alt="${esc(m.attachmentName || 'Image attachment')}" loading="lazy"></a>`;
+          } else {
+            const sz = fmtBytes(m.attachmentSize);
+            attHtml = `<a href="${esc(fullUrl)}" target="_blank" rel="noopener" class="chat-doc-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>${esc(m.attachmentName || 'Document')}</span>${sz ? `<span class="sz">(${esc(sz)})</span>` : ''}</a>`;
+          }
+        }
         return `<div class="msg-entry ${mine ? 'out' : 'in'}">
       <div class="msg-head"><span class="who">${who}</span><span class="when">${timeLabel(m.timestamp)}</span></div>
-      <div class="msg-text">${esc(m.text)}</div>
+      ${m.text ? `<div class="msg-text">${esc(m.text)}</div>` : ''}
+      ${attHtml}
     </div>`;
       }).join('');
       container.scrollTop = container.scrollHeight;
@@ -8107,12 +8236,47 @@
         if (d.status === 'success') renderMessages($('dashChatBody'), d.messages, 'customer');
       } catch (e) { }
     }
+    let pendingUserChatFile = null;
+    function setUserChatFile(file) {
+      pendingUserChatFile = file || null;
+      const bar = $('dashChatFilePreview');
+      const lbl = $('dashChatFileLabel');
+      if (bar && lbl) {
+        if (file) {
+          lbl.textContent = `${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`;
+          bar.classList.add('show');
+        } else {
+          lbl.textContent = '';
+          bar.classList.remove('show');
+          if ($('dashChatFileInput')) $('dashChatFileInput').value = '';
+        }
+      }
+    }
+    $('dashChatAttachBtn')?.addEventListener('click', () => $('dashChatFileInput')?.click());
+    $('dashChatFileInput')?.addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0];
+      if (f) setUserChatFile(f);
+    });
+    $('dashChatFileClear')?.addEventListener('click', () => setUserChatFile(null));
     async function sendChat() {
       const u = session.get(), input = $('dashChatInput'), text = input.value.trim();
-      if (!u || !text) return;
+      if (!u || (!text && !pendingUserChatFile)) return;
+      const fileToSend = pendingUserChatFile;
       input.value = ''; $('dashChatSendBtn').disabled = true;
       try {
-        await api('/api/messages/send', { method: 'POST', body: { gmail: u.gmail, sender: 'customer', text } });
+        if (fileToSend) {
+          const fd = new FormData();
+          fd.append('file', fileToSend);
+          fd.append('gmail', u.gmail);
+          fd.append('sender', 'customer');
+          if (text) fd.append('text', text);
+          const resp = await fetch(API_BASE + '/api/messages/upload', { method: 'POST', credentials: 'include', body: fd });
+          const res = await resp.json();
+          if (res.status !== 'success') throw new Error(res.message || 'Upload failed');
+          setUserChatFile(null);
+        } else {
+          await api('/api/messages/send', { method: 'POST', body: { gmail: u.gmail, sender: 'customer', text } });
+        }
         await refreshChat();
       } catch (e) { input.value = text; }
       finally { $('dashChatSendBtn').disabled = false; }
@@ -8681,12 +8845,48 @@
       } catch (e) { }
     }
 
+    let pendingAdminChatFile = null;
+    function setAdminChatFile(file) {
+      pendingAdminChatFile = file || null;
+      const bar = $('adminChatFilePreview');
+      const lbl = $('adminChatFileLabel');
+      if (bar && lbl) {
+        if (file) {
+          lbl.textContent = `${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`;
+          bar.classList.add('show');
+        } else {
+          lbl.textContent = '';
+          bar.classList.remove('show');
+          if ($('adminChatFileInput')) $('adminChatFileInput').value = '';
+        }
+      }
+    }
+    $('adminChatAttachBtn')?.addEventListener('click', () => $('adminChatFileInput')?.click());
+    $('adminChatFileInput')?.addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0];
+      if (f) setAdminChatFile(f);
+    });
+    $('adminChatFileClear')?.addEventListener('click', () => setAdminChatFile(null));
+
     async function sendAdminMessage() {
       const input = $('adminChatInput'), btn = $('adminChatSendBtn'), text = input.value.trim();
-      if (!activeGmail || !text) return;
+      if (!activeGmail || (!text && !pendingAdminChatFile)) return;
+      const fileToSend = pendingAdminChatFile;
       input.value = ''; btn.disabled = true;
       try {
-        await api('/api/messages/send', { method: 'POST', body: { gmail: activeGmail, sender: 'admin', text } });
+        if (fileToSend) {
+          const fd = new FormData();
+          fd.append('file', fileToSend);
+          fd.append('gmail', activeGmail);
+          fd.append('sender', 'admin');
+          if (text) fd.append('text', text);
+          const resp = await fetch(API_BASE + '/api/messages/upload', { method: 'POST', credentials: 'include', body: fd });
+          const res = await resp.json();
+          if (res.status !== 'success') throw new Error(res.message || 'Upload failed');
+          setAdminChatFile(null);
+        } else {
+          await api('/api/messages/send', { method: 'POST', body: { gmail: activeGmail, sender: 'admin', text } });
+        }
         await refreshAdminThread();
       } catch (e) {
         input.value = text;
