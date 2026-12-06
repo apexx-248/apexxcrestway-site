@@ -6330,6 +6330,20 @@
               intermediary, not a bank or a licensed escrow agent in its own right, and won't claim to be one before
               that partnership is real.</div>
           </div>
+
+          <div class="dash-card" id="escrowDealsCard">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div>
+                <h3 style="margin:0;">Your Escrow Deals &amp; Milestone Tracker</h3>
+                <p style="margin-top:4px;">Select any tracked escrow deal below to inspect its tranche schedule and
+                  sync it with Live Build Tracking.</p>
+              </div>
+              <button type="button" class="btn-sm ghost" id="escrowRefreshDealsBtn"
+                style="padding:5px 12px; height:auto; font-size:12px;">Refresh Deals</button>
+            </div>
+            <div id="escrowDealsList" style="margin-top:12px;"></div>
+            <div id="escrowMilestonesPreview" style="margin-top:14px;"></div>
+          </div>
         </div>
 
         <!-- LIVE BUILD & BUDGET CONTROLS (Tool 8) -->
@@ -6348,10 +6362,35 @@
           </div>
           <div class="dash-card">
             <h3>Drone and Site Photo Evidence</h3>
-            <p>Our inspectors upload time-stamped, geo-tagged drone footage and photographs against each milestone
-              independently — customers view verified results here.</p>
-            <div class="dash-note" style="margin-top:0;">Evidence for your active milestones will appear above once an
-              inspector visit is scheduled and completed.</div>
+            <p>Upload time-stamped, geo-tagged drone footage and photographs against any active milestone, or view
+              verified inspector uploads below.</p>
+            <div class="tool-form two" style="margin-top:12px;">
+              <div>
+                <label for="buildDroneMilestoneSelect">Target Milestone</label>
+                <select id="buildDroneMilestoneSelect">
+                  <option value="">Load an escrow deal first…</option>
+                </select>
+              </div>
+              <div>
+                <label for="buildDroneFile">Drone / Site Photo or PDF (max 25 MB)</label>
+                <input type="file" id="buildDroneFile" accept="image/*,.pdf" style="padding-top:8px;">
+              </div>
+            </div>
+            <div class="tool-form two" style="margin-top:10px;">
+              <div>
+                <label for="buildDroneLat">Latitude (Optional)</label>
+                <input type="text" id="buildDroneLat" placeholder="e.g. 9.05785">
+              </div>
+              <div>
+                <label for="buildDroneLng">Longitude (Optional)</label>
+                <input type="text" id="buildDroneLng" placeholder="e.g. 7.49508">
+              </div>
+            </div>
+            <div class="tool-actions" style="margin-top:12px;">
+              <button type="button" class="btn-sm" id="buildDroneUploadBtn">Upload Site Evidence</button>
+            </div>
+            <div id="buildDroneMsg" style="margin-top:10px;"></div>
+            <div id="buildDroneGallery" style="margin-top:14px;"></div>
           </div>
         </div>
 
@@ -6976,6 +7015,7 @@
                   <div id="adminEscrowsContainer">
                     <div class="admin-empty-state">No active escrow transactions recorded for this client.</div>
                   </div>
+                  <div id="adminDealMilestonesBox" style="margin-top:16px;"></div>
                 </div>
 
                 <div class="admin-card">
@@ -7709,6 +7749,7 @@
       clearInterval(chatTimer);
       if (view === 'chat') { refreshChat(); chatTimer = setInterval(refreshChat, 4000); }
       if (view === 'materials') loadMaterials();
+      if (view === 'escrow') loadUserEscrowDeals();
       if (view === 'build') loadMilestones();
       if (view === 'wallet') {
         loadWalletHistory();
@@ -8058,34 +8099,178 @@
           escrowFeeRows +
           cashFlowHtml +
           `<p style="margin-top:12px; font-size:12.5px; color:rgba(8,24,48,.65);">Funds release only after each stage is independently verified. Track progress under Live build dashboard.</p>`;
+        loadUserEscrowDeals();
         loadMilestones();
       } catch (e) { showError(box, 'Escrow is unavailable right now.'); }
     });
 
+    async function loadUserEscrowDeals() {
+      const listWrap = $('escrowDealsList');
+      const prevWrap = $('escrowMilestonesPreview');
+      if (!listWrap) return;
+      listWrap.innerHTML = '<div class="dash-note" style="margin-top:0;">Loading your escrow deals...</div>';
+      try {
+        const res = await api('/api/escrow/deals');
+        const deals = res.deals || [];
+        if (!deals.length) {
+          listWrap.innerHTML = '<div class="dash-note" style="margin-top:0;">No escrow deals opened yet. Use the form above to open your first tracked escrow schedule.</div>';
+          if (prevWrap) prevWrap.innerHTML = '';
+          return;
+        }
+        const activeId = Number(sessionStorage.getItem('apexx_deal_id')) || deals[0].id;
+        sessionStorage.setItem('apexx_deal_id', activeId);
+
+        listWrap.innerHTML = `
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Deal Code</th><th>Title</th><th>Total</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody>
+                ${deals.map(dl => `
+                  <tr>
+                    <td style="font-weight:700;">${esc(dl.deal_code)}</td>
+                    <td>${esc(dl.title)}</td>
+                    <td>${ngn((dl.total_kobo || 0) / 100)}</td>
+                    <td><span class="admin-pill-badge badge-status">${esc(dl.status)}</span></td>
+                    <td><button type="button" class="btn-sm ghost" style="padding:4px 10px; height:auto; font-size:11.5px;" onclick="window.selectUserEscrowDeal(${dl.id}, '${esc(dl.deal_code)}')">View Milestones</button></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>`;
+        await window.selectUserEscrowDeal(activeId, (deals.find(x => x.id === activeId) || deals[0]).deal_code);
+      } catch (_) {
+        listWrap.innerHTML = '<div class="dash-note" style="margin-top:0;">Could not load escrow deals right now.</div>';
+      }
+    }
+
+    window.selectUserEscrowDeal = async (dealId, dealCode) => {
+      sessionStorage.setItem('apexx_deal_id', dealId);
+      const prevWrap = $('escrowMilestonesPreview');
+      if (!prevWrap) return;
+      prevWrap.innerHTML = '<div class="dash-note" style="margin-top:0;">Loading milestones...</div>';
+      try {
+        const d = await api(`/api/escrow/deals/${dealId}/milestones`);
+        const ms = d.milestones || [];
+        prevWrap.innerHTML = ms.length ? `
+          <div style="font-size:13px; font-weight:800; margin-bottom:8px;">Milestones for ${esc(dealCode || '#' + dealId)}</div>
+          ${ms.map((m, i) => {
+            const st = (m.status || 'PENDING').toUpperCase();
+            const cls = st === 'VERIFIED' || st === 'RELEASED' ? 'v-clear' : st === 'DISPUTED' ? 'v-risk' : 'v-review';
+            return `<div class="kv-row">
+              <span class="k">${i + 1}. ${esc(m.label)} (${m.pct}%) · ${ngn((m.amount_kobo || 0) / 100)}</span>
+              <span><span class="verdict ${cls}" style="font-size:10px; padding:2px 8px;">${esc(st)}</span></span>
+            </div>`;
+          }).join('')}` : '<div class="dash-note" style="margin-top:0;">No milestones recorded for this deal.</div>';
+      } catch (_) {
+        prevWrap.innerHTML = '<div class="dash-note" style="margin-top:0;">Failed to load deal milestones.</div>';
+      }
+    };
+
+    $('escrowRefreshDealsBtn')?.addEventListener('click', loadUserEscrowDeals);
+
     /* live build */
     async function loadMilestones() {
       const wrap = $('buildMilestones');
-      const dealId = sessionStorage.getItem('apexx_deal_id');
+      const sel = $('buildDroneMilestoneSelect');
+      const gallery = $('buildDroneGallery');
+      let dealId = sessionStorage.getItem('apexx_deal_id');
       if (typeof window.loadConstructionBudgetSummary === 'function') {
         window.loadConstructionBudgetSummary();
       }
-      if (!dealId) { wrap.innerHTML = '<div class="dash-note" style="margin-top:0;">No active build yet. Open an escrow deal and your milestones will appear here.</div>'; return; }
+      if (!dealId) {
+        try {
+          const dList = await api('/api/escrow/deals');
+          if (dList && dList.deals && dList.deals.length) {
+            dealId = String(dList.deals[0].id);
+            sessionStorage.setItem('apexx_deal_id', dealId);
+          }
+        } catch (_) { }
+      }
+      if (!dealId) {
+        wrap.innerHTML = '<div class="dash-note" style="margin-top:0;">No active build yet. Open an escrow deal and your milestones will appear here.</div>';
+        if (sel) sel.innerHTML = '<option value="">No active deal</option>';
+        if (gallery) gallery.innerHTML = '';
+        return;
+      }
       wrap.innerHTML = 'Loading milestones…';
       try {
         const d = await api(`/api/escrow/deals/${dealId}/milestones`);
-        wrap.innerHTML = (d.milestones || []).map((m, i) => `
+        const ms = d.milestones || [];
+        wrap.innerHTML = ms.map((m, i) => {
+          const st = (m.status || 'PENDING').toUpperCase();
+          const done = st === 'VERIFIED' || st === 'RELEASED';
+          const evLink = m.evidence_r2_key ? ` · <a href="${API_BASE}/api/documents/download?key=${encodeURIComponent(m.evidence_r2_key)}" target="_blank" style="color:#1d4ed8; text-decoration:underline;">View Evidence</a>` : '';
+          const gpsTxt = (m.geo_lat && m.geo_lng) ? ` · GPS ${Number(m.geo_lat).toFixed(4)}, ${Number(m.geo_lng).toFixed(4)}` : '';
+          return `
       <div class="milestone">
-        <div class="ms-dot ${m.status === 'verified' || m.status === 'VERIFIED' ? 'done' : ''}">${m.status === 'verified' || m.status === 'VERIFIED' ? '<svg class="i" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="5,13 10,18 19,7"/></svg>' : i + 1}</div>
+        <div class="ms-dot ${done ? 'done' : ''}">${done ? '<svg class="i" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="5,13 10,18 19,7"/></svg>' : i + 1}</div>
         <div class="ms-body">
-          <div class="t">${esc(m.label)} · ${m.pct}%</div>
-          <div class="d">${m.status === 'verified' || m.status === 'VERIFIED' ? 'Verified ' + timeLabel(m.verified_at) : 'Awaiting independent verification'}</div>
+          <div class="t">${esc(m.label)} · ${m.pct}% (${ngn((m.amount_kobo || 0) / 100)})</div>
+          <div class="d">${done ? `${esc(st)} ${timeLabel(m.verified_at)}` : st === 'DISPUTED' ? 'Flagged for dispute review' : 'Awaiting independent verification'}${gpsTxt}${evLink}</div>
         </div>
-      </div>`).join('') || '<div class="dash-note" style="margin-top:0;">No milestones on this deal yet.</div>';
+      </div>`;
+        }).join('') || '<div class="dash-note" style="margin-top:0;">No milestones on this deal yet.</div>';
+
+        if (sel) {
+          sel.innerHTML = ms.length
+            ? ms.map((m, i) => `<option value="${m.id}">${i + 1}. ${esc(m.label)} (${esc((m.status || 'PENDING').toUpperCase())})</option>`).join('')
+            : '<option value="">No milestones</option>';
+        }
+        if (gallery) {
+          const withEv = ms.filter(m => m.evidence_r2_key);
+          gallery.innerHTML = withEv.length ? `
+            <div class="fee-section-title" style="margin-bottom:8px;">Uploaded Milestone Evidence</div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px;">
+              ${withEv.map(m => {
+                const url = `${API_BASE}/api/documents/download?key=${encodeURIComponent(m.evidence_r2_key)}`;
+                const isPdf = /\.pdf$/i.test(m.evidence_r2_key);
+                return `<div style="border:1px solid #e2e8f0; border-radius:8px; padding:10px; background:#f8fafc;">
+                  <div style="font-size:12px; font-weight:700; margin-bottom:6px;">${esc(m.label)}</div>
+                  ${isPdf ? `<a href="${url}" target="_blank" class="chat-doc-pill">Open PDF Evidence</a>` : `<a href="${url}" target="_blank"><img src="${url}" alt="${esc(m.label)}" style="width:100%; height:130px; object-fit:cover; border-radius:6px;"></a>`}
+                  ${(m.geo_lat && m.geo_lng) ? `<div style="font-size:11px; color:#475569; margin-top:5px;">GPS: ${Number(m.geo_lat).toFixed(5)}, ${Number(m.geo_lng).toFixed(5)}</div>` : ''}
+                </div>`;
+              }).join('')}
+            </div>` : '';
+        }
       } catch (e) { wrap.innerHTML = '<div class="dash-note" style="margin-top:0;">Couldn\'t load milestones right now.</div>'; }
     }
-    /* Drone/evidence upload UI removed from the customer dashboard — see the
-       dash-card note above for why. The real inspector-facing upload flow
-       belongs in the admin panel (Phase 3), not here. */
+
+    $('buildDroneUploadBtn')?.addEventListener('click', async () => {
+      const btn = $('buildDroneUploadBtn');
+      const msg = $('buildDroneMsg');
+      const milestoneId = $('buildDroneMilestoneSelect')?.value || '';
+      const fileEl = $('buildDroneFile');
+      const lat = $('buildDroneLat')?.value.trim() || '';
+      const lng = $('buildDroneLng')?.value.trim() || '';
+      if (!milestoneId || !fileEl || !fileEl.files || !fileEl.files[0]) {
+        if (msg) msg.innerHTML = '<div class="msg-box msg-err">Select a milestone and choose a photo or PDF file.</div>';
+        return;
+      }
+      btn.disabled = true; btn.textContent = 'Uploading...';
+      if (msg) msg.innerHTML = '';
+      try {
+        const fd = new FormData();
+        fd.append('file', fileEl.files[0]);
+        fd.append('milestoneId', milestoneId);
+        if (lat) fd.append('lat', lat);
+        if (lng) fd.append('lng', lng);
+        const resp = await fetch(API_BASE + '/api/construction/drone-upload', { method: 'POST', credentials: 'include', body: fd });
+        const res = await resp.json();
+        if (res.status === 'success') {
+          if (msg) msg.innerHTML = '<div class="msg-box msg-ok">Site evidence uploaded and linked to milestone.</div>';
+          fileEl.value = '';
+          loadMilestones();
+        } else {
+          if (msg) msg.innerHTML = `<div class="msg-box msg-err">${esc(res.message || 'Upload failed.')}</div>`;
+        }
+      } catch (_) {
+        if (msg) msg.innerHTML = '<div class="msg-box msg-err">Upload service unreachable right now.</div>';
+      } finally {
+        btn.disabled = false; btn.textContent = 'Upload Site Evidence';
+      }
+    });
 
     /* materials */
     let cachedMaterialsData = { materials: [], history: [] };
@@ -8763,12 +8948,13 @@
 
           // Tab 2: Escrow & Deals
           const escrows = res.escrows || [];
+          if ($('adminDealMilestonesBox')) $('adminDealMilestonesBox').innerHTML = '';
           if (escrows.length) {
             $('adminEscrowsContainer').innerHTML = `
           <div class="admin-table-wrap">
             <table class="admin-table">
               <thead>
-                <tr><th>Deal Code</th><th>Title</th><th>Amount</th><th>Status</th><th>Date</th></tr>
+                <tr><th>Deal Code</th><th>Title</th><th>Amount</th><th>Status</th><th>Date</th><th>Milestones</th></tr>
               </thead>
               <tbody>
                 ${escrows.map(e => `
@@ -8778,6 +8964,7 @@
                     <td>₦${((e.total_kobo || 0) / 100).toLocaleString('en-NG', { minimumFractionDigits: 2 })}</td>
                     <td><span class="admin-pill-badge badge-status">${esc(e.status)}</span></td>
                     <td>${esc(e.created_at ? e.created_at.slice(0, 10) : '—')}</td>
+                    <td><button type="button" onclick="window.adminInspectDealMilestones(${e.id}, '${esc(e.deal_code)}', '${esc(c.email || gmail)}')" class="admin-top-btn" style="padding:3px 8px; font-size:11px; border-color:#1d4ed8; color:#1d4ed8;">Inspect</button></td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -8900,6 +9087,62 @@
         console.error('Failed to load client details:', err);
       }
     }
+
+    window.adminInspectDealMilestones = async (dealId, dealCode, clientEmail) => {
+      const box = $('adminDealMilestonesBox');
+      if (!box) return;
+      box.innerHTML = '<div class="admin-empty-state">Loading milestones...</div>';
+      try {
+        const res = await api(`/api/escrow/deals/${dealId}/milestones`);
+        const ms = res.milestones || [];
+        box.innerHTML = ms.length ? `
+          <div style="padding:12px; border:1px solid #cbd5e1; border-radius:8px; background:#f8fafc;">
+            <div style="font-size:13px; font-weight:800; margin-bottom:8px;">Milestones for ${esc(dealCode)}</div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr><th>Stage</th><th>Pct</th><th>Amount</th><th>Status</th><th>Evidence</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                  ${ms.map(m => {
+                    const st = (m.status || 'PENDING').toUpperCase();
+                    const vCls = st === 'VERIFIED' || st === 'RELEASED' ? 'v-clear' : st === 'DISPUTED' ? 'v-risk' : 'v-review';
+                    const ev = m.evidence_r2_key ? `<a href="${API_BASE}/api/documents/download?key=${encodeURIComponent(m.evidence_r2_key)}" target="_blank" style="color:#1d4ed8; text-decoration:underline;">View</a>` : '—';
+                    return `
+                      <tr>
+                        <td style="font-weight:600;">${esc(m.label)}</td>
+                        <td>${m.pct}%</td>
+                        <td>₦${((m.amount_kobo || 0) / 100).toLocaleString('en-NG')}</td>
+                        <td><span class="verdict ${vCls}" style="font-size:10px; padding:2px 8px;">${esc(st)}</span></td>
+                        <td>${ev}</td>
+                        <td style="display:flex; gap:4px; flex-wrap:wrap;">
+                          <button type="button" onclick="window.adminSetMilestoneStatus(${m.id}, 'VERIFIED', ${dealId}, '${esc(dealCode)}', '${esc(clientEmail)}')" class="admin-top-btn" style="padding:3px 7px; font-size:10.5px; border-color:#047857; color:#047857;">Verify</button>
+                          <button type="button" onclick="window.adminSetMilestoneStatus(${m.id}, 'DISPUTED', ${dealId}, '${esc(dealCode)}', '${esc(clientEmail)}')" class="admin-top-btn" style="padding:3px 7px; font-size:10.5px; border-color:#dc2626; color:#dc2626;">Dispute</button>
+                        </td>
+                      </tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>` : '<div class="admin-empty-state">No milestones found for this deal.</div>';
+      } catch (_) {
+        box.innerHTML = '<div class="admin-empty-state">Failed to load deal milestones.</div>';
+      }
+    };
+
+    window.adminSetMilestoneStatus = async (milestoneId, status, dealId, dealCode, clientEmail) => {
+      try {
+        const res = await api(`/api/escrow/milestones/${milestoneId}/verify`, {
+          method: 'POST',
+          body: { status }
+        });
+        if (res && res.status === 'success') {
+          await window.adminInspectDealMilestones(dealId, dealCode, clientEmail);
+        }
+      } catch (err) {
+        console.error('Failed to update milestone status:', err);
+      }
+    };
 
     window.adminUpdateKycTier = async (email, kycTier, kycStatus) => {
       try {
