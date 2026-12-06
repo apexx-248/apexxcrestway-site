@@ -78,13 +78,14 @@
     document.querySelectorAll('.admin-ops-tab-btn').forEach((b) => {
       b.classList.toggle('active', b.dataset.opsTab === tab);
     });
-    ['fees', 'materials', 'omonile'].forEach((t) => {
+    ['fees', 'materials', 'omonile', 'compliance'].forEach((t) => {
       const el = byId(`adminOpsTab-${t}`);
       if (el) el.style.display = t === tab ? 'block' : 'none';
     });
     if (tab === 'fees') loadAdminFeeItems();
     if (tab === 'materials') loadAdminMaterialsList();
     if (tab === 'omonile') loadAdminOmonileData();
+    if (tab === 'compliance') loadAdminComplianceData();
   }
 
   // ==================== TOOL 4: ADMIN FEE RATE EDITOR ====================
@@ -439,16 +440,94 @@
     }
   }
 
+  // ==================== PHASE 4: API & COMPLIANCE READINESS ====================
+  async function loadAdminComplianceData() {
+    const intWrap = byId('adminIntegrationsWrap');
+    const logWrap = byId('adminAuditLogsWrap');
+    if (intWrap) intWrap.innerHTML = '<div class="admin-empty-state">Checking integration readiness...</div>';
+    if (logWrap) logWrap.innerHTML = '<div class="admin-empty-state">Loading audit logs...</div>';
+
+    try {
+      const [intRes, logRes] = await Promise.all([
+        adminApi('/api/admin/integrations'),
+        adminApi('/api/admin/audit-logs')
+      ]);
+
+      const items = intRes.integrations || [];
+      if (intWrap) {
+        intWrap.innerHTML = items.length ? `
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Integration</th>
+                <th>Expected Cloudflare Secret / Var</th>
+                <th>Status</th>
+                <th>Current Mode</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${items.map((it) => `
+                <tr>
+                  <td style="font-weight:700;">${escHtml(it.label)}</td>
+                  <td style="font-family:var(--mono); font-size:11.5px;">${escHtml(it.envVar)}</td>
+                  <td><span class="verdict ${it.configured ? 'v-clear' : 'v-review'}" style="font-size:10.5px; padding:3px 9px;">${it.configured ? 'CONFIGURED' : 'AWAITING KEY'}</span></td>
+                  <td>${escHtml(it.mode)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        ` : '<div class="admin-empty-state">No integrations reported.</div>';
+      }
+
+      const logs = logRes.logs || [];
+      if (logWrap) {
+        logWrap.innerHTML = logs.length ? `
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Actor</th>
+                <th>Action</th>
+                <th>Entity</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${logs.map((l) => `
+                <tr>
+                  <td style="font-size:11px; white-space:nowrap;">${escHtml((l.created_at || '').slice(0, 19).replace('T', ' '))}</td>
+                  <td style="font-size:11.5px;">${escHtml(l.actor_email)}</td>
+                  <td><span class="admin-pill-badge badge-role">${escHtml(l.action)}</span></td>
+                  <td style="font-size:11.5px;">${escHtml(l.entity_type)}${l.entity_id ? ` #${escHtml(l.entity_id)}` : ''}</td>
+                  <td style="font-size:11px; max-width:260px; overflow:hidden; text-overflow:ellipsis;">${escHtml(l.details || '{}')}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        ` : '<div class="admin-empty-state">No audit logs recorded yet.</div>';
+      }
+    } catch (_) {
+      if (intWrap) intWrap.innerHTML = '<div class="admin-empty-state">Failed to load integration status.</div>';
+      if (logWrap) logWrap.innerHTML = '<div class="admin-empty-state">Failed to load audit logs.</div>';
+    }
+  }
+
   function initAdminDataTools() {
     const openFeesBtn = byId('adminOpenOpsFeesBtn');
     const openMatBtn = byId('adminOpenOpsMaterialsBtn');
     const openOmoBtn = byId('adminOpenOpsOmonileBtn');
+    const openCompBtn = byId('adminOpenOpsComplianceBtn');
     const backBtn = byId('adminDataOpsBackBtn');
 
     if (openFeesBtn) openFeesBtn.addEventListener('click', () => openDataOpsWorkspace('fees'));
     if (openMatBtn) openMatBtn.addEventListener('click', () => openDataOpsWorkspace('materials'));
     if (openOmoBtn) openOmoBtn.addEventListener('click', () => openDataOpsWorkspace('omonile'));
+    if (openCompBtn) openCompBtn.addEventListener('click', () => openDataOpsWorkspace('compliance'));
     if (backBtn) backBtn.addEventListener('click', closeDataOpsWorkspace);
+
+    if (byId('adminRefreshComplianceBtn')) {
+      byId('adminRefreshComplianceBtn').addEventListener('click', loadAdminComplianceData);
+    }
 
     document.querySelectorAll('.admin-ops-tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => switchDataOpsTab(btn.dataset.opsTab));
