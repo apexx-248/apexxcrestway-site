@@ -5798,6 +5798,42 @@
               </div>
             </div>
           </div>
+
+          <div class="dash-card" id="userKycCard">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div>
+                <h3 style="margin:0;">Identity &amp; KYC Verification</h3>
+                <p style="margin-top:4px;">Submit your identification details for compliance desk review (ready for
+                  automated AML/KYC screening once provider keys are attached).</p>
+              </div>
+              <span class="verdict v-review" id="userKycBadge">Tier 1 · Unverified</span>
+            </div>
+            <div class="tool-form two" style="margin-top:14px;">
+              <div>
+                <label for="userKycDocType">ID Document Type</label>
+                <select id="userKycDocType">
+                  <option value="NIN">National Identity Number (NIN)</option>
+                  <option value="International Passport">International Passport</option>
+                  <option value="Driver License">Driver's License</option>
+                  <option value="CAC Registration">Corporate CAC Registration</option>
+                </select>
+              </div>
+              <div>
+                <label for="userKycIdRef">ID Reference Number</label>
+                <input type="text" id="userKycIdRef" placeholder="e.g. NIN / Passport / RC number">
+              </div>
+            </div>
+            <div class="tool-form" style="margin-top:10px;">
+              <div>
+                <label for="userKycFile">Upload ID Image or PDF (Optional, max 10 MB)</label>
+                <input type="file" id="userKycFile" accept="image/*,.pdf" style="padding-top:8px;">
+              </div>
+            </div>
+            <div class="tool-actions" style="margin-top:12px;">
+              <button type="button" class="btn-sm" id="userKycSubmitBtn">Submit KYC for Review</button>
+            </div>
+            <div id="userKycMsg" style="margin-top:10px;"></div>
+          </div>
         </div>
 
         <!-- SEARCH -->
@@ -6547,6 +6583,13 @@
                 </svg>
                 Area Risk &amp; Disputes
               </button>
+              <button id="adminOpenOpsComplianceBtn" class="admin-menu-item">
+                <svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                API &amp; Compliance (Phase 4)
+              </button>
               <button id="adminSeedDemoBtn" class="admin-menu-item">
                 <svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -6651,6 +6694,8 @@
                 7)</button>
               <button type="button" class="admin-ops-tab-btn" data-ops-tab="omonile">Area Risk &amp; Disputes (Tool
                 3)</button>
+              <button type="button" class="admin-ops-tab-btn" data-ops-tab="compliance">API &amp; Compliance (Phase
+                4)</button>
             </div>
 
             <!-- TAB 1: TOOL 4 FEES -->
@@ -6793,6 +6838,22 @@
                 <div id="adminOmoProfilesWrap" class="admin-table-wrap"></div>
               </div>
             </div>
+
+            <!-- TAB 4: PHASE 4 API & COMPLIANCE READINESS -->
+            <div id="adminOpsTab-compliance" style="display:none;">
+              <div class="admin-ops-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+                  <h4 style="margin:0;">External API &amp; Secret Readiness (Phase 4)</h4>
+                  <button type="button" id="adminRefreshComplianceBtn" class="btn-sm ghost" style="padding:5px 12px; height:auto; font-size:12px;">Refresh Status</button>
+                </div>
+                <p style="font-size:12.5px; color:#475569; margin:0 0 12px;">Shows which external institutional APIs and production secrets are wired in Cloudflare Workers. Webhook endpoints <code>/api/webhooks/psp</code> and <code>/api/webhooks/kyc</code> are live and ready for HMAC signature verification once keys are added.</p>
+                <div id="adminIntegrationsWrap" class="admin-table-wrap"></div>
+              </div>
+              <div class="admin-ops-card">
+                <h4>Audit &amp; Compliance Event Logs (Latest 200)</h4>
+                <div id="adminAuditLogsWrap" class="admin-table-wrap"></div>
+              </div>
+            </div>
           </div>
 
           <div id="adminClientViewContainer" style="display:none; flex-direction:column; height:100%; min-height:0;">
@@ -6887,6 +6948,9 @@
                         id="adminKvRole">—</span></div>
                     <div class="admin-kv-row"><span class="admin-kv-label">KYC Tier</span><span class="admin-kv-val"
                         id="adminKvKyc">—</span></div>
+                    <div class="admin-kv-row"><span class="admin-kv-label">KYC Status &amp; ID</span><span class="admin-kv-val"
+                        id="adminKvKycDetail">—</span></div>
+                    <div style="margin:10px 0 12px; display:flex; gap:6px; flex-wrap:wrap;" id="adminKycActionsRow"></div>
                     <div class="admin-kv-row"><span class="admin-kv-label">Investor Category</span><span
                         class="admin-kv-val" id="adminKvInvestor">—</span></div>
                     <div class="admin-kv-row"><span class="admin-kv-label">Record Type</span><span class="admin-kv-val"
@@ -7570,7 +7634,58 @@
       $('overviewWelcome').textContent = `Welcome back, ${(u.name || '').split(' ')[0] || 'investor'}`;
       userShell.classList.add('open');
       document.body.style.overflow = 'hidden';
-      renderInterests(); renderProfile(); switchView(view);
+      renderInterests(); renderProfile(); loadUserKycStatus(); switchView(view);
+    }
+
+    async function loadUserKycStatus() {
+      const badge = $('userKycBadge');
+      if (!badge) return;
+      try {
+        const res = await api('/api/kyc/status');
+        if (res && res.status === 'success') {
+          const st = (res.kycStatus || 'unverified').toUpperCase();
+          const cls = res.kycStatus === 'verified' ? 'v-clear' : res.kycStatus === 'rejected' ? 'v-risk' : 'v-review';
+          badge.className = `verdict ${cls}`;
+          badge.textContent = `Tier ${res.kycTier || 1} · ${st}`;
+          if ($('userKycDocType') && res.kycDocType) $('userKycDocType').value = res.kycDocType;
+          if ($('userKycIdRef') && res.kycIdRef) $('userKycIdRef').value = res.kycIdRef;
+        }
+      } catch (_) { }
+    }
+
+    if ($('userKycSubmitBtn')) {
+      $('userKycSubmitBtn').addEventListener('click', async () => {
+        const btn = $('userKycSubmitBtn');
+        const msg = $('userKycMsg');
+        const docType = $('userKycDocType')?.value || '';
+        const idRef = $('userKycIdRef')?.value.trim() || '';
+        const fileEl = $('userKycFile');
+        if (!idRef) {
+          if (msg) msg.innerHTML = '<div class="msg-box msg-err">Enter your ID reference number.</div>';
+          return;
+        }
+        btn.disabled = true; btn.textContent = 'Submitting...';
+        if (msg) msg.innerHTML = '';
+        try {
+          const fd = new FormData();
+          fd.append('docType', docType);
+          fd.append('idRef', idRef);
+          if (fileEl && fileEl.files && fileEl.files[0]) fd.append('file', fileEl.files[0]);
+          const resp = await fetch(API_BASE + '/api/kyc/submit', { method: 'POST', credentials: 'include', body: fd });
+          const res = await resp.json();
+          if (res.status === 'success') {
+            if (msg) msg.innerHTML = `<div class="msg-box msg-ok">${esc(res.message)}</div>`;
+            if (fileEl) fileEl.value = '';
+            loadUserKycStatus();
+          } else {
+            if (msg) msg.innerHTML = `<div class="msg-box msg-err">${esc(res.message || 'Submission failed.')}</div>`;
+          }
+        } catch (_) {
+          if (msg) msg.innerHTML = '<div class="msg-box msg-err">KYC service unreachable right now.</div>';
+        } finally {
+          btn.disabled = false; btn.textContent = 'Submit KYC for Review';
+        }
+      });
     }
     function closeUserDashboard() {
       userShell.classList.remove('open');
@@ -8626,6 +8741,18 @@
           $('adminKvCreated').textContent = c.createdAt ? new Date(c.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) : '—';
           $('adminKvRole').textContent = (c.role || 'buyer').toUpperCase();
           $('adminKvKyc').textContent = 'Tier ' + (c.kycTier || 1);
+          const kycFileLink = c.kycDocR2Key ? ` · <a href="${API_BASE}/api/documents/download?key=${encodeURIComponent(c.kycDocR2Key)}" target="_blank" style="color:#1d4ed8; text-decoration:underline;">View ID</a>` : '';
+          if ($('adminKvKycDetail')) {
+            $('adminKvKycDetail').innerHTML = `${esc((c.kycStatus || 'unverified').toUpperCase())}${c.kycDocType ? ` (${esc(c.kycDocType)}: ${esc(c.kycIdRef)})` : ''}${kycFileLink}`;
+          }
+          if ($('adminKycActionsRow')) {
+            const safeMail = esc(c.email || gmail);
+            $('adminKycActionsRow').innerHTML = `
+              <button type="button" onclick="window.adminUpdateKycTier('${safeMail}', 2, 'verified')" class="admin-top-btn" style="padding:4px 9px; font-size:11px; border-color:#047857; color:#047857;">Verify Tier 2</button>
+              <button type="button" onclick="window.adminUpdateKycTier('${safeMail}', 3, 'verified')" class="admin-top-btn" style="padding:4px 9px; font-size:11px; border-color:#1d4ed8; color:#1d4ed8;">Verify Tier 3</button>
+              <button type="button" onclick="window.adminUpdateKycTier('${safeMail}', 1, 'rejected')" class="admin-top-btn" style="padding:4px 9px; font-size:11px; border-color:#dc2626; color:#dc2626;">Reject KYC</button>
+            `;
+          }
           $('adminKvInvestor').textContent = c.investorType || '—';
           $('adminKvRecordType').textContent = c.isTestData ? 'Demo / Staging Record' : 'Live Production Client';
 
@@ -8773,6 +8900,22 @@
         console.error('Failed to load client details:', err);
       }
     }
+
+    window.adminUpdateKycTier = async (email, kycTier, kycStatus) => {
+      try {
+        const res = await api('/api/admin/users/kyc-tier', {
+          method: 'POST',
+          body: { email, kycTier, kycStatus }
+        });
+        if (res && res.status === 'success') {
+          await loadSignups();
+          const s = cachedSignups.find(x => (x.gmail || x.email || '').toLowerCase() === email.toLowerCase());
+          openAdminThread(email, s ? s.name : '');
+        }
+      } catch (err) {
+        console.error('Failed to update KYC tier:', err);
+      }
+    };
 
     window.updateDocVerdict = async (docId, verdict, clientEmail) => {
       try {
