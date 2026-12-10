@@ -7970,12 +7970,14 @@
         box.innerHTML = `
       <span class="verdict ${cls}">${label}</span>
       <div class="kv-row" style="margin-top:12px;"><span class="k">Converted WGS-84 GPS</span><span class="v" style="font-family:var(--mono);">${d.lat.toFixed(6)}° N, ${d.lng.toFixed(6)}° E</span></div>
+      ${d.resolvedLocation ? `<div class="kv-row"><span class="k">Resolved Location (Mapbox)</span><span class="v">${esc(d.resolvedLocation)}</span></div>` : ''}
       ${d.northing ? `<div class="kv-row"><span class="k">Minna UTM Datum</span><span class="v" style="font-family:var(--mono);">N: ${d.northing.toLocaleString()}m | E: ${d.easting.toLocaleString()}m (Zone ${d.utmZone}N)</span></div>` : ''}
       <div class="kv-row"><span class="k">Master Plan Zone</span><span class="v">${esc(d.matchedZone || 'Unclassified Freehold Territory')}</span></div>
       <div class="kv-row"><span class="k">Acquisition Status</span><span class="v" style="font-weight:700; color:${isAcq ? '#dc2626' : '#059669'};">${isAcq ? 'Active Government Setback' : 'No Infrastructure Conflict'}</span></div>
       <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:8px;">${mapsBtn}${osmBtn}</div>
     `;
 
+        if (d.mapboxToken) window.MAPBOX_TOKEN = d.mapboxToken;
         renderGisSatelliteMap(d.lat, d.lng, `${label} (${d.lat.toFixed(5)}°, ${d.lng.toFixed(5)}°)`);
       } catch (e) {
         showError(box, 'Cadastral Geodesy Engine is momentarily unreachable.');
