@@ -6,5 +6,11 @@
   Cache-Control: no-cache, no-store, must-revalidate
 /dashboard
   Cache-Control: no-cache, no-store, must-revalidate
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
+  Service-Worker-Allowed: /
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: no-cache
 /js/*
   Cache-Control: no-cache, no-store, must-revalidate
