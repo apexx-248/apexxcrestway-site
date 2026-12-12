@@ -7,7 +7,7 @@
     : 'https://apexxcrestway-api.apexxcrestway.workers.dev';
 
   let swReg = null;
-  let deferredInstallPrompt = null;
+  let deferredInstallPrompt = window.__apexxDeferredInstallPrompt || null;
   let audioCtx = null;
   let pollTimer = null;
   let initializedCust = false;
@@ -232,68 +232,107 @@
     if (footBtn) footBtn.style.display = isRunningStandalone() ? 'none' : '';
   }
 
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredInstallPrompt = e;
+  function syncDeferredPrompt() {
+    if (!deferredInstallPrompt && window.__apexxDeferredInstallPrompt) {
+      deferredInstallPrompt = window.__apexxDeferredInstallPrompt;
+    }
+    return deferredInstallPrompt;
+  }
+
+  function onInstallPromptReady() {
+    syncDeferredPrompt();
+    if (!deferredInstallPrompt || isRunningStandalone()) return;
     setInstallButtonsVisible(true);
     if (pwaTimerElapsed && !isInstallBannerDismissed()) {
       showInstallBanner(false);
     }
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    window.__apexxDeferredInstallPrompt = e;
+    onInstallPromptReady();
   });
+
+  window.addEventListener('apexx:install-ready', onInstallPromptReady);
 
   window.addEventListener('appinstalled', () => {
     deferredInstallPrompt = null;
+    window.__apexxDeferredInstallPrompt = null;
     dismissInstallBanner(false);
     setInstallButtonsVisible(false);
   });
 
   async function triggerInstallPwa() {
     if (isRunningStandalone()) return;
-    if (deferredInstallPrompt) {
-      const promptEvent = deferredInstallPrompt;
+    const promptEvent = syncDeferredPrompt();
+    if (promptEvent) {
       deferredInstallPrompt = null;
-      promptEvent.prompt();
-      const choice = await promptEvent.userChoice.catch(() => null);
-      if (choice && choice.outcome === 'accepted') {
+      window.__apexxDeferredInstallPrompt = null;
+      try {
+        await promptEvent.prompt();
+        const choice = await promptEvent.userChoice.catch(() => null);
+        if (choice && choice.outcome === 'accepted') {
+          dismissInstallBanner(false);
+          setInstallButtonsVisible(false);
+        } else {
+          dismissInstallBanner(true);
+        }
+      } catch (_) {
         dismissInstallBanner(false);
-        setInstallButtonsVisible(false);
-      } else {
-        dismissInstallBanner(true);
       }
       return;
     }
-    // No native beforeinstallprompt yet (e.g., iOS Safari or desktop fallback)
-    showInstallBanner(true);
-    showManualInstallSteps();
+    // Only iOS Safari requires the manual Add-to-Home-Screen sheet (Apple blocks one-tap web install)
+    if (isIosBrowser()) {
+      showInstallBanner(true);
+      showManualInstallSteps();
+    } else {
+      dismissInstallBanner(false);
+    }
   }
-  window.openApexxInstallPrompt = () => showInstallBanner(true);
+  window.openApexxInstallPrompt = () => {
+    if (syncDeferredPrompt()) {
+      triggerInstallPwa();
+    } else if (isIosBrowser()) {
+      showInstallBanner(true);
+      showManualInstallSteps();
+    }
+  };
 
   function initTimedInstallPrompt() {
     if (isRunningStandalone()) {
       setInstallButtonsVisible(false);
       return;
     }
+    syncDeferredPrompt();
+    if (deferredInstallPrompt) {
+      setInstallButtonsVisible(true);
+    }
+
     $id('pwaBannerInstallBtn')?.addEventListener('click', triggerInstallPwa);
     $id('pwaBannerLaterBtn')?.addEventListener('click', () => dismissInstallBanner(true));
     $id('pwaBannerCloseBtn')?.addEventListener('click', () => dismissInstallBanner(true));
     $id('footerInstallPwaBtn')?.addEventListener('click', () => {
-      if (deferredInstallPrompt) {
+      if (syncDeferredPrompt()) {
         triggerInstallPwa();
-      } else {
+      } else if (isIosBrowser()) {
         showInstallBanner(true);
         showManualInstallSteps();
+      } else {
+        // Hide if app is already installed or browser doesn't support native install
+        const footBtn = $id('footerInstallPwaBtn');
+        if (footBtn) footBtn.textContent = 'App already installed or use Chrome/Edge';
       }
     });
 
-    // Show smart install prompt after visitor dwells on the site for 8 seconds
+    // Show smart install prompt after 8 seconds ONLY when native one-click install is ready
+    // (so clicking Install App immediately triggers the real browser install dialog — no manual guide)
     setTimeout(() => {
       pwaTimerElapsed = true;
-      if (!isRunningStandalone() && !isInstallBannerDismissed()) {
-        if (deferredInstallPrompt || isIosBrowser() || window.innerWidth <= 900) {
-          showInstallBanner(false);
-        } else {
-          showInstallBanner(false);
-        }
+      if (!isRunningStandalone() && !isInstallBannerDismissed() && syncDeferredPrompt()) {
+        showInstallBanner(false);
       }
     }, 8000);
   }
