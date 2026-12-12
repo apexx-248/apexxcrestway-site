@@ -11,6 +11,14 @@
   <meta name="description"
     content="APEXXCRESTWAY is the trust and execution engine for verified land and construction deals in Nigeria — turning unverified land and volatile construction into transparent, institutional-grade assets.">
   <link rel="manifest" href="/manifest.webmanifest">
+  <script>
+    window.__apexxDeferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__apexxDeferredInstallPrompt = e;
+      window.dispatchEvent(new CustomEvent('apexx:install-ready'));
+    });
+  </script>
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="shortcut icon" type="image/png" href="/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -11022,7 +11030,7 @@
   <script src="/js/deed-scanner.js?v=20261212"></script>
   <script src="/js/fee-calculator.js?v=20261212"></script>
   <script src="/js/admin-data-tools.js?v=20261212"></script>
-  <script src="/js/pwa-notifications.js?v=20261212"></script>
+  <script src="/js/pwa-notifications.js?v=20261212b"></script>
 </body>
 
 </html>
