@@ -78,7 +78,7 @@
     document.querySelectorAll('.admin-ops-tab-btn').forEach((b) => {
       b.classList.toggle('active', b.dataset.opsTab === tab);
     });
-    ['fees', 'materials', 'omonile', 'listings', 'compliance'].forEach((t) => {
+    ['fees', 'materials', 'omonile', 'listings', 'deeds', 'gis', 'compliance'].forEach((t) => {
       const el = byId(`adminOpsTab-${t}`);
       if (el) el.style.display = t === tab ? 'block' : 'none';
     });
@@ -86,6 +86,8 @@
     if (tab === 'materials') loadAdminMaterialsList();
     if (tab === 'omonile') loadAdminOmonileData();
     if (tab === 'listings') loadAdminListings();
+    if (tab === 'deeds') loadAdminDeedScans();
+    if (tab === 'gis') loadAdminGisZones();
     if (tab === 'compliance') loadAdminComplianceData();
   }
 
@@ -581,6 +583,205 @@
     }
   }
 
+  // ==================== TOOL 1: ADMIN DEED SCANS COMPLIANCE QUEUE ====================
+  async function loadAdminDeedScans() {
+    const wrap = byId('adminDeedsTableWrap');
+    if (!wrap) return;
+    wrap.innerHTML = '<div class="admin-empty-state">Loading title document scans...</div>';
+    try {
+      const res = await adminApi('/api/admin/deed-scans');
+      const rows = res.scans || [];
+      wrap.innerHTML = rows.length ? `
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Client &amp; Document</th>
+              <th>Reg No. &amp; Score</th>
+              <th>Verdict &amp; Compliance Desk Note</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((s) => `
+              <tr data-scan-id="${s.id}">
+                <td>
+                  <div style="font-weight:700;">${escHtml(s.fileName || s.docType)}</div>
+                  <div style="font-size:11px; color:#64748b;">${escHtml(s.userEmail)} · ${escHtml(s.docType)} · ${escHtml((s.createdAt || '').slice(0, 10))}</div>
+                  ${s.r2Key ? `<a href="${API_ORIGIN}/api/documents/download?key=${encodeURIComponent(s.r2Key)}" target="_blank" style="font-size:11px; color:#1d4ed8; font-weight:600; text-decoration:underline;">Open Uploaded File</a>` : ''}
+                </td>
+                <td>
+                  <div style="font-family:var(--mono); font-size:11.5px;">${escHtml(s.regNumber || '—')}</div>
+                  <div style="font-size:11px; color:#475569; margin-top:3px;">Risk: <b>${s.riskScore ?? 0}/100</b></div>
+                </td>
+                <td>
+                  <select class="adm-deed-verdict" style="min-width:125px; margin-bottom:4px;">
+                    <option value="clear" ${s.verdict === 'clear' ? 'selected' : ''}>CLEAR (Verified)</option>
+                    <option value="review" ${s.verdict === 'review' ? 'selected' : ''}>REVIEW (Manual Check)</option>
+                    <option value="high_risk" ${s.verdict === 'high_risk' ? 'selected' : ''}>HIGH RISK (Flagged)</option>
+                  </select>
+                  <input type="text" class="adm-deed-note" value="${escHtml(s.reviewNotes || '')}" placeholder="Desk verification note..." style="min-width:190px;">
+                  ${s.reviewedBy ? `<div style="font-size:10.5px; color:#065f46; margin-top:3px;">Reviewed by ${escHtml(s.reviewedBy)}</div>` : ''}
+                </td>
+                <td>
+                  <button type="button" class="adm-deed-save admin-top-btn" style="padding:4px 10px; font-size:11px; border-color:#1d4ed8; color:#1d4ed8;">Save &amp; Notify</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      ` : '<div class="admin-empty-state">No title documents scanned yet.</div>';
+
+      wrap.querySelectorAll('.adm-deed-save').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const tr = btn.closest('tr');
+          const id = tr.dataset.scanId;
+          const verdict = tr.querySelector('.adm-deed-verdict')?.value || 'review';
+          const reviewNotes = tr.querySelector('.adm-deed-note')?.value.trim() || '';
+          btn.disabled = true;
+          btn.textContent = '...';
+          try {
+            await adminApi(`/api/admin/deed-scans/${id}/review`, {
+              method: 'POST',
+              body: { verdict, reviewNotes }
+            });
+            btn.textContent = 'Notified';
+            setTimeout(() => loadAdminDeedScans(), 900);
+          } catch (_) {
+            btn.textContent = 'Error';
+            btn.disabled = false;
+          }
+        });
+      });
+    } catch (_) {
+      wrap.innerHTML = '<div class="admin-empty-state">Failed to load deed scans.</div>';
+    }
+  }
+
+  // ==================== TOOL 2: ADMIN GIS ACQUISITION ZONES MANAGER ====================
+  async function loadAdminGisZones() {
+    const zWrap = byId('adminGisZonesTableWrap');
+    const cWrap = byId('adminGisChecksTableWrap');
+    if (!zWrap) return;
+    zWrap.innerHTML = '<div class="admin-empty-state">Loading GIS acquisition zones...</div>';
+    try {
+      const res = await adminApi('/api/admin/gis-zones');
+      const zones = res.zones || [];
+      const checks = res.checks || [];
+
+      zWrap.innerHTML = zones.length ? `
+        <table class="admin-table">
+          <thead>
+            <tr><th>Zone Name &amp; State</th><th>Type</th><th>Lat / Lng Bounds</th><th>UTM</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            ${zones.map((z) => `
+              <tr>
+                <td>
+                  <div style="font-weight:700;">${escHtml(z.name)}</div>
+                  <div style="font-size:11px; color:#64748b;">${escHtml(z.state || 'Abuja')}</div>
+                </td>
+                <td><span class="admin-pill-badge badge-status">${escHtml(z.zone_type)}</span></td>
+                <td style="font-family:var(--mono); font-size:11px;">Lat ${Number(z.min_lat).toFixed(4)}–${Number(z.max_lat).toFixed(4)}<br>Lng ${Number(z.min_lng).toFixed(4)}–${Number(z.max_lng).toFixed(4)}</td>
+                <td>${escHtml(z.utm_zone || 32)}N</td>
+                <td style="display:flex; gap:5px; flex-wrap:wrap;">
+                  <button type="button" class="adm-gis-edit admin-top-btn" data-id="${z.id}" style="padding:3px 8px; font-size:11px; border-color:#1d4ed8; color:#1d4ed8;">Edit</button>
+                  <button type="button" class="adm-gis-del admin-top-btn" data-id="${z.id}" style="padding:3px 8px; font-size:11px; border-color:#dc2626; color:#dc2626;">Delete</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      ` : '<div class="admin-empty-state">No GIS zones configured yet.</div>';
+
+      zWrap.querySelectorAll('.adm-gis-edit').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const z = zones.find(x => String(x.id) === btn.dataset.id);
+          if (!z) return;
+          if (byId('adminGisId')) byId('adminGisId').value = String(z.id);
+          if (byId('adminGisName')) byId('adminGisName').value = z.name || '';
+          if (byId('adminGisState')) byId('adminGisState').value = z.state || 'Abuja';
+          if (byId('adminGisType')) byId('adminGisType').value = z.zone_type || 'committed_acquisition';
+          if (byId('adminGisMinLat')) byId('adminGisMinLat').value = z.min_lat ?? '';
+          if (byId('adminGisMaxLat')) byId('adminGisMaxLat').value = z.max_lat ?? '';
+          if (byId('adminGisMinLng')) byId('adminGisMinLng').value = z.min_lng ?? '';
+          if (byId('adminGisMaxLng')) byId('adminGisMaxLng').value = z.max_lng ?? '';
+          if (byId('adminGisUtm')) byId('adminGisUtm').value = String(z.utm_zone || 32);
+          byId('adminGisName')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+
+      zWrap.querySelectorAll('.adm-gis-del').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          if (!confirm('Delete this GIS boundary zone?')) return;
+          btn.disabled = true;
+          try {
+            await fetch(`${API_ORIGIN}/api/admin/gis-zones/${btn.dataset.id}`, { method: 'DELETE', credentials: 'include' });
+            await loadAdminGisZones();
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      });
+
+      if (cWrap) {
+        cWrap.innerHTML = checks.length ? `
+          <table class="admin-table">
+            <thead>
+              <tr><th>User</th><th>Converted WGS-84</th><th>Matched Zone / Status</th><th>Date</th></tr>
+            </thead>
+            <tbody>
+              ${checks.map((c) => `
+                <tr>
+                  <td style="font-size:11.5px;">${escHtml(c.user_email || 'Guest')}</td>
+                  <td style="font-family:var(--mono); font-size:11px;">${Number(c.converted_lat || 0).toFixed(5)}, ${Number(c.converted_lng || 0).toFixed(5)}</td>
+                  <td><span class="admin-pill-badge badge-role">${escHtml(c.matched_zone || c.zone_type || 'uncommitted')}</span></td>
+                  <td style="font-size:11px;">${escHtml((c.created_at || '').slice(0, 16))}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        ` : '<div class="admin-empty-state">No user coordinate checks recorded yet.</div>';
+      }
+    } catch (_) {
+      zWrap.innerHTML = '<div class="admin-empty-state">Failed to load GIS zones.</div>';
+    }
+  }
+
+  async function submitAdminGisZone() {
+    const msg = byId('adminGisMsg');
+    const btn = byId('adminGisSaveBtn');
+    const body = {
+      id: parseInt(byId('adminGisId')?.value || '0', 10) || 0,
+      name: byId('adminGisName')?.value.trim(),
+      state: byId('adminGisState')?.value.trim() || 'Abuja',
+      zoneType: byId('adminGisType')?.value || 'committed_acquisition',
+      minLat: byId('adminGisMinLat')?.value.trim(),
+      maxLat: byId('adminGisMaxLat')?.value.trim(),
+      minLng: byId('adminGisMinLng')?.value.trim(),
+      maxLng: byId('adminGisMaxLng')?.value.trim(),
+      utmZone: byId('adminGisUtm')?.value || '32'
+    };
+    if (!body.name || !body.minLat || !body.maxLat || !body.minLng || !body.maxLng) {
+      if (msg) msg.innerHTML = '<div class="msg-box msg-err">Zone name and all 4 lat/lng bounding coordinates are required.</div>';
+      return;
+    }
+    if (btn) { btn.disabled = true; btn.textContent = 'Saving...'; }
+    try {
+      const res = await adminApi('/api/admin/gis-zones/upsert', { method: 'POST', body });
+      if (res.status === 'success') {
+        if (msg) msg.innerHTML = `<div class="msg-box msg-ok">${escHtml(res.message)}</div>`;
+        if (byId('adminGisId')) byId('adminGisId').value = '';
+        await loadAdminGisZones();
+      } else {
+        if (msg) msg.innerHTML = `<div class="msg-box msg-err">${escHtml(res.message || 'Save failed.')}</div>`;
+      }
+    } catch (_) {
+      if (msg) msg.innerHTML = '<div class="msg-box msg-err">Network error saving GIS zone.</div>';
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = 'Save GIS Zone'; }
+    }
+  }
+
   // ==================== PHASE 4: API & COMPLIANCE READINESS ====================
   async function loadAdminComplianceData() {
     const intWrap = byId('adminIntegrationsWrap');
@@ -658,6 +859,8 @@
     const openMatBtn = byId('adminOpenOpsMaterialsBtn');
     const openOmoBtn = byId('adminOpenOpsOmonileBtn');
     const openLstBtn = byId('adminOpenOpsListingsBtn');
+    const openDeedsBtn = byId('adminOpenOpsDeedsBtn');
+    const openGisBtn = byId('adminOpenOpsGisBtn');
     const openCompBtn = byId('adminOpenOpsComplianceBtn');
     const backBtn = byId('adminDataOpsBackBtn');
 
@@ -665,11 +868,23 @@
     if (openMatBtn) openMatBtn.addEventListener('click', () => openDataOpsWorkspace('materials'));
     if (openOmoBtn) openOmoBtn.addEventListener('click', () => openDataOpsWorkspace('omonile'));
     if (openLstBtn) openLstBtn.addEventListener('click', () => openDataOpsWorkspace('listings'));
+    if (openDeedsBtn) openDeedsBtn.addEventListener('click', () => openDataOpsWorkspace('deeds'));
+    if (openGisBtn) openGisBtn.addEventListener('click', () => openDataOpsWorkspace('gis'));
     if (openCompBtn) openCompBtn.addEventListener('click', () => openDataOpsWorkspace('compliance'));
     if (backBtn) backBtn.addEventListener('click', closeDataOpsWorkspace);
 
     if (byId('adminLstSaveBtn')) {
       byId('adminLstSaveBtn').addEventListener('click', submitAdminListing);
+    }
+    if (byId('adminGisSaveBtn')) {
+      byId('adminGisSaveBtn').addEventListener('click', submitAdminGisZone);
+    }
+    if (byId('adminGisClearBtn')) {
+      byId('adminGisClearBtn').addEventListener('click', () => {
+        ['adminGisId', 'adminGisName', 'adminGisMinLat', 'adminGisMaxLat', 'adminGisMinLng', 'adminGisMaxLng'].forEach(id => {
+          if (byId(id)) byId(id).value = '';
+        });
+      });
     }
 
     if (byId('adminRefreshComplianceBtn')) {
