@@ -355,7 +355,11 @@
               <td><span class="deed-cat-tag">${escapeHtml((d.docType || 'document').replace(/_/g, ' '))}</span></td>
               <td class="deed-file-cell">${escapeHtml(d.fileName || 'document.pdf')}</td>
               <td>${escapeHtml(d.regNumber || '—')}</td>
-              <td><span class="deed-badge deed-badge-sm ${badgeCls}">${escapeHtml(badgeText)}</span></td>
+              <td>
+                <span class="deed-badge deed-badge-sm ${badgeCls}">${escapeHtml(badgeText)}</span>
+                ${d.reviewNotes ? `<div style="font-size:11px; color:#334155; margin-top:4px; max-width:200px; line-height:1.35;"><b>Desk:</b> ${escapeHtml(d.reviewNotes)}</div>` : ''}
+                ${d.reviewedBy ? `<div style="font-size:10px; color:#065f46; margin-top:2px;">Signed off by Compliance Desk</div>` : ''}
+              </td>
               <td><strong>${escapeHtml(String(d.riskScore ?? 0))}</strong>/100</td>
               <td class="deed-date-cell">${escapeHtml(dateStr)}</td>
               <td>${dlLink}</td>
