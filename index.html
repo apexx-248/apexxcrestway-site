@@ -6814,19 +6814,15 @@
             </div>
           </div>
           <div class="dash-card">
-            <h3>Your two stacks</h3>
-            <div style="margin-top:16px; display:grid; gap:12px; grid-template-columns:1fr;">
-              <div style="padding:16px; border-radius:12px; background:var(--paper); border:1px solid var(--line);">
-                <div style="font-size:12.5px; font-weight:800;">Lands / Real Estate</div>
-                <div style="font-size:12px; color:rgba(8,24,48,.6); margin-top:5px; line-height:1.55;">Deed scanner, GIS
-                  coordinate mapper, community risk profiling, hidden fee calculator and listing search.</div>
-              </div>
-              <div style="padding:16px; border-radius:12px; background:var(--paper); border:1px solid var(--line);">
-                <div style="font-size:12.5px; font-weight:800;">Construction Dashboard</div>
-                <div style="font-size:12px; color:rgba(8,24,48,.6); margin-top:5px; line-height:1.55;">Milestone-based
-                  escrow, live build tracking with drone uploads, supply-chain material index and the cross-border
-                  wallet.</div>
-              </div>
+            <h3>Quick Launch — Abuja FCT Verification &amp; Escrow Toolkit</h3>
+            <p>Jump straight into any verification tool or speak with our compliance desk.</p>
+            <div style="margin-top:14px; display:grid; gap:10px; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));">
+              <button type="button" class="omo-cross-btn" onclick="switchView('deed')"><span><b>AI Deed Scanner</b><br><small style="font-weight:500; color:#64748b;">Scan C of O, Deeds &amp; Surveys</small></span><span>→</span></button>
+              <button type="button" class="omo-cross-btn" onclick="switchView('gis')"><span><b>GIS Coordinates</b><br><small style="font-weight:500; color:#64748b;">Satellite &amp; Acquisition Check</small></span><span>→</span></button>
+              <button type="button" class="omo-cross-btn" onclick="switchView('omonile')"><span><b>Community Risk</b><br><small style="font-weight:500; color:#64748b;">Abuja 5-Pillar Risk Reports</small></span><span>→</span></button>
+              <button type="button" class="omo-cross-btn" onclick="switchView('fees')"><span><b>Escrow Planner</b><br><small style="font-weight:500; color:#64748b;">Pre-Funded Tranches &amp; Fees</small></span><span>→</span></button>
+              <button type="button" class="omo-cross-btn" onclick="switchView('search')"><span><b>Verified Marketplace</b><br><small style="font-weight:500; color:#64748b;">Screened Abuja FCT Plots</small></span><span>→</span></button>
+              <button type="button" class="omo-cross-btn" onclick="switchView('chat')"><span><b>Chat With Our Desk</b><br><small style="font-weight:500; color:#64748b;">Send Files &amp; Live Questions</small></span><span>→</span></button>
             </div>
           </div>
 
@@ -7058,17 +7054,17 @@
               <div class="tool-form-three">
                 <div>
                   <label>Northing (m)</label>
-                  <input type="text" id="gisNorthing" placeholder="e.g. 712000.00" value="712000.00">
+                  <input type="text" id="gisNorthing" placeholder="e.g. 998500.00" value="998500.00">
                 </div>
                 <div>
                   <label>Easting (m)</label>
-                  <input type="text" id="gisEasting" placeholder="e.g. 548000.00" value="548000.00">
+                  <input type="text" id="gisEasting" placeholder="e.g. 334000.00" value="334000.00">
                 </div>
                 <div>
                   <label>Nigerian UTM Zone</label>
                   <select id="gisUtmZone">
-                    <option value="31" selected>Zone 31N · Lagos & West Nigeria (CM 3°E)</option>
-                    <option value="32">Zone 32N · Abuja & Central Nigeria (CM 9°E)</option>
+                    <option value="32" selected>Zone 32N · Abuja FCT &amp; Central Nigeria (CM 9°E)</option>
+                    <option value="31">Zone 31N · Lagos &amp; West Nigeria (CM 3°E)</option>
                     <option value="33">Zone 33N · East Nigeria (CM 15°E)</option>
                   </select>
                 </div>
@@ -7096,6 +7092,17 @@
             <div class="dash-note">Mathematical engine computes full Transverse Mercator reverse projection on the
               Clarke 1880 RGS Ellipsoid and applies official Molodensky Datum Shift parameters (ΔX=-92m, ΔY=-93m,
               ΔZ=+122m) established by SURCON and OSGOF.</div>
+          </div>
+
+          <div class="dash-card" id="gisHistoryCard">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div>
+                <h3 style="margin:0;">Your Recent Coordinate Checks</h3>
+                <p style="margin-top:4px;">Re-open any previously verified plot on the live Mapbox satellite map.</p>
+              </div>
+              <button type="button" class="btn-sm ghost" id="gisHistoryRefreshBtn" style="padding:5px 12px; height:auto; font-size:12px;">Refresh History</button>
+            </div>
+            <div id="gisHistoryWrap" style="margin-top:12px;"></div>
           </div>
         </div>
 
@@ -7812,6 +7819,22 @@
                 </svg>
                 Verified Listings (Tool 5)
               </button>
+              <button id="adminOpenOpsDeedsBtn" class="admin-menu-item">
+                <svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg>
+                Deed Scans Queue (Tool 1)
+              </button>
+              <button id="adminOpenOpsGisBtn" class="admin-menu-item">
+                <svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                GIS Acquisition Zones (Tool 2)
+              </button>
               <button id="adminOpenOpsComplianceBtn" class="admin-menu-item">
                 <svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -7949,6 +7972,8 @@
                 3)</button>
               <button type="button" class="admin-ops-tab-btn" data-ops-tab="listings">Verified Listings (Tool
                 5)</button>
+              <button type="button" class="admin-ops-tab-btn" data-ops-tab="deeds">Deed Scans Queue (Tool 1)</button>
+              <button type="button" class="admin-ops-tab-btn" data-ops-tab="gis">GIS Zones (Tool 2)</button>
               <button type="button" class="admin-ops-tab-btn" data-ops-tab="compliance">API &amp; Compliance (Phase
                 4)</button>
             </div>
@@ -8213,6 +8238,79 @@
               <div class="admin-ops-card">
                 <h4>All Marketplace Listings (Approve / Verify / Update Status)</h4>
                 <div id="adminListingsTableWrap" class="admin-table-wrap"></div>
+              </div>
+            </div>
+
+            <!-- TAB 3C: TOOL 1 DEED SCANS COMPLIANCE QUEUE -->
+            <div id="adminOpsTab-deeds" style="display:none;">
+              <div class="admin-ops-card">
+                <h4>Title Document Scans — Compliance Desk Sign-Off (Tool 1)</h4>
+                <p style="font-size:12.5px; color:#475569; margin:0 0 12px;">Review AI-scanned Deeds of Assignment, C of Os, and Survey Plans. Saving a verdict notifies the client immediately and stamps their Stored Verification Documents table.</p>
+                <div id="adminDeedsTableWrap" class="admin-table-wrap"></div>
+              </div>
+            </div>
+
+            <!-- TAB 3D: TOOL 2 GIS ACQUISITION ZONES MANAGER -->
+            <div id="adminOpsTab-gis" style="display:none;">
+              <div class="admin-ops-card">
+                <h4>Add or Edit GIS Acquisition / Gazette Zone (Tool 2)</h4>
+                <input type="hidden" id="adminGisId" value="">
+                <div class="admin-ops-grid">
+                  <div>
+                    <label for="adminGisName">Zone / Corridor Name *</label>
+                    <input type="text" id="adminGisName" placeholder="e.g. Abuja Airport Buffer Zone">
+                  </div>
+                  <div>
+                    <label for="adminGisState">State</label>
+                    <input type="text" id="adminGisState" value="Abuja">
+                  </div>
+                  <div>
+                    <label for="adminGisType">Zone Classification</label>
+                    <select id="adminGisType">
+                      <option value="committed_acquisition">Committed Government Acquisition</option>
+                      <option value="gazetted">Gazetted / FCDA Approved</option>
+                      <option value="excision">Excision / Special Economic Zone</option>
+                      <option value="private">Private Estate Scheme</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="adminGisUtm">UTM Zone</label>
+                    <select id="adminGisUtm">
+                      <option value="32" selected>Zone 32N (Abuja / Central)</option>
+                      <option value="31">Zone 31N (Lagos / West)</option>
+                      <option value="33">Zone 33N (East)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="adminGisMinLat">Min Latitude (°N) *</label>
+                    <input type="number" step="0.0001" id="adminGisMinLat" placeholder="e.g. 8.9500">
+                  </div>
+                  <div>
+                    <label for="adminGisMaxLat">Max Latitude (°N) *</label>
+                    <input type="number" step="0.0001" id="adminGisMaxLat" placeholder="e.g. 9.0500">
+                  </div>
+                  <div>
+                    <label for="adminGisMinLng">Min Longitude (°E) *</label>
+                    <input type="number" step="0.0001" id="adminGisMinLng" placeholder="e.g. 7.2000">
+                  </div>
+                  <div>
+                    <label for="adminGisMaxLng">Max Longitude (°E) *</label>
+                    <input type="number" step="0.0001" id="adminGisMaxLng" placeholder="e.g. 7.3500">
+                  </div>
+                </div>
+                <div style="margin-top:12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <button type="button" id="adminGisSaveBtn" class="btn-sm">Save GIS Zone</button>
+                  <button type="button" id="adminGisClearBtn" class="btn-sm ghost">Clear Form</button>
+                  <div id="adminGisMsg" style="flex:1; min-width:200px;"></div>
+                </div>
+              </div>
+              <div class="admin-ops-card">
+                <h4>Active Master Plan &amp; Acquisition Zones</h4>
+                <div id="adminGisZonesTableWrap" class="admin-table-wrap"></div>
+              </div>
+              <div class="admin-ops-card">
+                <h4>Recent Client Coordinate Checks</h4>
+                <div id="adminGisChecksTableWrap" class="admin-table-wrap"></div>
               </div>
             </div>
 
@@ -9088,6 +9186,7 @@
       clearInterval(chatTimer);
       if (view === 'chat') { refreshChat(); chatTimer = setInterval(refreshChat, 4000); }
       if (view === 'search') loadMarketplaceListings();
+      if (view === 'gis') loadGisHistory();
       if (view === 'materials') loadMaterials();
       if (view === 'escrow') loadUserEscrowDeals();
       if (view === 'build') { loadMilestones(); loadSiteUpdatesFeed(); }
@@ -9367,10 +9466,40 @@
 
         if (d.mapboxToken) window.MAPBOX_TOKEN = d.mapboxToken;
         renderGisSatelliteMap(d.lat, d.lng, `${label} (${d.lat.toFixed(5)}°, ${d.lng.toFixed(5)}°)`);
+        loadGisHistory();
       } catch (e) {
         showError(box, 'Cadastral Geodesy Engine is momentarily unreachable.');
       }
     });
+
+    async function loadGisHistory() {
+      const wrap = $('gisHistoryWrap');
+      if (!wrap) return;
+      try {
+        const d = await api('/api/gis/history');
+        const list = d.checks || [];
+        wrap.innerHTML = list.length ? `
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Date</th><th>WGS-84 Coordinates</th><th>Zone / Verdict</th><th>Action</th></tr></thead>
+              <tbody>
+                ${list.map(c => `
+                  <tr>
+                    <td style="font-size:11.5px;">${timeLabel(c.created_at)}</td>
+                    <td style="font-family:var(--mono); font-size:11.5px;">${Number(c.converted_lat || 0).toFixed(5)}, ${Number(c.converted_lng || 0).toFixed(5)}</td>
+                    <td><span class="mat-pill">${esc(c.matched_zone || (c.zone_type || 'uncommitted').replace(/_/g, ' '))}</span></td>
+                    <td><button type="button" class="btn-sm ghost" style="padding:3px 9px; height:auto; font-size:11px;" onclick="window.inspectListingOnGis(${Number(c.converted_lat)}, ${Number(c.converted_lng)})">Re-Plot</button></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        ` : '<div class="dash-note" style="margin-top:0;">No coordinate checks saved yet. Run a check above to build your parcel history.</div>';
+      } catch (_) {
+        wrap.innerHTML = '<div class="dash-note" style="margin-top:0;">Log in to view your saved coordinate checks.</div>';
+      }
+    }
+    $('gisHistoryRefreshBtn')?.addEventListener('click', loadGisHistory);
 
     /* ================= TOOL 3: COMMUNITY RISK PROFILER (ABUJA FCT 5-PILLAR) ================= */
     if ($('omoArea') && $('omoAreaSelect')) {
@@ -11027,9 +11156,9 @@
     </div>
   </div>
 
-  <script src="/js/deed-scanner.js?v=20261212"></script>
+  <script src="/js/deed-scanner.js?v=20261212c"></script>
   <script src="/js/fee-calculator.js?v=20261212"></script>
-  <script src="/js/admin-data-tools.js?v=20261212"></script>
+  <script src="/js/admin-data-tools.js?v=20261212c"></script>
   <script src="/js/pwa-notifications.js?v=20261212b"></script>
 </body>
 
