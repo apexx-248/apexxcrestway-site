@@ -165,24 +165,137 @@
     }
   }
 
+  const PWA_DISMISS_KEY = 'apexx_pwa_dismissed_at';
+  const PWA_DISMISS_DAYS = 7;
+  let pwaTimerElapsed = false;
+
+  function isRunningStandalone() {
+    try {
+      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function isIosBrowser() {
+    return /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+  }
+
+  function isInstallBannerDismissed() {
+    try {
+      const ts = Number(localStorage.getItem(PWA_DISMISS_KEY) || '0');
+      if (!ts) return false;
+      return (Date.now() - ts) < (PWA_DISMISS_DAYS * 24 * 60 * 60 * 1000);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function dismissInstallBanner(remember = true) {
+    const banner = $id('pwaInstallBanner');
+    if (banner) banner.classList.remove('show');
+    if (remember) {
+      try { localStorage.setItem(PWA_DISMISS_KEY, String(Date.now())); } catch (_) { }
+    }
+  }
+
+  function showInstallBanner(force = false) {
+    if (isRunningStandalone()) return;
+    if (!force && isInstallBannerDismissed()) return;
+    const banner = $id('pwaInstallBanner');
+    if (!banner) return;
+    const manual = $id('pwaBannerManualSteps');
+    if (manual) {
+      manual.classList.remove('show');
+      manual.innerHTML = '';
+    }
+    banner.classList.add('show');
+  }
+
+  function showManualInstallSteps() {
+    const manual = $id('pwaBannerManualSteps');
+    if (!manual) return;
+    if (isIosBrowser()) {
+      manual.innerHTML = '<b>Install on iPhone / iPad:</b><br>1. Tap the <b>Share</b> button at the bottom of Safari.<br>2. Scroll down and tap <b>Add to Home Screen</b>, then tap <b>Add</b>.';
+    } else {
+      manual.innerHTML = '<b>Install from your browser menu:</b><br>Open your browser menu (⋮ or address bar install icon) and select <b>Install app</b> or <b>Add to Home screen</b>.';
+    }
+    manual.classList.add('show');
+  }
+
+  function setInstallButtonsVisible(visible) {
+    ['userInstallPwaBtn', 'adminInstallPwaBtn'].forEach((id) => {
+      const btn = $id(id);
+      if (btn) btn.style.display = visible ? 'inline-flex' : 'none';
+    });
+    const footBtn = $id('footerInstallPwaBtn');
+    if (footBtn) footBtn.style.display = isRunningStandalone() ? 'none' : '';
+  }
+
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredInstallPrompt = e;
-    ['userInstallPwaBtn', 'adminInstallPwaBtn'].forEach((id) => {
-      const btn = $id(id);
-      if (btn) btn.style.display = 'inline-flex';
-    });
+    setInstallButtonsVisible(true);
+    if (pwaTimerElapsed && !isInstallBannerDismissed()) {
+      showInstallBanner(false);
+    }
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    dismissInstallBanner(false);
+    setInstallButtonsVisible(false);
   });
 
   async function triggerInstallPwa() {
-    if (!deferredInstallPrompt) return;
-    deferredInstallPrompt.prompt();
-    await deferredInstallPrompt.userChoice.catch(() => null);
-    deferredInstallPrompt = null;
-    ['userInstallPwaBtn', 'adminInstallPwaBtn'].forEach((id) => {
-      const btn = $id(id);
-      if (btn) btn.style.display = 'none';
+    if (isRunningStandalone()) return;
+    if (deferredInstallPrompt) {
+      const promptEvent = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      promptEvent.prompt();
+      const choice = await promptEvent.userChoice.catch(() => null);
+      if (choice && choice.outcome === 'accepted') {
+        dismissInstallBanner(false);
+        setInstallButtonsVisible(false);
+      } else {
+        dismissInstallBanner(true);
+      }
+      return;
+    }
+    // No native beforeinstallprompt yet (e.g., iOS Safari or desktop fallback)
+    showInstallBanner(true);
+    showManualInstallSteps();
+  }
+  window.openApexxInstallPrompt = () => showInstallBanner(true);
+
+  function initTimedInstallPrompt() {
+    if (isRunningStandalone()) {
+      setInstallButtonsVisible(false);
+      return;
+    }
+    $id('pwaBannerInstallBtn')?.addEventListener('click', triggerInstallPwa);
+    $id('pwaBannerLaterBtn')?.addEventListener('click', () => dismissInstallBanner(true));
+    $id('pwaBannerCloseBtn')?.addEventListener('click', () => dismissInstallBanner(true));
+    $id('footerInstallPwaBtn')?.addEventListener('click', () => {
+      if (deferredInstallPrompt) {
+        triggerInstallPwa();
+      } else {
+        showInstallBanner(true);
+        showManualInstallSteps();
+      }
     });
+
+    // Show smart install prompt after visitor dwells on the site for 8 seconds
+    setTimeout(() => {
+      pwaTimerElapsed = true;
+      if (!isRunningStandalone() && !isInstallBannerDismissed()) {
+        if (deferredInstallPrompt || isIosBrowser() || window.innerWidth <= 900) {
+          showInstallBanner(false);
+        } else {
+          showInstallBanner(false);
+        }
+      }
+    }, 8000);
   }
 
   async function syncExistingPushSubscription(role) {
@@ -617,6 +730,8 @@
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeChatAttachmentPreview();
     });
+
+    initTimedInstallPrompt();
 
     pollNotificationsNow();
     if (pollTimer) clearInterval(pollTimer);
