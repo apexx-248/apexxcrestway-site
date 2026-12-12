@@ -78,7 +78,7 @@
     document.querySelectorAll('.admin-ops-tab-btn').forEach((b) => {
       b.classList.toggle('active', b.dataset.opsTab === tab);
     });
-    ['fees', 'materials', 'omonile', 'listings', 'deeds', 'gis', 'compliance'].forEach((t) => {
+    ['fees', 'materials', 'omonile', 'listings', 'deeds', 'gis', 'kyc', 'compliance'].forEach((t) => {
       const el = byId(`adminOpsTab-${t}`);
       if (el) el.style.display = t === tab ? 'block' : 'none';
     });
@@ -88,6 +88,7 @@
     if (tab === 'listings') loadAdminListings();
     if (tab === 'deeds') loadAdminDeedScans();
     if (tab === 'gis') loadAdminGisZones();
+    if (tab === 'kyc') loadAdminKycQueue();
     if (tab === 'compliance') loadAdminComplianceData();
   }
 
@@ -782,6 +783,103 @@
     }
   }
 
+  // ==================== PHASE 4: MANUAL ADMIN KYC VERIFICATION QUEUE ====================
+  async function loadAdminKycQueue() {
+    const wrap = byId('adminKycQueueWrap');
+    if (!wrap) return;
+    wrap.innerHTML = '<div class="admin-empty-state">Loading KYC submissions...</div>';
+    try {
+      const res = await adminApi('/api/admin/kyc-queue');
+      const rows = res.queue || [];
+      wrap.innerHTML = rows.length ? `
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>ID Document &amp; Reference</th>
+              <th>Status &amp; Tier</th>
+              <th>Compliance Decision</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((u) => {
+              const st = (u.kyc_status || 'unverified').toLowerCase();
+              const stCls = st === 'verified' ? 'v-clear' : st === 'rejected' ? 'v-risk' : 'v-review';
+              const docUrl = u.kyc_doc_r2_key ? `${API_ORIGIN}/api/documents/download?key=${encodeURIComponent(u.kyc_doc_r2_key)}` : '';
+              const docName = u.kyc_doc_r2_key ? u.kyc_doc_r2_key.split('/').pop() : 'ID_Document';
+              return `
+                <tr data-kyc-email="${escHtml(u.email)}">
+                  <td>
+                    <div style="font-weight:700;">${escHtml(u.name || u.email)}</div>
+                    <div style="font-size:11px; color:#64748b;">${escHtml(u.email)}</div>
+                  </td>
+                  <td>
+                    <div style="font-weight:600; font-size:12px;">${escHtml(u.kyc_doc_type || 'ID Document')}</div>
+                    <div style="font-family:var(--mono); font-size:11px; color:#334155;">Ref: ${escHtml(u.kyc_id_ref || '—')}</div>
+                    ${docUrl ? `<button type="button" class="adm-kyc-preview admin-top-btn" data-url="${escHtml(docUrl)}" data-name="${escHtml(docName)}" style="margin-top:5px; padding:3px 9px; font-size:11px; border-color:#1d4ed8; color:#1d4ed8;">Inspect Uploaded ID</button>` : '<span style="font-size:11px; color:#94a3b8;">No file uploaded</span>'}
+                  </td>
+                  <td>
+                    <span class="verdict ${stCls}" style="font-size:10px; padding:3px 8px;">${escHtml(st.toUpperCase())}</span>
+                    <div style="margin-top:5px;">
+                      <select class="adm-kyc-tier" style="min-width:105px;">
+                        <option value="1" ${Number(u.kyc_tier) === 1 ? 'selected' : ''}>Tier 1</option>
+                        <option value="2" ${Number(u.kyc_tier) === 2 || !u.kyc_tier ? 'selected' : ''}>Tier 2 (Verified)</option>
+                        <option value="3" ${Number(u.kyc_tier) === 3 ? 'selected' : ''}>Tier 3 (Full KYC)</option>
+                      </select>
+                    </div>
+                  </td>
+                  <td>
+                    <input type="text" class="adm-kyc-note" value="${escHtml(u.kyc_notes || '')}" placeholder="Verification note (optional)..." style="min-width:170px; margin-bottom:6px;">
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                      <button type="button" class="adm-kyc-act admin-top-btn" data-st="verified" style="padding:4px 10px; font-size:11px; background:#065f46; color:#fff; border-color:#065f46;">Verify User</button>
+                      <button type="button" class="adm-kyc-act admin-top-btn" data-st="rejected" style="padding:4px 10px; font-size:11px; border-color:#dc2626; color:#dc2626;">Reject</button>
+                    </div>
+                  </td>
+                </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      ` : '<div class="admin-empty-state">No KYC documents submitted yet. When a user uploads their NIN or Passport, it will appear here for your manual approval.</div>';
+
+      wrap.querySelectorAll('.adm-kyc-preview').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const url = btn.dataset.url;
+          const name = btn.dataset.name || 'KYC_Document';
+          if (typeof window.openChatAttachmentPreview === 'function') {
+            window.openChatAttachmentPreview(url, name, '', 0);
+          } else {
+            window.open(url, '_blank');
+          }
+        });
+      });
+
+      wrap.querySelectorAll('.adm-kyc-act').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const tr = btn.closest('tr');
+          const email = tr.dataset.kycEmail;
+          const kycStatus = btn.dataset.st;
+          let kycTier = parseInt(tr.querySelector('.adm-kyc-tier')?.value || '2', 10);
+          if (kycStatus === 'verified' && kycTier < 2) kycTier = 2;
+          const kycNotes = tr.querySelector('.adm-kyc-note')?.value.trim() || '';
+          btn.disabled = true;
+          btn.textContent = '...';
+          try {
+            await adminApi('/api/admin/kyc-tier', {
+              method: 'POST',
+              body: { email, kycTier, kycStatus, kycNotes }
+            });
+            await loadAdminKycQueue();
+          } catch (_) {
+            btn.textContent = 'Error';
+            btn.disabled = false;
+          }
+        });
+      });
+    } catch (_) {
+      wrap.innerHTML = '<div class="admin-empty-state">Failed to load KYC queue.</div>';
+    }
+  }
+
   // ==================== PHASE 4: API & COMPLIANCE READINESS ====================
   async function loadAdminComplianceData() {
     const intWrap = byId('adminIntegrationsWrap');
@@ -861,6 +959,7 @@
     const openLstBtn = byId('adminOpenOpsListingsBtn');
     const openDeedsBtn = byId('adminOpenOpsDeedsBtn');
     const openGisBtn = byId('adminOpenOpsGisBtn');
+    const openKycBtn = byId('adminOpenOpsKycBtn');
     const openCompBtn = byId('adminOpenOpsComplianceBtn');
     const backBtn = byId('adminDataOpsBackBtn');
 
@@ -870,8 +969,12 @@
     if (openLstBtn) openLstBtn.addEventListener('click', () => openDataOpsWorkspace('listings'));
     if (openDeedsBtn) openDeedsBtn.addEventListener('click', () => openDataOpsWorkspace('deeds'));
     if (openGisBtn) openGisBtn.addEventListener('click', () => openDataOpsWorkspace('gis'));
+    if (openKycBtn) openKycBtn.addEventListener('click', () => openDataOpsWorkspace('kyc'));
     if (openCompBtn) openCompBtn.addEventListener('click', () => openDataOpsWorkspace('compliance'));
     if (backBtn) backBtn.addEventListener('click', closeDataOpsWorkspace);
+    if (byId('adminRefreshKycQueueBtn')) {
+      byId('adminRefreshKycQueueBtn').addEventListener('click', loadAdminKycQueue);
+    }
 
     if (byId('adminLstSaveBtn')) {
       byId('adminLstSaveBtn').addEventListener('click', submitAdminListing);
