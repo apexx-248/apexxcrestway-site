@@ -5471,6 +5471,305 @@
         right: -56px;
       }
     }
+    /* ===== PHASE 2 ABUJA: TOOL 3 5-PILLAR RISK PROFILER & TOOL 4 PRE-FUNDED ESCROW CSS ===== */
+    .omo-sample-preview {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+    }
+
+    .omo-sample-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .omo-pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .omo-pillar-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .omo-pillar-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 13px 14px;
+    }
+
+    .omo-pillar-card h5 {
+      margin: 0 0 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #475569;
+    }
+
+    .omo-pillar-card p {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+
+    .omo-rating-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+
+    .omo-acq-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      margin-bottom: 6px;
+    }
+
+    .omo-acq-badge.warn {
+      background: #fef2f2;
+      color: #991b1b;
+      border-color: #fecaca;
+    }
+
+    .omo-cross-links {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .omo-cross-links {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .omo-cross-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      color: #081830;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .omo-cross-btn:hover {
+      background: #f1f5f9;
+      border-color: #1d4ed8;
+      color: #1d4ed8;
+    }
+
+    /* Tool 4 Pre-Funded Escrow Strip & Tranche Meter */
+    .escrow-steps-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+
+    @media (max-width: 720px) {
+      .escrow-steps-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .escrow-step-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 11px 13px;
+    }
+
+    .escrow-step-num {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #1d4ed8;
+    }
+
+    .escrow-step-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #081830;
+      margin-top: 3px;
+    }
+
+    .escrow-step-desc {
+      font-size: 11.5px;
+      color: #475569;
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+
+    .fee-funding-box {
+      margin-top: 14px;
+      padding: 13px 14px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+
+    .fee-funding-modes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .fee-mode-btn {
+      padding: 7px 13px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .fee-mode-btn.active {
+      background: #081830;
+      color: #ffffff;
+      border-color: #081830;
+    }
+
+    .escrow-meter-card {
+      margin: 14px 0;
+      padding: 14px 16px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+
+    .escrow-meter-bar {
+      height: 10px;
+      width: 100%;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .escrow-meter-fill {
+      height: 100%;
+      background: #1d4ed8;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .escrow-tranche-card {
+      margin-top: 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .escrow-tranche-head {
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tranche-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .tranche-pill.unlocked {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .tranche-pill.locked {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+
+    .fee-conflict-alert {
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 7px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .fee-nature-tag {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      margin-left: 5px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .fee-nature-tag.recurring {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+
+    .fee-nature-tag.reserve {
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: #a7f3d0;
+    }
+
+    .fee-nature-tag.seller {
+      background: #f8fafc;
+      color: #475569;
+      border-color: #cbd5e1;
+    }
   </style>
 </head>
 
@@ -6562,44 +6861,121 @@
           </div>
         </div>
 
-        <!-- OMONILE & COMMUNITY RISK PROFILER (Tool 3) -->
+        <!-- OMONILE & COMMUNITY RISK PROFILER (Tool 3 — Abuja FCT 5-Pillar Upgrade) -->
         <div id="userView-omonile" style="display:none;">
           <div class="dash-card">
-            <h3>Community Risk Profiler (Omonile & Customary Claims)</h3>
-            <p>Empirical field risk intelligence on ancestral family claims, double-sale exposure, youth mobilization
-              levies, and statutory litigation history across Nigerian high-growth corridors.</p>
+            <h3>Community Risk Profiler (Abuja FCT)</h3>
+            <p>Check for land-grabbing history, flood risks, and hidden community levies before you buy.</p>
             <div class="tool-form omo-search-grid">
               <div>
-                <label>Select Growth Corridor</label>
+                <label for="omoAreaSelect">Select Abuja FCT Corridor</label>
                 <select id="omoAreaSelect">
-                  <option value="Ibeju-Lekki" selected>Ibeju-Lekki (Free Trade Zone & Refinery Corridor, Lagos)</option>
-                  <option value="Epe">Epe Corridor (Alaro City & Expressway, Lagos)</option>
-                  <option value="Sangotedo">Sangotedo & Ogombo (Eti-Osa, Lagos)</option>
-                  <option value="Guzape">Guzape & Guzape II (Abuja FCT)</option>
-                  <option value="Lugbe">Lugbe & Airport Road Axis (Abuja FCT)</option>
-                  <option value="Maitama II">Maitama II & Katampe Extension (Abuja FCT)</option>
+                  <option value="">— Choose a verified Abuja corridor —</option>
+                  <option value="Guzape" selected>Guzape &amp; Guzape II (AMAC, Abuja FCT)</option>
+                  <option value="Lugbe">Lugbe &amp; Airport Road Axis (AMAC, Abuja FCT)</option>
+                  <option value="Maitama II">Maitama II Cadastral Extension (AMAC, Abuja FCT)</option>
+                  <option value="Gwarinpa">Gwarinpa Estate &amp; Life Camp Axis (AMAC, Abuja FCT)</option>
+                  <option value="Katampe Extension">Katampe Extension &amp; Jahi Fringe (AMAC, Abuja FCT)</option>
+                  <option value="Kuje">Kuje Area Council Growth Belt (Abuja FCT)</option>
                 </select>
               </div>
               <div>
-                <label>Or Search Custom Area</label>
-                <input type="text" id="omoArea" placeholder="e.g. Ibeju-Lekki, Epe, Guzape...">
+                <label for="omoArea">Or Search Custom Area (auto-clears dropdown)</label>
+                <input type="text" id="omoArea" placeholder="Type any Abuja district or village (e.g. Lokogoma, Apo, Karsana)...">
               </div>
             </div>
             <div class="tool-actions" style="margin-top:14px;">
-              <button class="btn-sm" id="omoBtn">Check Corridor Risk Profile</button>
+              <button type="button" class="btn-sm" id="omoBtn">Check Corridor Risk Profile</button>
             </div>
+
+            <!-- Sample Risk Report Preview (visible before first search) -->
+            <div id="omoSamplePreview" class="omo-sample-preview">
+              <div class="omo-sample-head">
+                <div>
+                  <span style="font-size:11px; font-weight:800; text-transform:uppercase; color:#1d4ed8; letter-spacing:0.04em;">Sample Risk Report Preview</span>
+                  <div style="font-size:14px; font-weight:800; color:#081830; margin-top:2px;">Guzape &amp; Guzape II · AMAC, Abuja FCT</div>
+                </div>
+                <button type="button" class="btn-sm ghost" id="omoLoadSampleBtn" style="height:auto; padding:6px 12px; font-size:11.5px;">Run Full Live Check</button>
+              </div>
+              <div style="font-size:12.5px; color:#334155; line-height:1.5;">
+                Every verified report covers 5 buyer-protection pillars: <b>Overall Risk Rating</b>, <b>Title &amp; Government Acquisition Status</b>, <b>Hidden Community Levies</b>, <b>Flood &amp; Soil Profile</b>, and <b>Security &amp; Utilities</b> — stamped with the <b>Last Field Audit Date</b>.
+              </div>
+              <div class="omo-pillar-grid">
+                <div class="omo-pillar-card">
+                  <h5>1. Overall Rating &amp; Title Status</h5>
+                  <span class="omo-acq-badge">FCDA C of O / AGIS Allocation</span>
+                  <p><b>Moderate Risk:</b> Prime FCDA district with strong AGIS title backing; caution required on hillside boundary overlaps and unperfected village excisions.</p>
+                </div>
+                <div class="omo-pillar-card">
+                  <h5>2. Levies, Soil &amp; Infrastructure</h5>
+                  <p><b>Levies:</b> Minimal inside gated estates; ₦150k–₦400k informal site-clearing claims on fringe plots.<br><b>Terrain:</b> Rocky hillside upland; low flood risk, retaining-wall engineering advised on sloped plots.</p>
+                </div>
+              </div>
+            </div>
+
             <div class="result-box" id="omoResult"></div>
-            <div class="dash-note">Field intelligence compiled from verified community monitoring, SURCON cadastral
-              boundary conflict records, and Alausa & AGIS judicial litigation audits.</div>
+            <div class="dash-note" id="omoRegulatoryFooter">Abuja FCT intelligence compiled from verified field monitoring, SURCON cadastral boundary records, and AGIS / FCDA judicial &amp; land-use audits.</div>
+          </div>
+
+          <!-- Embedded Field Audit Request & Incident Report Card -->
+          <div class="dash-card" id="omoReportCard" style="margin-top:16px;">
+            <h3>Request Field Audit or Report Area Incident</h3>
+            <p>Need our compliance desk to inspect an unlisted Abuja district, or observed double-sale claims, community levy demands, or boundary disputes? Submit a structured request below.</p>
+            <div class="tool-form two">
+              <div>
+                <label for="omoReportArea">District / Community Area</label>
+                <input type="text" id="omoReportArea" placeholder="e.g. Lokogoma, Karsana, Apo, Lugbe...">
+              </div>
+              <div>
+                <label for="omoReportType">Request / Incident Type</label>
+                <select id="omoReportType">
+                  <option value="custom_inspection">Request Field Audit for Unlisted Area</option>
+                  <option value="extortion">Community / Youth Levy Demand</option>
+                  <option value="double_allocation">Suspected Double Allocation / Overlapping Sale</option>
+                  <option value="boundary_encroachment">Boundary Encroachment / Customary Dispute</option>
+                  <option value="harassment">Site Work Disruption / Harassment</option>
+                </select>
+              </div>
+            </div>
+            <div class="tool-form" style="margin-top:12px;">
+              <div>
+                <label for="omoReportDesc">Details &amp; Location Reference</label>
+                <textarea id="omoReportDesc" rows="3"
+                  placeholder="Include district, estate/plot reference, and what you want our field team to check or record..."></textarea>
+              </div>
+            </div>
+            <div class="tool-actions" style="margin-top:14px;">
+              <button type="button" class="btn-sm" id="omoReportBtn">Submit Field Request</button>
+            </div>
+            <div id="omoReportMsg" style="margin-top:10px;"></div>
           </div>
         </div>
 
-        <!-- STATUTORY & 3-SECTOR FCT FEE CALCULATORS (Tool 4) -->
+        <!-- DIRECT-TO-BUYER PRE-FUNDED ESCROW PLANNER (Tool 4) -->
         <div id="userView-fees" style="display:none;">
           <div class="dash-card">
-            <h3>Transaction &amp; Construction Fee Calculators</h3>
-            <p>Select your transaction sector below. Land, Real Estate Sale, and Escrow Construction schedules are
-              strictly separated so fees, taxes, and cash-flow reserves remain transparent.</p>
+            <h3>Direct-to-Buyer Pre-Funded Escrow Planner</h3>
+            <p>Plan your Abuja FCT acquisition or construction budget before any work starts. Fund 100% upfront or
+              accumulate in tranches ("pay as you get money") with zero pay-after-service risk.</p>
+
+            <!-- Top 3-Step Pre-Funded Escrow Strip -->
+            <div class="escrow-steps-strip">
+              <div class="escrow-step-box">
+                <div class="escrow-step-num">Step 1</div>
+                <div class="escrow-step-title">Fund Escrow First</div>
+                <div class="escrow-step-desc">Deposit 100% upfront or build your protected balance in tranches as money comes in.</div>
+              </div>
+              <div class="escrow-step-box">
+                <div class="escrow-step-num">Step 2</div>
+                <div class="escrow-step-title">Work Starts Only When Funded</div>
+                <div class="escrow-step-desc">No verification, survey, or transfer begins until that stage's funds are secured in escrow.</div>
+              </div>
+              <div class="escrow-step-box">
+                <div class="escrow-step-num">Step 3</div>
+                <div class="escrow-step-title">Release on Verification</div>
+                <div class="escrow-step-desc">Funds release strictly upon uploaded AGIS searches, SURCON surveys, or executed deeds.</div>
+              </div>
+            </div>
 
             <div class="fee-sector-tabs" role="tablist" aria-label="Fee Calculator Sectors">
               <button type="button" class="fee-sector-tab active" data-sector="land">Land Acquisition (FCT)</button>
@@ -6630,11 +7006,11 @@
                   <input type="text" id="feeLandSqm" inputmode="numeric" value="600">
                 </div>
                 <div>
-                  <label>Seller's Estimated Gain (₦ for CGT)</label>
+                  <label>Seller's Estimated Gain (₦ · Seller CGT)</label>
                   <input type="text" id="feeLandSellerGain" inputmode="numeric" value="15,000,000">
                 </div>
                 <div>
-                  <label>Approval Delay (months)</label>
+                  <label>Timeline / Inflation Buffer (months)</label>
                   <input type="number" id="feeLandDelay" min="0" max="60" value="3">
                 </div>
                 <div>
@@ -6644,6 +7020,34 @@
                     <option value="default" selected>Default (Market Midpoint)</option>
                     <option value="max">Maximum (Conservative High)</option>
                   </select>
+                </div>
+              </div>
+
+              <!-- Funding Mode Selector (100% Upfront vs Pay-As-You-Earn Tranche) -->
+              <div class="fee-funding-box">
+                <div style="font-size:12px; font-weight:800; color:#081830;">Escrow Funding Mode</div>
+                <div class="fee-funding-modes">
+                  <button type="button" class="fee-mode-btn active" data-funding-mode="upfront">100% Upfront Deposit</button>
+                  <button type="button" class="fee-mode-btn" data-funding-mode="tranche">Pay-As-You-Earn / Tranche Funding</button>
+                </div>
+                <div id="feeTrancheInputs" class="fee-grid-3" style="display:none; margin-top:12px;">
+                  <div>
+                    <label for="feeEscrowDeposit">Current / Initial Escrow Deposit (₦)</label>
+                    <input type="text" id="feeEscrowDeposit" inputmode="numeric" value="4,500,000" placeholder="e.g. 4,500,000">
+                  </div>
+                  <div>
+                    <label for="feeEscrowTopup">Planned Monthly Top-Up (₦, Optional)</label>
+                    <input type="text" id="feeEscrowTopup" inputmode="numeric" value="2,500,000" placeholder="e.g. 2,500,000">
+                  </div>
+                  <div>
+                    <label for="feeFundingCurrency">Funding Currency (Wallet &amp; FX)</label>
+                    <select id="feeFundingCurrency">
+                      <option value="NGN" selected>NGN — Direct Naira Escrow</option>
+                      <option value="USD">USD — Diaspora Conversion to NGN</option>
+                      <option value="GBP">GBP — Diaspora Conversion to NGN</option>
+                      <option value="EUR">EUR — Diaspora Conversion to NGN</option>
+                    </select>
+                  </div>
                 </div>
               </div>
             </div>
@@ -6672,37 +7076,6 @@
                     <option value="max">Maximum (Conservative High)</option>
                   </select>
                 </div>
-              </div>
-              <div class="dash-card" style="margin-top:16px;">
-                <h3>Report Field Incident or Challenge Area Data</h3>
-                <p>Observed double-sale claims, youth levy extortion, site disruption, or disputed litigation facts?
-                  Submit a structured report for compliance desk review.</p>
-                <div class="tool-form two">
-                  <div>
-                    <label>Corridor / Community Area</label>
-                    <input type="text" id="omoReportArea" placeholder="e.g. Ibeju-Lekki, Sangotedo, Guzape...">
-                  </div>
-                  <div>
-                    <label>Incident / Challenge Type</label>
-                    <select id="omoReportType">
-                      <option value="extortion">Youth / Omonile Levy Demand (Extortion)</option>
-                      <option value="double_allocation">Suspected Double Allocation / Overlapping Sale</option>
-                      <option value="boundary_encroachment">Boundary Encroachment / Customary Dispute</option>
-                      <option value="harassment">Site Work Disruption / Harassment</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="tool-form" style="margin-top:12px;">
-                  <div>
-                    <label for="omoReportDesc">Factual Details &amp; Reference</label>
-                    <textarea id="omoReportDesc" rows="3"
-                      placeholder="Include scheme/plot reference, approximate date observed, and verifiable details (avoid unverified personal allegations)..."></textarea>
-                  </div>
-                </div>
-                <div class="tool-actions" style="margin-top:14px;">
-                  <button type="button" class="btn-sm" id="omoReportBtn">Submit Field Report</button>
-                </div>
-                <div id="omoReportMsg" style="margin-top:10px;"></div>
               </div>
             </div>
 
@@ -6781,11 +7154,12 @@
 
             <div class="tool-actions" style="margin-top:16px;">
               <button type="button" class="btn-sm" id="feeBtn"
-                style="background:#1d4ed8; color:#fff; border:none;">Calculate Sector Fee Schedule</button>
+                style="background:#1d4ed8; color:#fff; border:none;">Build Personal Escrow Plan</button>
             </div>
             <div class="result-box" id="feeResult"></div>
-            <div class="dash-note">FCT sector figures are planning estimates referencing AGIS, FCDA, FCTA, and Nigeria
-              Tax Act 2025 / NRS schedules. Confirm current official schedules before quoting a client.</div>
+            <div class="dash-note">FCT Abuja planning baselines referencing AGIS, FCDA, FCTA, and Nigeria Tax Act 2025 /
+              NRS schedules. Escrow rules govern fund custody and milestone release; unspent reserve buffers remain
+              protected in your escrow account.</div>
           </div>
         </div>
 
@@ -6907,22 +7281,39 @@
           </div>
         </div>
 
-        <!-- MATERIALS (Tool 7) -->
+        <!-- MATERIALS (Tool 7 — Abuja FCT 62-Item Benchmark Index) -->
         <div id="userView-materials" style="display:none;">
           <div class="dash-card">
             <h3>Supply Chain &amp; Building Materials Price Index</h3>
-            <p>Empirical market prices for foundational construction materials across major Nigerian hubs (Lagos, Abuja,
-              Ogun). Sourced directly from accredited distributors and manufacturers.</p>
-            <div class="mat-controls-bar">
+            <p>Verified Abuja FCT market price ranges across 11 construction material &amp; labour categories (62 tracked
+              items) for auditing contractor claims and planning build budgets.</p>
+            <div class="mat-controls-bar" style="grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));">
               <div>
                 <label for="matRegionFilter">Region Filter</label>
                 <select id="matRegionFilter">
-                  <option value="all" selected>All Regions</option>
+                  <option value="Abuja" selected>Abuja (FCT — 62 Items)</option>
+                  <option value="all">All Regions</option>
                   <option value="Lagos">Lagos</option>
-                  <option value="Abuja">Abuja</option>
                   <option value="Ogun">Ogun</option>
                   <option value="Rivers">Rivers</option>
                   <option value="Oyo">Oyo</option>
+                </select>
+              </div>
+              <div>
+                <label for="matCategoryFilter">Category Filter</label>
+                <select id="matCategoryFilter">
+                  <option value="all" selected>All Categories (11)</option>
+                  <option value="Cement, Sand & Aggregates">Cement, Sand &amp; Aggregates</option>
+                  <option value="Blocks & Masonry">Blocks &amp; Masonry</option>
+                  <option value="Reinforcement Steel">Reinforcement Steel</option>
+                  <option value="Roofing Materials">Roofing Materials</option>
+                  <option value="Timber & Formwork">Timber &amp; Formwork</option>
+                  <option value="Ceilings">Ceilings</option>
+                  <option value="Electrical Materials">Electrical Materials</option>
+                  <option value="Plumbing Materials">Plumbing Materials</option>
+                  <option value="Doors, Windows & Finishes">Doors, Windows &amp; Finishes</option>
+                  <option value="Paints & Water Storage">Paints &amp; Water Storage</option>
+                  <option value="Labour Rates">Labour Rates</option>
                 </select>
               </div>
               <div>
@@ -6937,8 +7328,8 @@
             <div class="tool-actions" style="margin-top:14px;">
               <button class="btn-sm ghost" id="materialRefreshBtn">Refresh Materials Index</button>
             </div>
-            <div class="dash-note">Real-time market intelligence used to audit contractor milestone disbursement claims
-              and hedge bulk procurement against inflation shocks.</div>
+            <div class="dash-note">Market benchmarks used to audit contractor milestone disbursement claims and hedge
+              bulk procurement against price swings.</div>
           </div>
         </div>
 
@@ -7308,12 +7699,17 @@
                   <div>
                     <label for="adminMatCat">Category</label>
                     <select id="adminMatCat">
-                      <option value="cement">Cement &amp; Binders</option>
-                      <option value="steel">Reinforcement Steel</option>
-                      <option value="sand">Sand &amp; Laterite</option>
-                      <option value="granite">Granite &amp; Aggregates</option>
-                      <option value="blocks">Masonry Blocks</option>
-                      <option value="roofing">Roofing &amp; Sheets</option>
+                      <option value="Cement, Sand & Aggregates">Cement, Sand &amp; Aggregates</option>
+                      <option value="Blocks & Masonry">Blocks &amp; Masonry</option>
+                      <option value="Reinforcement Steel">Reinforcement Steel</option>
+                      <option value="Roofing Materials">Roofing Materials</option>
+                      <option value="Timber & Formwork">Timber &amp; Formwork</option>
+                      <option value="Ceilings">Ceilings</option>
+                      <option value="Electrical Materials">Electrical Materials</option>
+                      <option value="Plumbing Materials">Plumbing Materials</option>
+                      <option value="Doors, Windows & Finishes">Doors, Windows &amp; Finishes</option>
+                      <option value="Paints & Water Storage">Paints &amp; Water Storage</option>
+                      <option value="Labour Rates">Labour Rates</option>
                     </select>
                   </div>
                   <div>
@@ -7327,8 +7723,8 @@
                   <div>
                     <label for="adminMatRegion">Region / Hub</label>
                     <select id="adminMatRegion">
+                      <option value="Abuja" selected>Abuja</option>
                       <option value="Lagos">Lagos</option>
-                      <option value="Abuja">Abuja</option>
                       <option value="Ogun">Ogun</option>
                       <option value="Rivers">Rivers</option>
                       <option value="Oyo">Oyo</option>
@@ -8504,37 +8900,154 @@
       }
     });
 
-    /* ================= TOOL 3: OMONILE & COMMUNITY RISK PROFILER ================= */
-    $('omoBtn').addEventListener('click', async () => {
+    /* ================= TOOL 3: COMMUNITY RISK PROFILER (ABUJA FCT 5-PILLAR) ================= */
+    if ($('omoArea') && $('omoAreaSelect')) {
+      $('omoArea').addEventListener('input', () => {
+        if ($('omoArea').value.trim()) $('omoAreaSelect').value = '';
+      });
+      $('omoAreaSelect').addEventListener('change', () => {
+        if ($('omoAreaSelect').value) $('omoArea').value = '';
+      });
+    }
+
+    window.prefillOmoAuditRequest = (areaName) => {
+      const a = (areaName || '').trim();
+      if ($('omoReportArea')) $('omoReportArea').value = a;
+      if ($('omoReportType')) $('omoReportType').value = 'custom_inspection';
+      if ($('omoReportDesc')) {
+        $('omoReportDesc').value = a
+          ? `Requesting an on-site Abuja FCT field risk audit for ${a} (title acquisition status, community levies, flood/soil profile, and boundary dispute check).`
+          : '';
+        $('omoReportDesc').focus();
+      }
+      $('omoReportCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    window.openOmoDeskChat = (areaName) => {
+      switchView('chat');
+      const inp = $('dashChatInput');
+      if (inp) {
+        inp.value = `Hello desk, I would like to request an on-site verification check for ${areaName || 'this Abuja corridor'}.`;
+        inp.focus();
+      }
+    };
+
+    function updateOmoRegulatoryFooter(stateStr) {
+      const foot = $('omoRegulatoryFooter');
+      if (!foot) return;
+      const st = (stateStr || 'FCT').toLowerCase();
+      if (st.includes('lagos')) {
+        foot.textContent = 'Lagos State intelligence compiled from verified field monitoring, SURCON cadastral boundary records, and Alausa / Lagos State Lands Bureau judicial & gazette audits.';
+      } else if (st.includes('fct') || st.includes('abuja')) {
+        foot.textContent = 'Abuja FCT intelligence compiled from verified field monitoring, SURCON cadastral boundary records, and AGIS / FCDA / FCTA judicial & land-use audits.';
+      } else {
+        foot.textContent = `${stateStr || 'Regional'} intelligence compiled from verified field monitoring, SURCON cadastral records, and State Lands Bureau judicial audits.`;
+      }
+    }
+
+    async function runOmonileLookup() {
       const box = $('omoResult');
+      const sample = $('omoSamplePreview');
       const typedArea = $('omoArea') ? $('omoArea').value.trim() : '';
       const selectedArea = $('omoAreaSelect') ? $('omoAreaSelect').value.trim() : '';
       const area = typedArea || selectedArea;
-      if (!area) return showError(box, 'Enter or select an area to check.');
-      box.className = 'result-box show'; box.innerHTML = 'Querying field risk intelligence…';
+      if (!area) return showError(box, 'Select an Abuja FCT corridor or enter a custom area to check.');
+      if (sample) sample.style.display = 'none';
+      box.className = 'result-box show';
+      box.innerHTML = 'Querying verified 5-pillar field risk intelligence…';
       try {
         const d = await api(`/api/tools/omonile-risk?area=${encodeURIComponent(area)}`);
         if (d.status !== 'success') {
-          box.innerHTML = `<p style="font-size:12.5px; color:rgba(8,24,48,.65);">No verified field dossier on file for "${esc(area)}" yet. Raise a field verification request with the desk in chat or submit an observation below.</p>`;
-          if ($('omoReportArea') && !$('omoReportArea').value.trim()) $('omoReportArea').value = area;
+          updateOmoRegulatoryFooter('FCT');
+          box.innerHTML = `
+            <div style="padding:4px 0;">
+              <div style="font-size:14px; font-weight:800; color:#081830;">No Verified Field Profile Yet for "${esc(area)}"</div>
+              <p style="margin-top:6px; font-size:12.5px; color:#475569; line-height:1.55;">
+                We do not guess risk scores for unverified districts. Request a dedicated compliance-desk field audit for <b>${esc(area)}</b> and our team will verify AGIS status, community levies, soil/flood exposure, and local disputes before you commit funds.
+              </p>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+                <button type="button" class="btn-sm" onclick="window.prefillOmoAuditRequest('${esc(area).replace(/'/g, "\\'")}')">Request Field Audit for This Area</button>
+                <button type="button" class="btn-sm ghost" onclick="window.openOmoDeskChat('${esc(area).replace(/'/g, "\\'")}')">Ask Desk in Live Chat →</button>
+              </div>
+            </div>`;
+          if ($('omoReportArea')) $('omoReportArea').value = area;
           return;
         }
-        const badge = r => `<span class="verdict ${r === 'low' ? 'v-clear' : r === 'medium' ? 'v-review' : 'v-risk'}" style="font-size:10.5px; padding:4px 10px;">${(r || '—').toUpperCase()}</span>`;
-        const metaLoc = [d.state, d.lga].filter(Boolean).map(esc).join(' · ');
+
+        updateOmoRegulatoryFooter(d.state || 'FCT');
+        const tierRaw = (d.overallRating || (d.doubleSaleRisk === 'high' || d.youthDisruptionRisk === 'high' ? 'High' : d.doubleSaleRisk === 'low' && d.youthDisruptionRisk === 'low' ? 'Low' : 'Moderate')).trim();
+        const tierCls = /low/i.test(tierRaw) ? 'v-clear' : /high/i.test(tierRaw) ? 'v-risk' : 'v-review';
+        const acqText = d.govtAcquisitionStatus || 'Verification recommended via AGIS / Lands Bureau';
+        const acqWarn = /committed|dispute|acquisition|unperfected/i.test(acqText);
+        const badge = r => `<span class="verdict ${r === 'low' ? 'v-clear' : r === 'medium' ? 'v-review' : 'v-risk'}" style="font-size:10px; padding:3px 8px;">${esc((r || '—').toUpperCase())}</span>`;
+        const metaLoc = [d.lga, d.state].filter(Boolean).map(esc).join(' · ');
+        const auditDate = d.lastAuditDate || (d.updatedAt ? String(d.updatedAt).slice(0, 10) : 'Recently verified');
+        const safeAreaJs = esc(d.area).replace(/'/g, "\\'");
+
         box.innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
-        <div style="font-size:14px; font-weight:800;">${esc(d.area)}</div>
-        ${metaLoc ? `<span class="mat-pill region">${metaLoc}</span>` : ''}
-      </div>
-      <div class="kv-row" style="margin-top:12px;"><span class="k">Double-sale risk</span><span>${badge(d.doubleSaleRisk)}</span></div>
-      <div class="kv-row"><span class="k">Youth disruption risk</span><span>${badge(d.youthDisruptionRisk)}</span></div>
-      ${d.reportsCount ? `<div class="kv-row"><span class="k">Field reports logged</span><span class="v">${Number(d.reportsCount)}</span></div>` : ''}
-      ${d.communityReps ? `<p style="margin-top:10px; font-size:12.5px; color:rgba(8,24,48,.7);"><b>Documented representatives:</b> ${esc(d.communityReps)}</p>` : ''}
-      ${d.litigationHistory ? `<p style="margin-top:10px; font-size:12.5px; color:rgba(8,24,48,.7);"><b>Litigation history:</b> ${esc(d.litigationHistory)}</p>` : ''}
-      ${d.notes ? `<p style="margin-top:8px; font-size:12.5px; color:rgba(8,24,48,.65);"><b>Advisory:</b> ${esc(d.notes)}</p>` : ''}
-    `;
+          <div class="omo-rating-banner">
+            <div style="flex:1; min-width:220px;">
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+                <div style="font-size:16px; font-weight:900; color:#081830;">${esc(d.area)}</div>
+                ${metaLoc ? `<span class="mat-pill region">${metaLoc}</span>` : ''}
+              </div>
+              <p style="margin:6px 0 0; font-size:13px; color:#334155; line-height:1.5;">
+                ${esc(d.summary || d.notes || 'Structured field risk assessment on file.')}
+              </p>
+            </div>
+            <div style="text-align:right;">
+              <span class="verdict ${tierCls}" style="font-size:11px; padding:5px 12px;">${esc(tierRaw.toUpperCase())} RISK</span>
+              <div style="font-size:11px; color:#64748b; margin-top:6px;">Last Field Audit: <b>${esc(auditDate)}</b></div>
+            </div>
+          </div>
+
+          <div class="omo-pillar-grid">
+            <div class="omo-pillar-card">
+              <h5>2. Title &amp; Customary Claims</h5>
+              <span class="omo-acq-badge ${acqWarn ? 'warn' : ''}">${esc(acqText)}</span>
+              <div class="kv-row" style="padding:5px 0;"><span class="k">Double-sale exposure</span><span>${badge(d.doubleSaleRisk)}</span></div>
+              <div class="kv-row" style="padding:5px 0;"><span class="k">Community / youth disruption</span><span>${badge(d.youthDisruptionRisk)}</span></div>
+              ${d.litigationHistory ? `<p style="margin-top:6px;"><b>Dispute &amp; litigation record:</b> ${esc(d.litigationHistory)}</p>` : ''}
+              ${d.communityReps ? `<p><b>Local desk / reps:</b> ${esc(d.communityReps)}</p>` : ''}
+            </div>
+
+            <div class="omo-pillar-card">
+              <h5>3. Hidden Community Levies</h5>
+              <p>${esc(d.hiddenLevies || 'Confirm estate entry and local development levies with the Apexx Crestway desk before mobilization.')}</p>
+              ${d.reportsCount ? `<p style="margin-top:8px; font-size:11.5px; color:#64748b;">Field observations logged: <b>${Number(d.reportsCount)}</b></p>` : ''}
+            </div>
+
+            <div class="omo-pillar-card">
+              <h5>4. Environment &amp; Soil Profile</h5>
+              <p><b>Flood vulnerability:</b> ${esc(d.floodVulnerability || 'Site-specific drainage inspection recommended during rainy season.')}</p>
+              <p style="margin-top:6px;"><b>Soil &amp; foundation impact:</b> ${esc(d.soilFoundation || 'Conduct geotechnical soil test prior to foundation design.')}</p>
+            </div>
+
+            <div class="omo-pillar-card">
+              <h5>5. Security &amp; Infrastructure</h5>
+              <p><b>Access &amp; security:</b> ${esc(d.accessSecurity || 'Inspect road access and estate gating on site.')}</p>
+              <p style="margin-top:6px;"><b>Utilities &amp; growth:</b> ${esc(d.utilitiesGrowth || 'Verify transformer proximity and borehole water depth.')}</p>
+            </div>
+          </div>
+
+          ${d.notes ? `<div class="dash-note" style="margin-top:12px;"><b>Field Advisory:</b> ${esc(d.notes)}</div>` : ''}
+
+          <div class="omo-cross-links">
+            <button type="button" class="omo-cross-btn" onclick="switchView('deed')"><span>Verify Plot Title in Deed Scanner</span><span>→</span></button>
+            <button type="button" class="omo-cross-btn" onclick="switchView('gis')"><span>Check Exact Boundaries in GIS Coordinates</span><span>→</span></button>
+            <button type="button" class="omo-cross-btn" onclick="switchView('fees')"><span>Estimate Escrow &amp; Foundation Costs</span><span>→</span></button>
+            <button type="button" class="omo-cross-btn" onclick="window.openOmoDeskChat('${safeAreaJs}')"><span>Request On-Site Desk Verification</span><span>→</span></button>
+          </div>
+        `;
         if ($('omoReportArea')) $('omoReportArea').value = d.area;
       } catch (e) { showError(box, 'The risk database is unavailable right now.'); }
+    }
+
+    $('omoBtn').addEventListener('click', runOmonileLookup);
+    $('omoLoadSampleBtn')?.addEventListener('click', () => {
+      if ($('omoArea')) $('omoArea').value = '';
+      if ($('omoAreaSelect')) $('omoAreaSelect').value = 'Guzape';
+      runOmonileLookup();
     });
 
     if ($('omoReportBtn')) {
@@ -8903,13 +9416,17 @@
     async function loadMaterials() {
       const wrap = $('materialList');
       const regionSel = $('matRegionFilter');
+      const catSel = $('matCategoryFilter');
       const chartSel = $('matChartSelect');
-      const region = regionSel ? regionSel.value : 'all';
+      const region = regionSel ? regionSel.value : 'Abuja';
+      const category = catSel ? catSel.value : 'all';
       wrap.innerHTML = 'Loading index…';
       try {
-        const endpoint = region && region !== 'all'
-          ? `/api/construction/materials?region=${encodeURIComponent(region)}`
-          : '/api/construction/materials';
+        const params = new URLSearchParams();
+        if (region && region !== 'all') params.set('region', region);
+        if (category && category !== 'all') params.set('category', category);
+        const qs = params.toString();
+        const endpoint = qs ? `/api/construction/materials?${qs}` : '/api/construction/materials';
         const d = await api(endpoint);
         cachedMaterialsData = {
           materials: d.materials || [],
@@ -8919,8 +9436,8 @@
         if (chartSel) {
           const prevVal = chartSel.value;
           const opts = cachedMaterialsData.materials.map(m => {
-            const val = `${m.material}|||${m.region || 'Lagos'}`;
-            return `<option value="${esc(val)}">${esc(m.material)} (${esc(m.region || 'Lagos')})</option>`;
+            const val = `${m.material}|||${m.region || 'Abuja'}`;
+            return `<option value="${esc(val)}">${esc(m.material)} (${esc(m.region || 'Abuja')})</option>`;
           });
           chartSel.innerHTML = opts.length ? opts.join('') : '<option value="">No materials recorded</option>';
           if (prevVal && Array.from(chartSel.options).some(o => o.value === prevVal)) {
@@ -8933,7 +9450,7 @@
           const pct = Number(m.change_pct || 0);
           const ptsCount = Number(m.points_count || 1);
           const deltaHtml = ptsCount < 2
-            ? '<span class="mat-delta flat">Baseline</span>'
+            ? '<span class="mat-delta flat">Midpoint</span>'
             : pct > 0
               ? `<span class="mat-delta up">+${pct}% vs prior</span>`
               : pct < 0
@@ -8946,8 +9463,8 @@
           <div style="font-weight:700;">${esc(m.material)}</div>
           <div class="mat-pills">
             ${m.category ? `<span class="mat-pill">${esc(m.category)}</span>` : ''}
-            <span class="mat-pill region">${esc(m.region || 'Lagos')}</span>
-            ${m.source_notes ? `<span style="font-size:11px; color:#64748b;">Source: ${esc(m.source_notes)}</span>` : ''}
+            <span class="mat-pill region">${esc(m.region || 'Abuja')}</span>
+            ${m.source_notes ? `<span style="font-size:11.5px; color:#334155; font-weight:600;">${esc(m.source_notes)}</span>` : ''}
           </div>
           <div class="u">${esc(m.unit)} · updated ${timeLabel(m.recorded_at)}</div>
         </div>
@@ -8956,10 +9473,11 @@
           ${deltaHtml}
         </div>
       </div>`;
-        }).join('') || '<div class="dash-note" style="margin-top:0;">No pricing recorded for this region yet.</div>';
+        }).join('') || '<div class="dash-note" style="margin-top:0;">No pricing recorded for this filter yet.</div>';
       } catch (e) { wrap.innerHTML = '<div class="dash-note" style="margin-top:0;">Couldn\'t load the index right now.</div>'; }
     }
     if ($('matRegionFilter')) $('matRegionFilter').addEventListener('change', loadMaterials);
+    if ($('matCategoryFilter')) $('matCategoryFilter').addEventListener('change', loadMaterials);
     if ($('matChartSelect')) $('matChartSelect').addEventListener('change', renderMaterialChart);
     $('materialRefreshBtn').addEventListener('click', loadMaterials);
 
