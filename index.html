@@ -2051,7 +2051,10 @@
     .user-topbar {
       background: var(--ink);
       color: #fff;
-      padding: 12px 20px;
+      padding: 10px 20px;
+      min-height: 56px;
+      width: 100%;
+      box-sizing: border-box;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -2062,32 +2065,42 @@
     .user-topbar .left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      min-width: 0;
+      flex-shrink: 0;
     }
 
     .user-topbar img {
       height: 32px;
       width: auto;
-      border-radius: 8px;
-      background: #fff;
-      padding: 3px;
+      border-radius: 7px;
+      background: #F7F6F3;
+      padding: 3px 5px;
+      display: block;
+      flex-shrink: 0;
     }
 
     .user-topbar .title {
       font-weight: 900;
       font-size: 15px;
+      letter-spacing: .02em;
+      white-space: nowrap;
+      line-height: 1;
     }
 
     .user-topbar .right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: flex-end;
+      gap: 8px;
+      min-width: 0;
+      flex-shrink: 0;
     }
 
     .user-topbar .user-email {
       font-size: 12px;
-      opacity: .7;
-      max-width: 180px;
+      opacity: .75;
+      max-width: 190px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -2095,7 +2108,7 @@
 
     .user-topbar button {
       height: 32px;
-      padding: 0 14px;
+      padding: 0 13px;
       border-radius: var(--r-card);
       border: none;
       font-size: 12px;
@@ -2103,6 +2116,17 @@
       cursor: pointer;
       background: rgba(255, 255, 255, .12);
       color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 900px) {
+      .user-topbar .user-email {
+        display: none !important;
+      }
     }
 
     .user-body {
@@ -4912,9 +4936,111 @@
         padding: 14px;
       }
 
+      /* USER DASHBOARD TOPBAR MOBILE ALIGNMENT */
+      .user-topbar {
+        padding: 8px 10px;
+        min-height: 52px;
+        gap: 6px;
+      }
+
+      .user-topbar .left {
+        gap: 7px;
+      }
+
+      .user-topbar img {
+        height: 26px;
+        padding: 2px 4px;
+        border-radius: 6px;
+      }
+
+      .user-topbar .title {
+        font-size: 13px;
+      }
+
+      .user-topbar .right {
+        gap: 5px;
+      }
+
+      .user-topbar .user-email {
+        display: none !important;
+      }
+
+      .user-topbar button,
+      #userDashboardAdminPill {
+        height: 32px;
+        padding: 0 9px;
+        font-size: 11px;
+      }
+
+      .user-topbar .notif-bell-btn {
+        width: 32px;
+        min-width: 32px;
+        padding: 0;
+      }
+
+      .user-main {
+        padding: 14px 12px 24px;
+      }
+
+      .dash-card {
+        padding: 14px 12px;
+        border-radius: 8px;
+        margin-bottom: 14px;
+      }
+
+      .tool-form.two,
+      .tool-form-three,
+      .fee-grid-3,
+      .omo-search-grid,
+      .admin-ops-grid {
+        grid-template-columns: 1fr !important;
+        gap: 10px;
+      }
+
+      .gis-mode-tabs {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .gis-mode-tabs .btn-sm {
+        width: 100%;
+        height: auto;
+        min-height: 42px;
+        padding: 10px 14px;
+        line-height: 1.35;
+        white-space: normal;
+      }
+
+      .fee-sector-tabs {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 6px;
+        padding-bottom: 8px;
+      }
+
+      .fee-sector-tab {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+
       /* CHAT ATTACHMENTS MOBILE */
       .chat-img-att {
         max-width: 190px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .user-topbar .title {
+        font-size: 11.5px;
+      }
+
+      .user-topbar button,
+      #userDashboardAdminPill {
+        padding: 0 7px;
+        font-size: 10.5px;
       }
     }
 
