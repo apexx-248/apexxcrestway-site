@@ -16,9 +16,16 @@
   const WALLET_SCHEDULE_URL = `${API_ORIGIN}/api/wallet/fee-schedule`;
 
   let activeSector = 'land'; // 'land' | 'real_estate' | 'escrow_construction' | 'legacy'
+  let fundingMode = 'upfront'; // 'upfront' | 'tranche'
   let includeOverrides = {};
+  let lastSectorResult = null;
   let lastConstructionResult = null;
   let escrowValueManuallyEdited = false;
+
+  const TRANCHE_1_CODES = new Set(['L01', 'L02', 'L03']);
+  const TRANCHE_2_CODES = new Set(['L04', 'L05', 'L06']);
+  const SELLER_CODES = new Set(['L11']);
+  const RESERVE_CODES = new Set(['H02', 'H03', 'H04']);
 
   const byId = (id) => document.getElementById(id);
 
@@ -55,10 +62,270 @@
     return ngnFmt(item.selectedRate);
   }
 
+  function feeNatureBadge(code, payer) {
+    if (code === 'L08' || code === 'R08') return '<span class="fee-nature-tag recurring">Annual / Recurring (Year 1)</span>';
+    if (RESERVE_CODES.has(code)) return '<span class="fee-nature-tag reserve">Protected Escrow Reserve</span>';
+    if (SELLER_CODES.has(code) || (payer || '').toLowerCase() === 'seller') return '<span class="fee-nature-tag seller">Seller Settlement Share</span>';
+    return '';
+  }
+
+  function renderItemRow(it) {
+    return `
+      <tr class="${it.included ? '' : 'fee-row-excluded'}">
+        <td class="fee-code-cell">${escHtml(it.code)}</td>
+        <td>
+          <div class="fee-item-title">${escHtml(it.feeItem)}${feeNatureBadge(it.code, it.payer)}</div>
+          <div class="fee-item-meta">${escHtml(it.timing)} · Paid to ${escHtml(it.paidTo)}</div>
+          ${it.notes ? `<div class="fee-item-note">${escHtml(it.notes)}</div>` : ''}
+        </td>
+        <td class="fee-mono-cell">${formatRateCell(it)}</td>
+        <td><span class="fee-payer-pill">${escHtml(it.payer)}</span></td>
+        <td style="text-align:center;">
+          <input type="checkbox" class="fee-include-toggle" data-item-code="${escHtml(it.code)}" ${it.included ? 'checked' : ''} aria-label="Include ${escHtml(it.feeItem)}">
+        </td>
+        <td class="fee-amt-cell">${ngnFmt(it.selectedNgn)}</td>
+      </tr>`;
+  }
+
+  function renderLandEscrowPlan(data) {
+    const items = data.items || [];
+    const baseLand = Number(data.primaryBase || 0);
+
+    const t1Items = items.filter(i => TRANCHE_1_CODES.has(i.code));
+    const t2Items = items.filter(i => TRANCHE_2_CODES.has(i.code));
+    const sellerItems = items.filter(i => SELLER_CODES.has(i.code) || (i.payer || '').toLowerCase() === 'seller');
+    const t3Items = items.filter(i => !TRANCHE_1_CODES.has(i.code) && !TRANCHE_2_CODES.has(i.code) && !SELLER_CODES.has(i.code) && (i.payer || '').toLowerCase() !== 'seller');
+
+    const sumSelected = arr => arr.reduce((acc, i) => acc + (i.included ? Number(i.selectedNgn || 0) : 0), 0);
+    const t1Total = sumSelected(t1Items);
+    const t2FeesTotal = sumSelected(t2Items);
+    const t2Total = baseLand + t2FeesTotal;
+    const t3Total = sumSelected(t3Items);
+    const sellerTotal = sumSelected(sellerItems);
+    const buyerFeesTotal = t1Total + t2FeesTotal + t3Total;
+    const buyerTotalTarget = baseLand + buyerFeesTotal;
+    const buyerFeePct = baseLand > 0 ? ((buyerFeesTotal / baseLand) * 100).toFixed(2) : '0.00';
+
+    // Smart conflict warning: L12 (Omonile/community settlement) with AGIS title fees L01/L07
+    const l12On = items.some(i => i.code === 'L12' && i.included);
+    const titleFeeOn = items.some(i => (i.code === 'L01' || i.code === 'L07') && i.included);
+    const conflictAlertHtml = (l12On && titleFeeOn)
+      ? `<div class="fee-conflict-alert">
+           <b>Title vs. Community Levy Check (L12):</b> You enabled <b>Community / Omonile Settlement (L12)</b> alongside AGIS Title Search / C of O fees (L01/L07). Gazetted or FCDA-allocated plots in Abuja normally do not require omonile settlements. Check the <button type="button" style="background:none; border:none; color:#991b1b; font-weight:800; text-decoration:underline; cursor:pointer; padding:0;" onclick="switchView('omonile')">Community Risk Profiler</button> before keeping L12 enabled.
+         </div>`
+      : '';
+
+    // Coverage meter logic
+    const depositInput = numVal(byId('feeEscrowDeposit')?.value);
+    const topupInput = numVal(byId('feeEscrowTopup')?.value);
+    const fundCurrency = byId('feeFundingCurrency')?.value || 'NGN';
+    const currentDeposit = fundingMode === 'upfront' ? buyerTotalTarget : depositInput;
+
+    const cumT1 = t1Total;
+    const cumT2 = t1Total + t2Total;
+    const cumT3 = buyerTotalTarget;
+
+    const t1Unlocked = currentDeposit >= cumT1 && cumT1 > 0;
+    const t2Unlocked = currentDeposit >= cumT2 && cumT2 > 0;
+    const t3Unlocked = currentDeposit >= cumT3 && cumT3 > 0;
+
+    const unlockedNames = [];
+    if (t1Unlocked) unlockedNames.push('Tranche 1 (Verification & Protection)');
+    if (t2Unlocked) unlockedNames.push('Tranche 2 (Acquisition & Transfer)');
+    if (t3Unlocked) unlockedNames.push('Tranche 3 (Post-Transfer & Site Readiness)');
+
+    let nextMilestone = 'All 3 Tranches Fully Funded';
+    let shortfallNgn = 0;
+    if (!t1Unlocked) {
+      nextMilestone = 'Tranche 1 — Verification & Protection';
+      shortfallNgn = Math.max(0, cumT1 - currentDeposit);
+    } else if (!t2Unlocked) {
+      nextMilestone = 'Tranche 2 — Acquisition & Transfer';
+      shortfallNgn = Math.max(0, cumT2 - currentDeposit);
+    } else if (!t3Unlocked) {
+      nextMilestone = 'Tranche 3 — Post-Transfer & Site Readiness';
+      shortfallNgn = Math.max(0, cumT3 - currentDeposit);
+    }
+
+    const coveragePct = buyerTotalTarget > 0 ? Math.min(100, Math.round((currentDeposit / buyerTotalTarget) * 1000) / 10) : 0;
+    const estMonths = (shortfallNgn > 0 && topupInput > 0) ? Math.ceil(shortfallNgn / topupInput) : 0;
+
+    const fxNoteHtml = fundCurrency !== 'NGN'
+      ? `<div style="margin-top:8px; padding:8px 10px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:6px; font-size:11.5px; color:#1e3a8a;">
+           <b>Wallet &amp; FX Conversion Awareness (${escHtml(fundCurrency)} → NGN):</b> All escrow milestones are tracked in NGN. Multi-month installment funding in ${escHtml(fundCurrency)} carries FX rate and conversion timing risk until converted and credited into your NGN escrow balance.
+         </div>`
+      : `<div style="margin-top:8px; font-size:11.5px; color:#475569;">
+           <b>Wallet &amp; FX Note:</b> Estimates are tracked in NGN escrow balance. If funding from abroad in USD, GBP, or EUR via Wallet &amp; FX, multi-month installments carry FX conversion timing risk until credited.
+         </div>`;
+
+    const buildTrancheCard = (num, title, subtitle, rows, totalNgn, unlocked, includeBaseRow) => `
+      <div class="escrow-tranche-card">
+        <div class="escrow-tranche-head">
+          <div>
+            <div style="font-size:13px; font-weight:800; color:#081830;">Tranche ${num} — ${title}</div>
+            <div style="font-size:11.5px; color:#475569;">${subtitle}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="tranche-pill ${unlocked ? 'unlocked' : 'locked'}">${unlocked ? 'Unlocked' : 'Locked Until Funded'}</span>
+            <strong style="font-size:14px; color:#081830;">${ngnFmt(totalNgn)}</strong>
+          </div>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table fee-schedule-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Milestone Item &amp; Escrow Release Trigger</th>
+                <th>Rate</th>
+                <th>Payer</th>
+                <th>Include</th>
+                <th>Selected ₦</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${includeBaseRow ? `
+                <tr style="background:#f8fafc;">
+                  <td class="fee-code-cell">BASE</td>
+                  <td>
+                    <div class="fee-item-title">Base Land Purchase Capital</div>
+                    <div class="fee-item-meta">Pre-funded · Released to seller strictly upon executed Deed of Assignment &amp; AGIS verification</div>
+                  </td>
+                  <td class="fee-mono-cell">100%</td>
+                  <td><span class="fee-payer-pill">Buyer</span></td>
+                  <td style="text-align:center; font-size:11px; color:#64748b;">Core</td>
+                  <td class="fee-amt-cell">${ngnFmt(baseLand)}</td>
+                </tr>` : ''}
+              ${rows.map(renderItemRow).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+
+    const notesHtml = (data.notes || []).length
+      ? `<div class="fee-notes-card">
+           <div class="fee-section-title">FCT Escrow &amp; Regulatory Baselines</div>
+           <ul>${data.notes.map((n) => `<li>${escHtml(n)}</li>`).join('')}</ul>
+         </div>`
+      : '';
+
+    return `
+      <div class="fee-plan-banner">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
+          <div>
+            <strong>Personal Pre-Funded Escrow Plan (${escHtml(data.state)} · ${escHtml(data.scenario)} Scenario · ${escHtml(data.districtTier || 'Mid')} Tier ${data.tierMultiplier || 1.5}x)</strong>
+            <div style="margin-top:2px;">Planning Baseline (Subject to AGIS / FCDA billing assessment). Conditional risk items (L09, L10, L12, H03, H04) are unchecked by default — toggle on only if they apply to your plot.</div>
+          </div>
+          <button type="button" class="btn-sm ghost" id="feePrintBtn" style="padding:5px 12px; height:auto; font-size:11.5px; background:#fff; border:1px solid #93c5fd; color:#1e40af;">Download Personal Escrow Plan (PDF)</button>
+        </div>
+      </div>
+
+      ${conflictAlertHtml}
+
+      <div class="fee-hero-total">
+        <div>
+          <div class="fee-hero-label">Total Buyer Pre-Funded Escrow Target</div>
+          <div class="fee-hero-base">Base Land (${ngnFmt(baseLand)}) + Buyer Fees &amp; Reserves (${ngnFmt(buyerFeesTotal)} · ${buyerFeePct}%)</div>
+        </div>
+        <div class="fee-hero-right">
+          <div class="fee-hero-amount">${ngnFmt(buyerTotalTarget)}</div>
+          <div class="fee-hero-pct">${fundingMode === 'upfront' ? '100% Upfront Funding Mode' : 'Pay-As-You-Earn Tranche Mode'}</div>
+        </div>
+      </div>
+
+      <!-- Live Escrow Coverage Meter -->
+      <div class="escrow-meter-card">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
+          <div style="font-size:13px; font-weight:800; color:#081830;">Live Escrow Coverage Meter</div>
+          <div style="font-size:12.5px; font-weight:700; color:#1d4ed8;">${ngnFmt(currentDeposit)} deposited of ${ngnFmt(buyerTotalTarget)} (${coveragePct}%)</div>
+        </div>
+        <div class="escrow-meter-bar"><div class="escrow-meter-fill" style="width:${coveragePct}%;"></div></div>
+        <div class="kv-row" style="padding:5px 0;">
+          <span class="k">Unlocked Stages</span>
+          <span class="v" style="color:${unlockedNames.length ? '#065f46' : '#64748b'};">${unlockedNames.length ? unlockedNames.join(' · ') : 'None yet — fund Tranche 1 first'}</span>
+        </div>
+        <div class="kv-row" style="padding:5px 0;">
+          <span class="k">Next Unlockable Milestone</span>
+          <span class="v">${escHtml(nextMilestone)}</span>
+        </div>
+        <div class="kv-row" style="padding:5px 0;">
+          <span class="k">Exact Naira Shortfall Remaining</span>
+          <span class="v" style="color:${shortfallNgn > 0 ? '#991b1b' : '#065f46'}; font-weight:800;">
+            ${shortfallNgn > 0 ? `${ngnFmt(shortfallNgn)}${estMonths ? ` (~${estMonths} mo at ${ngnFmt(topupInput)}/mo)` : ''}` : '₦0 — Ready to unlock'}
+          </span>
+        </div>
+        <div style="margin-top:8px; font-size:11.5px; color:#475569; line-height:1.45;">
+          <b>Price-Lock Rule:</b> Depositing into escrow builds your protected balance and unlocks eligible stages, but does not automatically lock a seller's asking price unless staged payment terms are formally agreed. Unspent reserve buffers (H02–H04) remain protected in escrow.
+        </div>
+        ${fxNoteHtml}
+      </div>
+
+      <!-- Primary CTA & Cross-Tool Handoff -->
+      <div class="fee-escrow-handoff" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+        <button type="button" class="btn-sm" id="feeApplyToEscrowBtn" style="background:#1d4ed8; color:#fff; border:none;">
+          Create Escrow Plan with These Numbers →
+        </button>
+        <button type="button" class="btn-sm ghost" onclick="switchView('deed')">Verify Title (Deed Scanner)</button>
+        <button type="button" class="btn-sm ghost" onclick="switchView('gis')">Check Plot (GIS Coordinates)</button>
+        <button type="button" class="btn-sm ghost" onclick="switchView('omonile')">Check Area (Community Risk)</button>
+      </div>
+
+      ${buildTrancheCard(1, 'Verification & Protection (Fund First)', 'Protects your capital before committing major purchase funds — AGIS search, SURCON survey & legal due diligence.', t1Items, t1Total, t1Unlocked, false)}
+      ${buildTrancheCard(2, 'Acquisition & Transfer', 'Base land purchase price plus Deed of Assignment, Ministerial Consent/Registration, and Stamp Duty.', t2Items, t2Total, t2Unlocked, true)}
+      ${buildTrancheCard(3, 'Post-Transfer, Site Readiness & Protected Reserves', 'C of O processing, annual Ground Rent (Year 1), fencing/beaconing, and optional protected reserve buffers (H02–H04).', t3Items, t3Total, t3Unlocked, false)}
+
+      ${sellerItems.length ? `
+        <div class="escrow-tranche-card">
+          <div class="escrow-tranche-head">
+            <div>
+              <div style="font-size:13px; font-weight:800; color:#081830;">Seller Settlement View (Separate from Buyer Target)</div>
+              <div style="font-size:11.5px; color:#475569;">Statutory tax on the seller's capital gain (Nigeria Tax Act 2025) — tracked separately so you know what is yours vs. the seller's.</div>
+            </div>
+            <strong style="font-size:14px; color:#475569;">${ngnFmt(sellerTotal)}</strong>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table fee-schedule-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Seller Statutory Line</th>
+                  <th>Rate</th>
+                  <th>Payer</th>
+                  <th>Include</th>
+                  <th>Selected ₦</th>
+                </tr>
+              </thead>
+              <tbody>${sellerItems.map(renderItemRow).join('')}</tbody>
+            </table>
+          </div>
+        </div>` : ''}
+
+      ${notesHtml}
+    `;
+  }
+
   function renderSectorResult(data) {
     const box = byId('feeResult');
     if (!box) return;
     box.className = 'result-box show';
+    lastSectorResult = data;
+
+    if (data.sector === 'land') {
+      box.innerHTML = renderLandEscrowPlan(data);
+      box.querySelectorAll('.fee-include-toggle').forEach((chk) => {
+        chk.addEventListener('change', (e) => {
+          const code = e.target.dataset.itemCode;
+          includeOverrides[code] = e.target.checked;
+          runFeeCalculation();
+        });
+      });
+      const handoffBtn = byId('feeApplyToEscrowBtn');
+      if (handoffBtn) {
+        handoffBtn.addEventListener('click', () => applyLandPlanToEscrow(data));
+      }
+      const printBtn = byId('feePrintBtn');
+      if (printBtn) printBtn.addEventListener('click', () => window.print());
+      return;
+    }
 
     const pctDisplay = (Math.round(data.pctOfBase * 100) / 100).toFixed(2);
 
@@ -93,30 +360,14 @@
          </div>`
       : '';
 
-    const itemsRowsHtml = (data.items || []).map((it) => `
-      <tr class="${it.included ? '' : 'fee-row-excluded'}">
-        <td class="fee-code-cell">${escHtml(it.code)}</td>
-        <td>
-          <div class="fee-item-title">${escHtml(it.feeItem)}</div>
-          <div class="fee-item-meta">${escHtml(it.category)} · ${escHtml(it.timing)} · Paid to ${escHtml(it.paidTo)}</div>
-          ${it.notes ? `<div class="fee-item-note">${escHtml(it.notes)}</div>` : ''}
-        </td>
-        <td class="fee-mono-cell">${escHtml(it.basis)}</td>
-        <td class="fee-mono-cell">${formatRateCell(it)}</td>
-        <td><span class="fee-payer-pill">${escHtml(it.payer)}</span></td>
-        <td style="text-align:center;">
-          <input type="checkbox" class="fee-include-toggle" data-item-code="${escHtml(it.code)}" ${it.included ? 'checked' : ''} aria-label="Include ${escHtml(it.feeItem)}">
-        </td>
-        <td class="fee-amt-cell">${ngnFmt(it.selectedNgn)}</td>
-      </tr>
-    `).join('');
+    const itemsRowsHtml = (data.items || []).map(renderItemRow).join('');
 
     const escrowHandoffBtn = data.sector === 'escrow_construction'
       ? `<div class="fee-escrow-handoff">
            <button type="button" class="btn-sm" id="feeApplyToEscrowBtn" style="background:#1d4ed8; color:#fff; border:none;">
-             Open Construction Escrow With This Schedule
+             Create Escrow Plan with These Numbers →
            </button>
-           <span class="fee-handoff-hint">Transfers contract value, milestones count, and E01-E08 fee breakdown to Tool 6 (Milestone Escrow).</span>
+           <span class="fee-handoff-hint">Transfers contract value, milestones count, and E01-E08 fee breakdown to Milestone Escrow.</span>
          </div>`
       : '';
 
@@ -132,9 +383,9 @@
         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
           <div>
             <strong>Planning Baseline (${escHtml(data.state)} · ${escHtml(data.scenario)} Scenario${data.districtTier ? ` · ${escHtml(data.districtTier)} Tier ${data.tierMultiplier}x` : ''})</strong>
-            <div style="margin-top:2px;">Planning Baseline (Subject to AGIS / FCDA billing assessment). Confirm every rate against official schedules before quoting a client.</div>
+            <div style="margin-top:2px;">Planning Baseline (Subject to AGIS / FCDA billing assessment). Escrow rules govern fund custody and milestone release.</div>
           </div>
-          <button type="button" class="btn-sm ghost" id="feePrintBtn" style="padding:5px 12px; height:auto; font-size:11.5px; background:#fff; border:1px solid #93c5fd; color:#1e40af;">Print / Save PDF Breakdown</button>
+          <button type="button" class="btn-sm ghost" id="feePrintBtn" style="padding:5px 12px; height:auto; font-size:11.5px; background:#fff; border:1px solid #93c5fd; color:#1e40af;">Download Personal Escrow Plan (PDF)</button>
         </div>
       </div>
 
@@ -167,7 +418,6 @@
               <tr>
                 <th>ID</th>
                 <th>Fee Item</th>
-                <th>Basis</th>
                 <th>Rate</th>
                 <th>Payer</th>
                 <th>Include</th>
@@ -201,6 +451,25 @@
     const printBtn = byId('feePrintBtn');
     if (printBtn) {
       printBtn.addEventListener('click', () => window.print());
+    }
+  }
+
+  function applyLandPlanToEscrow(data) {
+    const buyerFees = (data.items || [])
+      .filter(i => i.included && !SELLER_CODES.has(i.code) && (i.payer || '').toLowerCase() !== 'seller')
+      .reduce((acc, i) => acc + Number(i.selectedNgn || 0), 0);
+    const totalTarget = Number(data.primaryBase || 0) + buyerFees;
+    if (byId('escrowSector')) byId('escrowSector').value = 'land';
+    if (byId('escrowMilestonesGroup')) byId('escrowMilestonesGroup').style.display = 'none';
+    if (byId('escrowAmount')) byId('escrowAmount').value = Math.round(totalTarget).toLocaleString('en-NG');
+    if (byId('escrowCurrency') && byId('feeFundingCurrency')) {
+      byId('escrowCurrency').value = byId('feeFundingCurrency').value || 'NGN';
+    }
+    if (typeof window.switchView === 'function') {
+      window.switchView('escrow');
+    } else {
+      const navBtn = document.querySelector('.side-link[data-view="escrow"]');
+      if (navBtn) navBtn.click();
     }
   }
 
@@ -454,6 +723,29 @@
     document.querySelectorAll('.fee-sector-tab').forEach((btn) => {
       btn.addEventListener('click', () => switchFeeSectorTab(btn.dataset.sector));
     });
+
+    document.querySelectorAll('.fee-mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        fundingMode = btn.dataset.fundingMode === 'tranche' ? 'tranche' : 'upfront';
+        document.querySelectorAll('.fee-mode-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        const trInputs = byId('feeTrancheInputs');
+        if (trInputs) trInputs.style.display = fundingMode === 'tranche' ? 'grid' : 'none';
+        if (activeSector === 'land' && lastSectorResult && lastSectorResult.sector === 'land') {
+          renderSectorResult(lastSectorResult);
+        }
+      });
+    });
+
+    const rerenderLandMeter = () => {
+      if (activeSector === 'land' && lastSectorResult && lastSectorResult.sector === 'land') {
+        renderSectorResult(lastSectorResult);
+      }
+    };
+    bindNumericFormatter(byId('feeEscrowDeposit'), rerenderLandMeter);
+    bindNumericFormatter(byId('feeEscrowTopup'), rerenderLandMeter);
+    if (byId('feeFundingCurrency')) {
+      byId('feeFundingCurrency').addEventListener('change', rerenderLandMeter);
+    }
 
     [
       'feeLandValue', 'feeLandSqm', 'feeLandSellerGain',
