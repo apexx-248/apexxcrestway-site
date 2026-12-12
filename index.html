@@ -5846,6 +5846,140 @@
       color: #475569;
       border-color: #cbd5e1;
     }
+
+    /* ===== TIMED SMART PWA INSTALL PROMPT BANNER ===== */
+    .pwa-install-banner {
+      display: none;
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 460px;
+      background: #ffffff;
+      color: #081830;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      box-shadow: 0 14px 36px rgba(8, 24, 48, 0.18);
+      padding: 14px 16px;
+      z-index: 95000;
+    }
+
+    .pwa-install-banner.show {
+      display: block;
+      animation: pwaSlideUp 0.25s ease-out;
+    }
+
+    @keyframes pwaSlideUp {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    .pwa-install-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .pwa-install-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      object-fit: contain;
+      flex-shrink: 0;
+      background: #F7F6F3;
+    }
+
+    .pwa-install-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pwa-install-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #081830;
+      line-height: 1.25;
+    }
+
+    .pwa-install-desc {
+      margin-top: 3px;
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.45;
+    }
+
+    .pwa-install-x {
+      background: none;
+      border: none;
+      color: #64748b;
+      font-size: 18px;
+      line-height: 1;
+      padding: 2px 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .pwa-install-x:hover {
+      color: #081830;
+    }
+
+    .pwa-install-actions {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .pwa-install-btn-primary {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 7px;
+      border: none;
+      background: #081830;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pwa-install-btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .pwa-install-btn-cancel {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pwa-install-btn-cancel:hover {
+      background: #f8fafc;
+    }
+
+    .pwa-install-manual {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 12px;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .pwa-install-manual.show {
+      display: block;
+    }
   </style>
 </head>
 
@@ -6365,6 +6499,7 @@
           <button data-modal="about">About us</button>
           <button data-modal="privacy">Privacy policy</button>
           <button data-modal="terms">Terms and conditions</button>
+          <button type="button" id="footerInstallPwaBtn">Install Web App</button>
         </div>
         <div class="foot-bottom">
           <span>© 2026 APEXXCRESTWAY. Apexx Crestway Ltd.</span>
@@ -10867,10 +11002,27 @@
     </div>
   </div>
 
-  <script src="/js/deed-scanner.js?v=20261130"></script>
-  <script src="/js/fee-calculator.js?v=20261130"></script>
-  <script src="/js/admin-data-tools.js?v=20261130"></script>
-  <script src="/js/pwa-notifications.js?v=20261211"></script>
+  <!-- TIMED SMART PWA INSTALL PROMPT BANNER -->
+  <div class="pwa-install-banner" id="pwaInstallBanner" role="dialog" aria-labelledby="pwaInstallTitle">
+    <div class="pwa-install-top">
+      <img src="/icon-192.png" alt="APEXXCRESTWAY App" class="pwa-install-icon">
+      <div class="pwa-install-copy">
+        <div class="pwa-install-title" id="pwaInstallTitle">Install APEXXCRESTWAY App</div>
+        <div class="pwa-install-desc">Add our web app to your home screen for faster access to Abuja title checks, escrow planning, and instant desk alerts.</div>
+      </div>
+      <button type="button" class="pwa-install-x" id="pwaBannerCloseBtn" aria-label="Dismiss install prompt">×</button>
+    </div>
+    <div class="pwa-install-manual" id="pwaBannerManualSteps"></div>
+    <div class="pwa-install-actions">
+      <button type="button" class="pwa-install-btn-cancel" id="pwaBannerLaterBtn">Not now</button>
+      <button type="button" class="pwa-install-btn-primary" id="pwaBannerInstallBtn">Install App</button>
+    </div>
+  </div>
+
+  <script src="/js/deed-scanner.js?v=20261212"></script>
+  <script src="/js/fee-calculator.js?v=20261212"></script>
+  <script src="/js/admin-data-tools.js?v=20261212"></script>
+  <script src="/js/pwa-notifications.js?v=20261212"></script>
 </body>
 
 </html>
