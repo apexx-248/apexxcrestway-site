@@ -6830,8 +6830,8 @@
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div>
                 <h3 style="margin:0;">Identity &amp; KYC Verification</h3>
-                <p style="margin-top:4px;">Submit your identification details for compliance desk review (ready for
-                  automated AML/KYC screening once provider keys are attached).</p>
+                <p style="margin-top:4px;">Upload your NIN, International Passport, Driver's License, or CAC document.
+                  Our compliance desk inspects your document directly and verifies your account.</p>
               </div>
               <span class="verdict v-review" id="userKycBadge">Tier 1 · Unverified</span>
             </div>
@@ -6898,6 +6898,64 @@
               <button type="button" class="btn-sm ghost" id="dashSearchResetBtn">Show All</button>
             </div>
             <div id="dashSearchResult" style="margin-top:16px;"></div>
+          </div>
+
+          <!-- TOOL 5: PARTNER / OWNER PROPERTY SUBMISSION FOR VERIFICATION -->
+          <div class="dash-card" id="userListingSubmitCard">
+            <h3>Submit a Property for Verification</h3>
+            <p>Have an Abuja plot or project to list? Submit its title details and photo below — our compliance desk
+              screens every submission before publishing it to the Verified Marketplace.</p>
+            <div class="fee-grid-3" style="margin-top:12px;">
+              <div>
+                <label for="userLstTitle">Property Title *</label>
+                <input type="text" id="userLstTitle" placeholder="e.g. 600sqm Dry Plot — Katampe Extension">
+              </div>
+              <div>
+                <label for="userLstCategory">Category</label>
+                <select id="userLstCategory">
+                  <option value="land" selected>Land / Plot</option>
+                  <option value="construction">Turnkey / Construction Project</option>
+                </select>
+              </div>
+              <div>
+                <label for="userLstPrice">Asking Price (₦) *</label>
+                <input type="text" id="userLstPrice" inputmode="numeric" placeholder="e.g. 55,000,000">
+              </div>
+              <div>
+                <label for="userLstLocation">District / Estate Location *</label>
+                <input type="text" id="userLstLocation" placeholder="e.g. Katampe Extension, Diplomatic Drive">
+              </div>
+              <div>
+                <label for="userLstState">State</label>
+                <input type="text" id="userLstState" value="FCT Abuja">
+              </div>
+              <div>
+                <label for="userLstLga">LGA / Area Council</label>
+                <input type="text" id="userLstLga" value="AMAC">
+              </div>
+              <div>
+                <label for="userLstTitleRef">C of O / AGIS File Ref (Optional)</label>
+                <input type="text" id="userLstTitleRef" placeholder="e.g. FCT/ABUJA/C-OF-O/...">
+              </div>
+              <div>
+                <label for="userLstSurveyRef">SURCON Survey Plan No. (Optional)</label>
+                <input type="text" id="userLstSurveyRef" placeholder="e.g. FCT/AMAC/2026/...">
+              </div>
+              <div>
+                <label for="userLstPhoto">Property Photo (Optional, max 10 MB)</label>
+                <input type="file" id="userLstPhoto" accept="image/*" style="padding-top:8px;">
+              </div>
+            </div>
+            <div class="tool-form" style="margin-top:10px;">
+              <div>
+                <label for="userLstDesc">Description &amp; Access Notes</label>
+                <textarea id="userLstDesc" rows="2" placeholder="Plot size, road access, title perfection status..."></textarea>
+              </div>
+            </div>
+            <div class="tool-actions" style="margin-top:12px;">
+              <button type="button" class="btn-sm" id="userLstSubmitBtn">Submit for Desk Verification</button>
+            </div>
+            <div id="userLstSubmitMsg" style="margin-top:10px;"></div>
           </div>
         </div>
 
@@ -7835,6 +7893,15 @@
                 </svg>
                 GIS Acquisition Zones (Tool 2)
               </button>
+              <button id="adminOpenOpsKycBtn" class="admin-menu-item">
+                <svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="8.5" cy="7" r="4" />
+                  <polyline points="17 11 19 13 23 9" />
+                </svg>
+                KYC Verification Queue
+              </button>
               <button id="adminOpenOpsComplianceBtn" class="admin-menu-item">
                 <svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -7974,6 +8041,7 @@
                 5)</button>
               <button type="button" class="admin-ops-tab-btn" data-ops-tab="deeds">Deed Scans Queue (Tool 1)</button>
               <button type="button" class="admin-ops-tab-btn" data-ops-tab="gis">GIS Zones (Tool 2)</button>
+              <button type="button" class="admin-ops-tab-btn" data-ops-tab="kyc">KYC Verification Queue</button>
               <button type="button" class="admin-ops-tab-btn" data-ops-tab="compliance">API &amp; Compliance (Phase
                 4)</button>
             </div>
@@ -8311,6 +8379,18 @@
               <div class="admin-ops-card">
                 <h4>Recent Client Coordinate Checks</h4>
                 <div id="adminGisChecksTableWrap" class="admin-table-wrap"></div>
+              </div>
+            </div>
+
+            <!-- TAB 3E: MANUAL KYC VERIFICATION QUEUE -->
+            <div id="adminOpsTab-kyc" style="display:none;">
+              <div class="admin-ops-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+                  <h4 style="margin:0;">Manual User KYC Verification Queue</h4>
+                  <button type="button" id="adminRefreshKycQueueBtn" class="btn-sm ghost" style="padding:5px 12px; height:auto; font-size:12px;">Refresh Queue</button>
+                </div>
+                <p style="font-size:12.5px; color:#475569; margin:0 0 12px;">Inspect each user's uploaded NIN, International Passport, Driver's License, or CAC document before clicking <b>Verify User</b> or <b>Reject</b>.</p>
+                <div id="adminKycQueueWrap" class="admin-table-wrap"></div>
               </div>
             </div>
 
@@ -9284,8 +9364,17 @@
             const price = (Number(l.price_kobo || 0) / 100) || Number(l.price_ngn || 0);
             const loc = [l.location_address || l.location, l.lga, l.state].filter(Boolean).join(', ');
             const safeTitle = esc(l.title).replace(/'/g, "\\'");
+            let firstImgKey = '';
+            try {
+              const imgs = typeof l.images === 'string' ? JSON.parse(l.images || '[]') : (Array.isArray(l.images) ? l.images : []);
+              if (imgs.length) firstImgKey = imgs[0];
+            } catch (_) {}
+            const photoHtml = firstImgKey
+              ? `<img src="${API_BASE}/api/documents/download?key=${encodeURIComponent(firstImgKey)}" alt="${esc(l.title)}" style="width:100%; height:148px; object-fit:cover; border-radius:6px; margin-bottom:8px; border:1px solid #e2e8f0;" loading="lazy">`
+              : '';
             return `<div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:14px 15px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
               <div>
+                ${photoHtml}
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
                   <span class="verdict ${badgeCls(l.verification_badge)}" style="font-size:10px; padding:3px 9px;">${esc(badgeLabel(l.verification_badge))}</span>
                   <span class="mat-pill">${esc((l.category || 'land').replace(/_/g, ' '))}</span>
@@ -9320,6 +9409,51 @@
     });
     $('dashSearchCat')?.addEventListener('change', loadMarketplaceListings);
     $('dashSearchBadge')?.addEventListener('change', loadMarketplaceListings);
+
+    $('userLstPrice')?.addEventListener('input', e => {
+      const n = numOnly(e.target.value);
+      e.target.value = n ? n.toLocaleString('en-NG') : '';
+    });
+    $('userLstSubmitBtn')?.addEventListener('click', async () => {
+      const btn = $('userLstSubmitBtn');
+      const msg = $('userLstSubmitMsg');
+      const title = $('userLstTitle')?.value.trim() || '';
+      const priceNgn = numOnly($('userLstPrice')?.value || '');
+      const location = $('userLstLocation')?.value.trim() || '';
+      if (!title || priceNgn <= 0 || !location) {
+        if (msg) msg.innerHTML = '<div class="msg-box msg-err">Enter property title, valid Naira price, and district/location.</div>';
+        return;
+      }
+      btn.disabled = true; btn.textContent = 'Submitting...';
+      if (msg) msg.innerHTML = '';
+      try {
+        const fd = new FormData();
+        fd.append('title', title);
+        fd.append('category', $('userLstCategory')?.value || 'land');
+        fd.append('priceNgn', String(priceNgn));
+        fd.append('location', location);
+        fd.append('state', $('userLstState')?.value.trim() || 'FCT Abuja');
+        fd.append('lga', $('userLstLga')?.value.trim() || 'AMAC');
+        fd.append('cOfONumber', $('userLstTitleRef')?.value.trim() || '');
+        fd.append('surveyPlanNumber', $('userLstSurveyRef')?.value.trim() || '');
+        fd.append('description', $('userLstDesc')?.value.trim() || '');
+        const photoEl = $('userLstPhoto');
+        if (photoEl && photoEl.files && photoEl.files[0]) fd.append('photo', photoEl.files[0]);
+        const resp = await fetch(API_BASE + '/api/listings/create', { method: 'POST', credentials: 'include', body: fd });
+        const res = await resp.json();
+        if (res.status === 'success') {
+          if (msg) msg.innerHTML = `<div class="msg-box msg-ok">${esc(res.message)}</div>`;
+          ['userLstTitle', 'userLstPrice', 'userLstLocation', 'userLstTitleRef', 'userLstSurveyRef', 'userLstDesc'].forEach(id => { if ($(id)) $(id).value = ''; });
+          if (photoEl) photoEl.value = '';
+        } else {
+          if (msg) msg.innerHTML = `<div class="msg-box msg-err">${esc(res.message || 'Submission failed.')}</div>`;
+        }
+      } catch (_) {
+        if (msg) msg.innerHTML = '<div class="msg-box msg-err">Property submission service unreachable right now.</div>';
+      } finally {
+        btn.disabled = false; btn.textContent = 'Submit for Desk Verification';
+      }
+    });
 
     /* Tool 1 (AI Deed Document Scanner) moved cleanly to /js/deed-scanner.js */
 
@@ -9799,6 +9933,35 @@
       }
     }
 
+    window.printEscrowAgreement = (dealCode, milestonesJson) => {
+      try {
+        const ms = JSON.parse(decodeURIComponent(milestonesJson));
+        const u = session.get() || {};
+        const total = ms.reduce((a, m) => a + ((m.amount_kobo || 0) / 100), 0);
+        const w = window.open('', '_blank', 'width=820,height=920');
+        if (!w) return alert('Please allow pop-ups to print or save the Escrow Agreement PDF.');
+        w.document.write(`<!doctype html><html><head><title>Escrow Agreement — ${esc(dealCode)}</title><style>
+          body{font-family:Inter,Arial,sans-serif;color:#081830;padding:36px;line-height:1.55;}
+          .head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #081830;padding-bottom:14px;margin-bottom:20px;}
+          h1{font-size:20px;margin:0;} h2{font-size:14px;margin:20px 0 8px;text-transform:uppercase;color:#1d4ed8;}
+          table{width:100%;border-collapse:collapse;margin-top:8px;} th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left;font-size:12.5px;}
+          th{background:#f8fafc;} .note{margin-top:20px;padding:12px;background:#f8fafc;border:1px solid #cbd5e1;font-size:11.5px;color:#475569;}
+          @media print{.noprint{display:none;}}
+        </style></head><body>
+          <div class="head"><div><h1>APEXXCRESTWAY</h1><div style="font-size:12px;color:#475569;">Pre-Funded Milestone Escrow Agreement Summary</div></div>
+          <div style="text-align:right;font-size:12px;"><b>Deal Code:</b> ${esc(dealCode)}<br><b>Generated:</b> ${new Date().toLocaleDateString('en-NG')}</div></div>
+          <div style="font-size:13px;"><b>Buyer Account:</b> ${esc(u.gmail || u.email || '—')}<br><b>Total Escrow Schedule Value:</b> ${ngn(total)}</div>
+          <h2>Milestone Disbursement Schedule</h2>
+          <table><thead><tr><th>#</th><th>Milestone Deliverable</th><th>Share</th><th>Amount (NGN)</th><th>Status</th></tr></thead><tbody>
+          ${ms.map((m, i) => `<tr><td>${i + 1}</td><td>${esc(m.label)}</td><td>${m.pct}%</td><td>${ngn((m.amount_kobo || 0) / 100)}</td><td>${esc((m.status || 'PENDING').toUpperCase())}</td></tr>`).join('')}
+          </tbody></table>
+          <div class="note"><b>Escrow Custody &amp; Release Rules:</b> No work commences until the relevant tranche is pre-funded. Funds release strictly upon independent verification of deliverables (AGIS searches, SURCON surveys, executed deeds, or geo-tagged site inspections). This summary is generated for buyer due-diligence and settlement planning.</div>
+          <div class="noprint" style="margin-top:20px;"><button onclick="window.print()" style="padding:9px 18px;background:#081830;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:700;">Print / Save as PDF</button></div>
+        </body></html>`);
+        w.document.close();
+      } catch (_) {}
+    };
+
     window.selectUserEscrowDeal = async (dealId, dealCode) => {
       sessionStorage.setItem('apexx_deal_id', dealId);
       const prevWrap = $('escrowMilestonesPreview');
@@ -9807,8 +9970,12 @@
       try {
         const d = await api(`/api/escrow/deals/${dealId}/milestones`);
         const ms = d.milestones || [];
+        const encodedMs = encodeURIComponent(JSON.stringify(ms));
         prevWrap.innerHTML = ms.length ? `
-          <div style="font-size:13px; font-weight:800; margin-bottom:8px;">Milestones for ${esc(dealCode || '#' + dealId)}</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <div style="font-size:13px; font-weight:800;">Milestones for ${esc(dealCode || '#' + dealId)}</div>
+            <button type="button" class="btn-sm ghost" style="padding:4px 11px; height:auto; font-size:11.5px; border-color:#1d4ed8; color:#1d4ed8;" onclick="window.printEscrowAgreement('${esc(dealCode || '#' + dealId)}', '${encodedMs}')">Print / Save Escrow Agreement (PDF)</button>
+          </div>
           ${ms.map((m, i) => {
             const st = (m.status || 'PENDING').toUpperCase();
             const cls = st === 'VERIFIED' || st === 'RELEASED' ? 'v-clear' : st === 'DISPUTED' ? 'v-risk' : 'v-review';
@@ -10001,15 +10168,51 @@
       } catch (_) {}
     });
 
-    /* Tool 8: Daily Site Engineer Progress Logs */
+    /* Tool 8: Daily Site Engineer Progress Logs + Offline Queue Auto-Sync */
+    const OFFLINE_LOG_KEY = 'apexx_offline_site_logs';
+    function getOfflineSiteLogs() {
+      try { return JSON.parse(localStorage.getItem(OFFLINE_LOG_KEY) || '[]'); } catch (_) { return []; }
+    }
+    function setOfflineSiteLogs(arr) {
+      try { localStorage.setItem(OFFLINE_LOG_KEY, JSON.stringify(arr || [])); } catch (_) {}
+    }
+
+    async function syncOfflineSiteLogs() {
+      const pending = getOfflineSiteLogs();
+      if (!pending.length || !navigator.onLine) return;
+      const remaining = [];
+      let syncedCount = 0;
+      for (const item of pending) {
+        try {
+          const res = await api('/api/construction/site-update', { method: 'POST', body: item });
+          if (res && res.status === 'success') syncedCount++;
+          else remaining.push(item);
+        } catch (_) {
+          remaining.push(item);
+        }
+      }
+      setOfflineSiteLogs(remaining);
+      if (syncedCount > 0) {
+        const msg = $('buildSiteLogMsg');
+        if (msg) msg.innerHTML = `<div class="msg-box msg-ok">Auto-synced ${syncedCount} offline site log(s) back to server.</div>`;
+      }
+    }
+    window.addEventListener('online', () => { syncOfflineSiteLogs().then(() => loadSiteUpdatesFeed()); });
+
     async function loadSiteUpdatesFeed() {
       const feed = $('buildSiteLogFeed');
       if (!feed) return;
+      await syncOfflineSiteLogs();
       const dealId = sessionStorage.getItem('apexx_deal_id') || '';
+      const offlinePending = getOfflineSiteLogs();
+      const offlineHtml = offlinePending.length ? `
+        <div class="dash-note" style="margin-top:0; margin-bottom:10px; border-color:#93c5fd; background:#eff6ff; color:#1e3a8a;">
+          <b>${offlinePending.length} site log(s) queued offline</b> — will sync automatically once internet signal returns.
+        </div>` : '';
       try {
         const d = await api(dealId ? `/api/construction/site-updates?dealId=${encodeURIComponent(dealId)}` : '/api/construction/site-updates');
         const list = d.updates || [];
-        feed.innerHTML = list.length ? `
+        feed.innerHTML = offlineHtml + (list.length ? `
           <div class="fee-section-title" style="margin-bottom:8px;">Recent Site Progress Logs</div>
           ${list.map(u => `
             <div style="border:1px solid #e2e8f0; border-radius:8px; padding:11px 13px; background:#f8fafc; margin-bottom:8px;">
@@ -10022,9 +10225,9 @@
               ${(u.geo_lat && u.geo_lng) ? `<div style="font-size:11px; color:#1d4ed8; margin-top:4px;">GPS: ${Number(u.geo_lat).toFixed(5)}, ${Number(u.geo_lng).toFixed(5)}</div>` : ''}
             </div>
           `).join('')}
-        ` : '<div class="dash-note" style="margin-top:0;">No daily site logs recorded yet for this build.</div>';
+        ` : '<div class="dash-note" style="margin-top:0;">No daily site logs recorded yet for this build.</div>');
       } catch (_) {
-        feed.innerHTML = '<div class="dash-note" style="margin-top:0;">Could not load site progress logs right now.</div>';
+        feed.innerHTML = offlineHtml + '<div class="dash-note" style="margin-top:0;">Offline mode — logs submitted now are saved locally and sync automatically.</div>';
       }
     }
 
@@ -10060,13 +10263,20 @@
         if (msg) msg.innerHTML = '<div class="msg-box msg-err">Enter a daily progress summary first.</div>';
         return;
       }
+      const payload = {
+        projectId: dealId,
+        summary,
+        workCompleted,
+        blockers,
+        lat,
+        lng,
+        offlineClientUuid: 'site-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8)
+      };
       btn.disabled = true; btn.textContent = 'Submitting...';
       if (msg) msg.innerHTML = '';
       try {
-        const res = await api('/api/construction/site-update', {
-          method: 'POST',
-          body: { projectId: dealId, summary, workCompleted, blockers, lat, lng }
-        });
+        if (!navigator.onLine) throw new Error('offline');
+        const res = await api('/api/construction/site-update', { method: 'POST', body: payload });
         if (res.status === 'success') {
           if (msg) msg.innerHTML = `<div class="msg-box msg-ok">${esc(res.message || 'Site progress log recorded.')}</div>`;
           ['buildLogSummary', 'buildLogWork', 'buildLogBlockers'].forEach(id => { if ($(id)) $(id).value = ''; });
@@ -10075,7 +10285,12 @@
           if (msg) msg.innerHTML = `<div class="msg-box msg-err">${esc(res.message || 'Failed to record log.')}</div>`;
         }
       } catch (_) {
-        if (msg) msg.innerHTML = '<div class="msg-box msg-err">Site log service is temporarily unreachable.</div>';
+        const queued = getOfflineSiteLogs();
+        queued.push(payload);
+        setOfflineSiteLogs(queued);
+        if (msg) msg.innerHTML = '<div class="msg-box msg-ok">Saved offline on this device — will auto-sync as soon as connection returns.</div>';
+        ['buildLogSummary', 'buildLogWork', 'buildLogBlockers'].forEach(id => { if ($(id)) $(id).value = ''; });
+        loadSiteUpdatesFeed();
       } finally {
         btn.disabled = false; btn.textContent = 'Submit Daily Site Log';
       }
@@ -10769,7 +10984,10 @@
           $('adminKvCreated').textContent = c.createdAt ? new Date(c.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) : '—';
           $('adminKvRole').textContent = (c.role || 'buyer').toUpperCase();
           $('adminKvKyc').textContent = 'Tier ' + (c.kycTier || 1);
-          const kycFileLink = c.kycDocR2Key ? ` · <a href="${API_BASE}/api/documents/download?key=${encodeURIComponent(c.kycDocR2Key)}" target="_blank" style="color:#1d4ed8; text-decoration:underline;">View ID</a>` : '';
+          const kycDocUrl = c.kycDocR2Key ? `${API_BASE}/api/documents/download?key=${encodeURIComponent(c.kycDocR2Key)}` : '';
+          const kycFileLink = kycDocUrl
+            ? ` · <button type="button" onclick="window.openChatAttachmentPreview ? window.openChatAttachmentPreview('${esc(kycDocUrl)}', 'KYC_ID_${esc(c.kycDocType || 'Document')}', '', 0) : window.open('${esc(kycDocUrl)}', '_blank')" style="background:none; border:none; padding:0; color:#1d4ed8; font-weight:700; text-decoration:underline; cursor:pointer; font-size:12px;">Inspect Uploaded ID</button>`
+            : '';
           if ($('adminKvKycDetail')) {
             $('adminKvKycDetail').innerHTML = `${esc((c.kycStatus || 'unverified').toUpperCase())}${c.kycDocType ? ` (${esc(c.kycDocType)}: ${esc(c.kycIdRef)})` : ''}${kycFileLink}`;
           }
@@ -10789,9 +11007,22 @@
             ? interests.map(i => `<span class="admin-tag-pill">${esc(i)}</span>`).join('')
             : '<span style="color:rgba(10,25,47,.4); font-size:12px;">No specific interest tags recorded.</span>';
 
-          // Tab 2: Escrow & Deals
+          // Tab 2: Escrow & Deals + Client Daily Site Engineer Logs
           const escrows = res.escrows || [];
-          if ($('adminDealMilestonesBox')) $('adminDealMilestonesBox').innerHTML = '';
+          const siteLogs = res.siteUpdates || [];
+          if ($('adminDealMilestonesBox')) {
+            $('adminDealMilestonesBox').innerHTML = siteLogs.length ? `
+              <div style="margin-top:12px; padding:12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px;">
+                <div style="font-size:12px; font-weight:800; color:#081830; margin-bottom:8px;">Client Daily Site Engineer Progress Logs (${siteLogs.length})</div>
+                ${siteLogs.slice(0, 8).map(u => `
+                  <div style="padding:8px 0; border-bottom:1px solid #e2e8f0; font-size:12px;">
+                    <div style="display:flex; justify-content:space-between; gap:8px;"><b>${esc(u.summary)}</b><span style="color:#64748b; font-size:11px;">${esc((u.created_at || '').slice(0, 16))}</span></div>
+                    ${u.work_completed ? `<div style="color:#334155; margin-top:2px;">Work: ${esc(u.work_completed)}</div>` : ''}
+                    ${u.blockers ? `<div style="color:#991b1b; margin-top:2px;">Blockers: ${esc(u.blockers)}</div>` : ''}
+                  </div>
+                `).join('')}
+              </div>` : '';
+          }
           if (escrows.length) {
             $('adminEscrowsContainer').innerHTML = `
           <div class="admin-table-wrap">
@@ -11158,7 +11389,7 @@
 
   <script src="/js/deed-scanner.js?v=20261212c"></script>
   <script src="/js/fee-calculator.js?v=20261212"></script>
-  <script src="/js/admin-data-tools.js?v=20261212c"></script>
+  <script src="/js/admin-data-tools.js?v=20261212d"></script>
   <script src="/js/pwa-notifications.js?v=20261212b"></script>
 </body>
 
