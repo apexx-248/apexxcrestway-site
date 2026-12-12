@@ -78,13 +78,14 @@
     document.querySelectorAll('.admin-ops-tab-btn').forEach((b) => {
       b.classList.toggle('active', b.dataset.opsTab === tab);
     });
-    ['fees', 'materials', 'omonile', 'compliance'].forEach((t) => {
+    ['fees', 'materials', 'omonile', 'listings', 'compliance'].forEach((t) => {
       const el = byId(`adminOpsTab-${t}`);
       if (el) el.style.display = t === tab ? 'block' : 'none';
     });
     if (tab === 'fees') loadAdminFeeItems();
     if (tab === 'materials') loadAdminMaterialsList();
     if (tab === 'omonile') loadAdminOmonileData();
+    if (tab === 'listings') loadAdminListings();
     if (tab === 'compliance') loadAdminComplianceData();
   }
 
@@ -345,13 +346,23 @@
           const item = profiles.find((x) => x.area === btn.dataset.area);
           if (!item) return;
           if (byId('adminOmoArea')) byId('adminOmoArea').value = item.area || '';
-          if (byId('adminOmoState')) byId('adminOmoState').value = item.state || 'Lagos';
+          if (byId('adminOmoState')) byId('adminOmoState').value = item.state || 'FCT';
           if (byId('adminOmoLga')) byId('adminOmoLga').value = item.lga || '';
           if (byId('adminOmoDouble')) byId('adminOmoDouble').value = item.double_sale_risk || 'medium';
           if (byId('adminOmoYouth')) byId('adminOmoYouth').value = item.youth_disruption_risk || 'medium';
           if (byId('adminOmoReps')) byId('adminOmoReps').value = item.community_reps || '';
           if (byId('adminOmoLitigation')) byId('adminOmoLitigation').value = item.litigation_history || '';
           if (byId('adminOmoNotes')) byId('adminOmoNotes').value = item.notes || '';
+          if (byId('adminOmoOverallRating')) byId('adminOmoOverallRating').value = item.overall_rating || 'Moderate';
+          if (byId('adminOmoAuditDate')) byId('adminOmoAuditDate').value = item.last_audit_date || todayIsoDate();
+          if (byId('adminOmoGovtAcq')) byId('adminOmoGovtAcq').value = item.govt_acquisition_status || '';
+          if (byId('adminOmoSummary')) byId('adminOmoSummary').value = item.summary || '';
+          if (byId('adminOmoHiddenLevies')) byId('adminOmoHiddenLevies').value = item.hidden_levies || '';
+          if (byId('adminOmoFlood')) byId('adminOmoFlood').value = item.flood_vulnerability || '';
+          if (byId('adminOmoSoil')) byId('adminOmoSoil').value = item.soil_foundation || '';
+          if (byId('adminOmoAccess')) byId('adminOmoAccess').value = item.access_security || '';
+          if (byId('adminOmoUtilities')) byId('adminOmoUtilities').value = item.utilities_growth || '';
+          byId('adminOmoArea')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         });
       });
 
@@ -412,13 +423,22 @@
     const btn = byId('adminOmoSaveBtn');
     const body = {
       area: byId('adminOmoArea')?.value.trim(),
-      state: byId('adminOmoState')?.value.trim() || 'Lagos',
+      state: byId('adminOmoState')?.value.trim() || 'FCT',
       lga: byId('adminOmoLga')?.value.trim(),
       doubleSaleRisk: byId('adminOmoDouble')?.value || 'medium',
       youthDisruptionRisk: byId('adminOmoYouth')?.value || 'medium',
       communityReps: byId('adminOmoReps')?.value.trim(),
       litigationHistory: byId('adminOmoLitigation')?.value.trim(),
-      notes: byId('adminOmoNotes')?.value.trim()
+      notes: byId('adminOmoNotes')?.value.trim(),
+      overallRating: byId('adminOmoOverallRating')?.value || 'Moderate',
+      lastAuditDate: byId('adminOmoAuditDate')?.value || todayIsoDate(),
+      govtAcquisitionStatus: byId('adminOmoGovtAcq')?.value.trim(),
+      summary: byId('adminOmoSummary')?.value.trim(),
+      hiddenLevies: byId('adminOmoHiddenLevies')?.value.trim(),
+      floodVulnerability: byId('adminOmoFlood')?.value.trim(),
+      soilFoundation: byId('adminOmoSoil')?.value.trim(),
+      accessSecurity: byId('adminOmoAccess')?.value.trim(),
+      utilitiesGrowth: byId('adminOmoUtilities')?.value.trim()
     };
     if (!body.area) {
       if (msg) msg.innerHTML = '<div class="msg-box msg-err">Area name is required.</div>';
@@ -436,7 +456,128 @@
     } catch (_) {
       if (msg) msg.innerHTML = '<div class="msg-box msg-err">Network error saving profile.</div>';
     } finally {
-      if (btn) { btn.disabled = false; btn.textContent = 'Save Area Risk Profile'; }
+      if (btn) { btn.disabled = false; btn.textContent = 'Save Area Profile'; }
+    }
+  }
+
+  // ==================== TOOL 5: ADMIN VERIFIED LISTINGS MANAGER ====================
+  async function loadAdminListings() {
+    const wrap = byId('adminListingsTableWrap');
+    if (!wrap) return;
+    wrap.innerHTML = '<div class="admin-empty-state">Loading marketplace listings...</div>';
+    try {
+      const res = await adminApi('/api/admin/listings');
+      const rows = res.listings || [];
+      wrap.innerHTML = rows.length ? `
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Property &amp; Location</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Badge &amp; Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((l) => `
+              <tr data-listing-id="${l.id}">
+                <td>
+                  <div style="font-weight:700;">${escHtml(l.title)}</div>
+                  <div style="font-size:11px; color:#64748b;">${escHtml(l.location_address)}${l.lga ? `, ${escHtml(l.lga)}` : ''} · ${escHtml(l.state || 'FCT Abuja')}</div>
+                  ${l.c_of_o_number || l.survey_plan_number ? `<div style="font-size:10.5px; color:#475569; margin-top:2px;">${l.c_of_o_number ? `Title: ${escHtml(l.c_of_o_number)}` : ''}${l.survey_plan_number ? ` · Survey: ${escHtml(l.survey_plan_number)}` : ''}</div>` : ''}
+                </td>
+                <td><span class="admin-pill-badge badge-role">${escHtml(l.category || 'land')}</span></td>
+                <td style="font-weight:700;">${ngnFmt((l.price_kobo || 0) / 100)}</td>
+                <td>
+                  <select class="adm-lst-badge" style="min-width:130px; margin-bottom:4px;">
+                    <option value="apexx_verified" ${l.verification_badge === 'apexx_verified' ? 'selected' : ''}>Apexx Verified</option>
+                    <option value="surveyor_inspected" ${l.verification_badge === 'surveyor_inspected' ? 'selected' : ''}>Surveyor Inspected</option>
+                    <option value="title_checked" ${l.verification_badge === 'title_checked' ? 'selected' : ''}>Title Checked</option>
+                    <option value="unverified" ${l.verification_badge === 'unverified' ? 'selected' : ''}>Unverified</option>
+                  </select>
+                  <select class="adm-lst-status" style="min-width:130px;">
+                    <option value="active" ${l.status === 'active' ? 'selected' : ''}>Active (Live)</option>
+                    <option value="pending_review" ${l.status === 'pending_review' ? 'selected' : ''}>Pending Review</option>
+                    <option value="sold" ${l.status === 'sold' ? 'selected' : ''}>Sold</option>
+                    <option value="rejected" ${l.status === 'rejected' ? 'selected' : ''}>Rejected</option>
+                  </select>
+                </td>
+                <td>
+                  <button type="button" class="adm-lst-save admin-top-btn" style="padding:4px 10px; font-size:11px; border-color:#1d4ed8; color:#1d4ed8;">Save</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      ` : '<div class="admin-empty-state">No marketplace listings created yet. Publish your first verified Abuja listing above.</div>';
+
+      wrap.querySelectorAll('.adm-lst-save').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const tr = btn.closest('tr');
+          const id = tr.dataset.listingId;
+          const verificationBadge = tr.querySelector('.adm-lst-badge')?.value || 'apexx_verified';
+          const status = tr.querySelector('.adm-lst-status')?.value || 'active';
+          btn.disabled = true;
+          btn.textContent = '...';
+          try {
+            await adminApi(`/api/admin/listings/${id}/verify`, {
+              method: 'POST',
+              body: { verificationBadge, status }
+            });
+            btn.textContent = 'Saved';
+            if (typeof window.loadMarketplaceListings === 'function') window.loadMarketplaceListings();
+            setTimeout(() => { btn.textContent = 'Save'; btn.disabled = false; }, 1000);
+          } catch (_) {
+            btn.textContent = 'Error';
+            btn.disabled = false;
+          }
+        });
+      });
+    } catch (_) {
+      wrap.innerHTML = '<div class="admin-empty-state">Failed to load listings.</div>';
+    }
+  }
+
+  async function submitAdminListing() {
+    const msg = byId('adminLstMsg');
+    const btn = byId('adminLstSaveBtn');
+    const body = {
+      title: byId('adminLstTitle')?.value.trim(),
+      category: byId('adminLstCategory')?.value || 'land',
+      priceNgn: byId('adminLstPrice')?.value.trim(),
+      location: byId('adminLstLocation')?.value.trim(),
+      state: byId('adminLstState')?.value.trim() || 'FCT Abuja',
+      lga: byId('adminLstLga')?.value.trim() || 'AMAC',
+      cOfONumber: byId('adminLstTitleRef')?.value.trim(),
+      surveyPlanNumber: byId('adminLstSurveyRef')?.value.trim(),
+      lat: byId('adminLstLat')?.value.trim(),
+      lng: byId('adminLstLng')?.value.trim(),
+      verificationBadge: byId('adminLstBadge')?.value || 'apexx_verified',
+      description: byId('adminLstDesc')?.value.trim(),
+      status: 'active'
+    };
+    if (!body.title || !body.priceNgn || !body.location) {
+      if (msg) msg.innerHTML = '<div class="msg-box msg-err">Title, Naira price, and location are required.</div>';
+      return;
+    }
+    if (btn) { btn.disabled = true; btn.textContent = 'Publishing...'; }
+    try {
+      const res = await adminApi('/api/admin/listings/create', { method: 'POST', body });
+      if (res.status === 'success') {
+        if (msg) msg.innerHTML = `<div class="msg-box msg-ok">${escHtml(res.message)}</div>`;
+        ['adminLstTitle', 'adminLstPrice', 'adminLstLocation', 'adminLstTitleRef', 'adminLstSurveyRef', 'adminLstDesc'].forEach(id => {
+          if (byId(id)) byId(id).value = '';
+        });
+        await loadAdminListings();
+        if (typeof window.loadMarketplaceListings === 'function') window.loadMarketplaceListings();
+      } else {
+        if (msg) msg.innerHTML = `<div class="msg-box msg-err">${escHtml(res.message || 'Publish failed.')}</div>`;
+      }
+    } catch (_) {
+      if (msg) msg.innerHTML = '<div class="msg-box msg-err">Network error publishing listing.</div>';
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = 'Publish Verified Listing'; }
     }
   }
 
@@ -516,14 +657,20 @@
     const openFeesBtn = byId('adminOpenOpsFeesBtn');
     const openMatBtn = byId('adminOpenOpsMaterialsBtn');
     const openOmoBtn = byId('adminOpenOpsOmonileBtn');
+    const openLstBtn = byId('adminOpenOpsListingsBtn');
     const openCompBtn = byId('adminOpenOpsComplianceBtn');
     const backBtn = byId('adminDataOpsBackBtn');
 
     if (openFeesBtn) openFeesBtn.addEventListener('click', () => openDataOpsWorkspace('fees'));
     if (openMatBtn) openMatBtn.addEventListener('click', () => openDataOpsWorkspace('materials'));
     if (openOmoBtn) openOmoBtn.addEventListener('click', () => openDataOpsWorkspace('omonile'));
+    if (openLstBtn) openLstBtn.addEventListener('click', () => openDataOpsWorkspace('listings'));
     if (openCompBtn) openCompBtn.addEventListener('click', () => openDataOpsWorkspace('compliance'));
     if (backBtn) backBtn.addEventListener('click', closeDataOpsWorkspace);
+
+    if (byId('adminLstSaveBtn')) {
+      byId('adminLstSaveBtn').addEventListener('click', submitAdminListing);
+    }
 
     if (byId('adminRefreshComplianceBtn')) {
       byId('adminRefreshComplianceBtn').addEventListener('click', loadAdminComplianceData);
