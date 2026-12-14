@@ -7842,12 +7842,12 @@
                 style="color:rgba(8,24,48,0.55); font-size:12px; text-decoration:underline;">Or sign in with password /
                 bypass code (123456)</a>
             </p>
-            <div id="adminPasswordBox"
+            <form id="adminPasswordBox" onsubmit="return false;"
               style="display:none; margin-top:12px; padding-top:12px; border-top:1px dashed var(--line);">
               <div class="field"><label>Password or Staging Code</label><input type="password" id="adminPasswordInput"
-                  placeholder="Password or 123456"></div>
-              <button class="submit" id="adminPasswordSubmitBtn" style="background:#081830;">Log in</button>
-            </div>
+                  autocomplete="current-password" placeholder="Password or 123456"></div>
+              <button type="button" class="submit" id="adminPasswordSubmitBtn" style="background:#081830;">Log in</button>
+            </form>
             <p class="fine" style="margin-top:16px;"><a href="#" data-nav="home"
                 style="color:rgba(8,24,48,.5); font-weight:600;">← Back to site</a></p>
           </div>
@@ -10099,9 +10099,9 @@
         } catch (_) { }
       }
       if (!dealId) {
-        wrap.innerHTML = '<div class="dash-note" style="margin-top:0;">No active build yet. Open an escrow deal and your milestone    ll appear here.</div>';
-              l) sel.innerHTML = '<option value="">No active deal</option>';
-              llery) gallery.innerHTML = '';
+        wrap.innerHTML = '<div class="dash-note" style="margin-top:0;">No active build yet. Open an escrow deal and your milestones will appear here.</div>';
+        if (sel) sel.innerHTML = '<option value="">No active deal</option>';
+        if (gallery) gallery.innerHTML = '';
         return;
       }
       wrap.innerHTML = 'Loading milestones…';
@@ -11483,7 +11483,7 @@
   <script src="/js/deed-scanner.js?v=20261212c"></script>
   <script src="/js/fee-calculator.js?v=20261212"></script>
   <script src="/js/admin-data-tools.js?v=20261212d"></script>
-  <script src="/js/pwa-notifications.js?v=20261212b"></script>
+  <script src="/js/pwa-notifications.js?v=20261214"></script>
 </body>
 
 </html>
