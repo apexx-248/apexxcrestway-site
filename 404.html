@@ -11,6 +11,14 @@
   <meta name="description"
     content="APEXXCRESTWAY is the trust and execution engine for verified land and construction deals in Nigeria — turning unverified land and volatile construction into transparent, institutional-grade assets.">
   <link rel="manifest" href="/manifest.webmanifest">
+  <script>
+    window.__apexxDeferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__apexxDeferredInstallPrompt = e;
+      window.dispatchEvent(new CustomEvent('apexx:install-ready'));
+    });
+  </script>
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <link rel="shortcut icon" type="image/png" href="/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -23,13 +31,15 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="APEXXCRESTWAY">
   <meta property="og:url" content="https://apexxcrestway.com/">
-  <meta property="og:title" content="APEXXCRESTWAY — Trust Infrastructure for Land, Real Estate & Construction in Nigeria">
+  <meta property="og:title"
+    content="APEXXCRESTWAY — Trust Infrastructure for Land, Real Estate & Construction in Nigeria">
   <meta property="og:description"
     content="APEXXCRESTWAY is the trust and execution engine for verified land and construction deals in Nigeria — turning unverified land and volatile construction into transparent, institutional-grade assets.">
   <meta property="og:image" content="https://apexxcrestway.com/icon-512.png">
   <meta property="og:image:alt" content="APEXXCRESTWAY Logo">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="APEXXCRESTWAY — Trust Infrastructure for Land, Real Estate & Construction in Nigeria">
+  <meta name="twitter:title"
+    content="APEXXCRESTWAY — Trust Infrastructure for Land, Real Estate & Construction in Nigeria">
   <meta name="twitter:description"
     content="APEXXCRESTWAY is the trust and execution engine for verified land and construction deals in Nigeria — turning unverified land and volatile construction into transparent, institutional-grade assets.">
   <meta name="twitter:image" content="https://apexxcrestway.com/icon-512.png">
@@ -5540,13 +5550,16 @@
       .chat-preview-modal {
         padding: 6px;
       }
+
       .chat-preview-dialog {
         height: 92vh;
       }
+
       .notif-dropdown {
         right: -56px;
       }
     }
+
     /* ===== PHASE 2 ABUJA: TOOL 3 5-PILLAR RISK PROFILER & TOOL 4 PRE-FUNDED ESCROW CSS ===== */
     .omo-sample-preview {
       margin-top: 16px;
@@ -5845,6 +5858,147 @@
       background: #f8fafc;
       color: #475569;
       border-color: #cbd5e1;
+    }
+
+    /* ===== TIMED SMART PWA INSTALL PROMPT BANNER ===== */
+    .pwa-install-banner {
+      display: none;
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 460px;
+      background: #ffffff;
+      color: #081830;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      box-shadow: 0 14px 36px rgba(8, 24, 48, 0.18);
+      padding: 14px 16px;
+      z-index: 95000;
+    }
+
+    .pwa-install-banner.show {
+      display: block;
+      animation: pwaSlideUp 0.25s ease-out;
+    }
+
+    @keyframes pwaSlideUp {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+
+    .pwa-install-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .pwa-install-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      object-fit: contain;
+      flex-shrink: 0;
+      background: #F7F6F3;
+    }
+
+    .pwa-install-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pwa-install-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #081830;
+      line-height: 1.25;
+    }
+
+    .pwa-install-desc {
+      margin-top: 3px;
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.45;
+    }
+
+    .pwa-install-x {
+      background: none;
+      border: none;
+      color: #64748b;
+      font-size: 18px;
+      line-height: 1;
+      padding: 2px 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .pwa-install-x:hover {
+      color: #081830;
+    }
+
+    .pwa-install-actions {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .pwa-install-btn-primary {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 7px;
+      border: none;
+      background: #081830;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pwa-install-btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .pwa-install-btn-cancel {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pwa-install-btn-cancel:hover {
+      background: #f8fafc;
+    }
+
+    .pwa-install-manual {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 12px;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .pwa-install-manual.show {
+      display: block;
     }
   </style>
 </head>
@@ -6365,6 +6519,7 @@
           <button data-modal="about">About us</button>
           <button data-modal="privacy">Privacy policy</button>
           <button data-modal="terms">Terms and conditions</button>
+          <button type="button" id="footerInstallPwaBtn">Install Web App</button>
         </div>
         <div class="foot-bottom">
           <span>© 2026 APEXXCRESTWAY. Apexx Crestway Ltd.</span>
@@ -6381,8 +6536,10 @@
       <div class="wrap app-topbar-inner">
         <a href="#" class="app-back" data-nav="home">← Back</a>
         <a href="#" class="app-brand" data-nav="home"><img src="APEXX.PNG" alt="" class="mark-img"
-            onerror="this.style.display='none'"><span class="app-brand-word"><span class="apexx">APEXX</span><span class="accent">CRESTWAY</span></span></a>
-        <a href="#" class="app-topbar-link" data-nav="login"><span class="topbar-link-prefix">Already registered? </span>Log in</a>
+            onerror="this.style.display='none'"><span class="app-brand-word"><span class="apexx">APEXX</span><span
+              class="accent">CRESTWAY</span></span></a>
+        <a href="#" class="app-topbar-link" data-nav="login"><span class="topbar-link-prefix">Already registered?
+          </span>Log in</a>
       </div>
     </header>
     <div class="app-page-body">
@@ -6457,7 +6614,7 @@
             </div>
             <div class="field"><label>Message (optional)</label><textarea id="message" rows="3"
                 placeholder="Tell us about your land or construction needs, budget, timeline…"></textarea></div>
-            <input class="hp" type="text" id="company" tabindex="-1" autocomplete="off">
+            <input class="hp" type="text" id="hpWebsiteUrl" name="hp_website_url_x9" tabindex="-1" autocomplete="new-password" aria-hidden="true">
             <div id="formMsg"></div>
             <button type="submit" class="submit" id="submitBtn">Create account</button>
             <p class="fine">By joining you agree to KYC verification on your first deal. Unsubscribe anytime.</p>
@@ -6473,8 +6630,10 @@
       <div class="wrap app-topbar-inner">
         <a href="#" class="app-back" data-nav="home">← Back</a>
         <a href="#" class="app-brand" data-nav="home"><img src="APEXX.PNG" alt="" class="mark-img"
-            onerror="this.style.display='none'"><span class="app-brand-word"><span class="apexx">APEXX</span><span class="accent">CRESTWAY</span></span></a>
-        <a href="#" class="app-topbar-link" data-nav="signup"><span class="topbar-link-prefix">No account? </span>Create one</a>
+            onerror="this.style.display='none'"><span class="app-brand-word"><span class="apexx">APEXX</span><span
+              class="accent">CRESTWAY</span></span></a>
+        <a href="#" class="app-topbar-link" data-nav="signup"><span class="topbar-link-prefix">No account? </span>Create
+          one</a>
       </div>
     </header>
     <div class="app-page-body app-page-narrow">
@@ -6538,8 +6697,10 @@
         <span class="user-email" id="userTopEmail"></span>
         <button type="button" id="userInstallPwaBtn" style="display:none;">Install App</button>
         <div class="notif-bell-wrap">
-          <button type="button" class="notif-bell-btn" id="userNotifBellBtn" title="Notifications" aria-label="Notifications">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <button type="button" class="notif-bell-btn" id="userNotifBellBtn" title="Notifications"
+            aria-label="Notifications">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
               <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
               <path d="M13.73 21a2 2 0 0 1-3.46 0" />
             </svg>
@@ -6671,19 +6832,28 @@
             </div>
           </div>
           <div class="dash-card">
-            <h3>Your two stacks</h3>
-            <div style="margin-top:16px; display:grid; gap:12px; grid-template-columns:1fr;">
-              <div style="padding:16px; border-radius:12px; background:var(--paper); border:1px solid var(--line);">
-                <div style="font-size:12.5px; font-weight:800;">Lands / Real Estate</div>
-                <div style="font-size:12px; color:rgba(8,24,48,.6); margin-top:5px; line-height:1.55;">Deed scanner, GIS
-                  coordinate mapper, community risk profiling, hidden fee calculator and listing search.</div>
-              </div>
-              <div style="padding:16px; border-radius:12px; background:var(--paper); border:1px solid var(--line);">
-                <div style="font-size:12.5px; font-weight:800;">Construction Dashboard</div>
-                <div style="font-size:12px; color:rgba(8,24,48,.6); margin-top:5px; line-height:1.55;">Milestone-based
-                  escrow, live build tracking with drone uploads, supply-chain material index and the cross-border
-                  wallet.</div>
-              </div>
+            <h3>Quick Launch — Abuja FCT Verification &amp; Escrow Toolkit</h3>
+            <p>Jump straight into any verification tool or speak with our compliance desk.</p>
+            <div
+              style="margin-top:14px; display:grid; gap:10px; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));">
+              <button type="button" class="omo-cross-btn" onclick="switchView('deed')"><span><b>AI Deed
+                    Scanner</b><br><small style="font-weight:500; color:#64748b;">Scan C of O, Deeds &amp;
+                    Surveys</small></span><span>→</span></button>
+              <button type="button" class="omo-cross-btn" onclick="switchView('gis')"><span><b>GIS
+                    Coordinates</b><br><small style="font-weight:500; color:#64748b;">Satellite &amp; Acquisition
+                    Check</small></span><span>→</span></button>
+              <button type="button" class="omo-cross-btn" onclick="switchView('omonile')"><span><b>Community
+                    Risk</b><br><small style="font-weight:500; color:#64748b;">Abuja 5-Pillar Risk
+                    Reports</small></span><span>→</span></button>
+              <button type="button" class="omo-cross-btn" onclick="switchView('fees')"><span><b>Escrow
+                    Planner</b><br><small style="font-weight:500; color:#64748b;">Pre-Funded Tranches &amp;
+                    Fees</small></span><span>→</span></button>
+              <button type="button" class="omo-cross-btn" onclick="switchView('search')"><span><b>Verified
+                    Marketplace</b><br><small style="font-weight:500; color:#64748b;">Screened Abuja FCT
+                    Plots</small></span><span>→</span></button>
+              <button type="button" class="omo-cross-btn" onclick="switchView('chat')"><span><b>Chat With Our
+                    Desk</b><br><small style="font-weight:500; color:#64748b;">Send Files &amp; Live
+                    Questions</small></span><span>→</span></button>
             </div>
           </div>
 
@@ -6691,8 +6861,8 @@
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div>
                 <h3 style="margin:0;">Identity &amp; KYC Verification</h3>
-                <p style="margin-top:4px;">Submit your identification details for compliance desk review (ready for
-                  automated AML/KYC screening once provider keys are attached).</p>
+                <p style="margin-top:4px;">Upload your NIN, International Passport, Driver's License, or CAC document.
+                  Our compliance desk inspects your document directly and verifies your account.</p>
               </div>
               <span class="verdict v-review" id="userKycBadge">Tier 1 · Unverified</span>
             </div>
@@ -6759,6 +6929,65 @@
               <button type="button" class="btn-sm ghost" id="dashSearchResetBtn">Show All</button>
             </div>
             <div id="dashSearchResult" style="margin-top:16px;"></div>
+          </div>
+
+          <!-- TOOL 5: PARTNER / OWNER PROPERTY SUBMISSION FOR VERIFICATION -->
+          <div class="dash-card" id="userListingSubmitCard">
+            <h3>Submit a Property for Verification</h3>
+            <p>Have an Abuja plot or project to list? Submit its title details and photo below — our compliance desk
+              screens every submission before publishing it to the Verified Marketplace.</p>
+            <div class="fee-grid-3" style="margin-top:12px;">
+              <div>
+                <label for="userLstTitle">Property Title *</label>
+                <input type="text" id="userLstTitle" placeholder="e.g. 600sqm Dry Plot — Katampe Extension">
+              </div>
+              <div>
+                <label for="userLstCategory">Category</label>
+                <select id="userLstCategory">
+                  <option value="land" selected>Land / Plot</option>
+                  <option value="construction">Turnkey / Construction Project</option>
+                </select>
+              </div>
+              <div>
+                <label for="userLstPrice">Asking Price (₦) *</label>
+                <input type="text" id="userLstPrice" inputmode="numeric" placeholder="e.g. 55,000,000">
+              </div>
+              <div>
+                <label for="userLstLocation">District / Estate Location *</label>
+                <input type="text" id="userLstLocation" placeholder="e.g. Katampe Extension, Diplomatic Drive">
+              </div>
+              <div>
+                <label for="userLstState">State</label>
+                <input type="text" id="userLstState" value="FCT Abuja">
+              </div>
+              <div>
+                <label for="userLstLga">LGA / Area Council</label>
+                <input type="text" id="userLstLga" value="AMAC">
+              </div>
+              <div>
+                <label for="userLstTitleRef">C of O / AGIS File Ref (Optional)</label>
+                <input type="text" id="userLstTitleRef" placeholder="e.g. FCT/ABUJA/C-OF-O/...">
+              </div>
+              <div>
+                <label for="userLstSurveyRef">SURCON Survey Plan No. (Optional)</label>
+                <input type="text" id="userLstSurveyRef" placeholder="e.g. FCT/AMAC/2026/...">
+              </div>
+              <div>
+                <label for="userLstPhoto">Property Photo (Optional, max 10 MB)</label>
+                <input type="file" id="userLstPhoto" accept="image/*" style="padding-top:8px;">
+              </div>
+            </div>
+            <div class="tool-form" style="margin-top:10px;">
+              <div>
+                <label for="userLstDesc">Description &amp; Access Notes</label>
+                <textarea id="userLstDesc" rows="2"
+                  placeholder="Plot size, road access, title perfection status..."></textarea>
+              </div>
+            </div>
+            <div class="tool-actions" style="margin-top:12px;">
+              <button type="button" class="btn-sm" id="userLstSubmitBtn">Submit for Desk Verification</button>
+            </div>
+            <div id="userLstSubmitMsg" style="margin-top:10px;"></div>
           </div>
         </div>
 
@@ -6915,17 +7144,17 @@
               <div class="tool-form-three">
                 <div>
                   <label>Northing (m)</label>
-                  <input type="text" id="gisNorthing" placeholder="e.g. 712000.00" value="712000.00">
+                  <input type="text" id="gisNorthing" placeholder="e.g. 998500.00" value="998500.00">
                 </div>
                 <div>
                   <label>Easting (m)</label>
-                  <input type="text" id="gisEasting" placeholder="e.g. 548000.00" value="548000.00">
+                  <input type="text" id="gisEasting" placeholder="e.g. 334000.00" value="334000.00">
                 </div>
                 <div>
                   <label>Nigerian UTM Zone</label>
                   <select id="gisUtmZone">
-                    <option value="31" selected>Zone 31N · Lagos & West Nigeria (CM 3°E)</option>
-                    <option value="32">Zone 32N · Abuja & Central Nigeria (CM 9°E)</option>
+                    <option value="32" selected>Zone 32N · Abuja FCT &amp; Central Nigeria (CM 9°E)</option>
+                    <option value="31">Zone 31N · Lagos &amp; West Nigeria (CM 3°E)</option>
                     <option value="33">Zone 33N · East Nigeria (CM 15°E)</option>
                   </select>
                 </div>
@@ -6954,6 +7183,18 @@
               Clarke 1880 RGS Ellipsoid and applies official Molodensky Datum Shift parameters (ΔX=-92m, ΔY=-93m,
               ΔZ=+122m) established by SURCON and OSGOF.</div>
           </div>
+
+          <div class="dash-card" id="gisHistoryCard">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div>
+                <h3 style="margin:0;">Your Recent Coordinate Checks</h3>
+                <p style="margin-top:4px;">Re-open any previously verified plot on the live Mapbox satellite map.</p>
+              </div>
+              <button type="button" class="btn-sm ghost" id="gisHistoryRefreshBtn"
+                style="padding:5px 12px; height:auto; font-size:12px;">Refresh History</button>
+            </div>
+            <div id="gisHistoryWrap" style="margin-top:12px;"></div>
+          </div>
         </div>
 
         <!-- OMONILE & COMMUNITY RISK PROFILER (Tool 3 — Abuja FCT 5-Pillar Upgrade) -->
@@ -6976,7 +7217,8 @@
               </div>
               <div>
                 <label for="omoArea">Or Search Custom Area (auto-clears dropdown)</label>
-                <input type="text" id="omoArea" placeholder="Type any Abuja district or village (e.g. Lokogoma, Apo, Karsana)...">
+                <input type="text" id="omoArea"
+                  placeholder="Type any Abuja district or village (e.g. Lokogoma, Apo, Karsana)...">
               </div>
             </div>
             <div class="tool-actions" style="margin-top:14px;">
@@ -6987,35 +7229,46 @@
             <div id="omoSamplePreview" class="omo-sample-preview">
               <div class="omo-sample-head">
                 <div>
-                  <span style="font-size:11px; font-weight:800; text-transform:uppercase; color:#1d4ed8; letter-spacing:0.04em;">Sample Risk Report Preview</span>
-                  <div style="font-size:14px; font-weight:800; color:#081830; margin-top:2px;">Guzape &amp; Guzape II · AMAC, Abuja FCT</div>
+                  <span
+                    style="font-size:11px; font-weight:800; text-transform:uppercase; color:#1d4ed8; letter-spacing:0.04em;">Sample
+                    Risk Report Preview</span>
+                  <div style="font-size:14px; font-weight:800; color:#081830; margin-top:2px;">Guzape &amp; Guzape II ·
+                    AMAC, Abuja FCT</div>
                 </div>
-                <button type="button" class="btn-sm ghost" id="omoLoadSampleBtn" style="height:auto; padding:6px 12px; font-size:11.5px;">Run Full Live Check</button>
+                <button type="button" class="btn-sm ghost" id="omoLoadSampleBtn"
+                  style="height:auto; padding:6px 12px; font-size:11.5px;">Run Full Live Check</button>
               </div>
               <div style="font-size:12.5px; color:#334155; line-height:1.5;">
-                Every verified report covers 5 buyer-protection pillars: <b>Overall Risk Rating</b>, <b>Title &amp; Government Acquisition Status</b>, <b>Hidden Community Levies</b>, <b>Flood &amp; Soil Profile</b>, and <b>Security &amp; Utilities</b> — stamped with the <b>Last Field Audit Date</b>.
+                Every verified report covers 5 buyer-protection pillars: <b>Overall Risk Rating</b>, <b>Title &amp;
+                  Government Acquisition Status</b>, <b>Hidden Community Levies</b>, <b>Flood &amp; Soil Profile</b>,
+                and <b>Security &amp; Utilities</b> — stamped with the <b>Last Field Audit Date</b>.
               </div>
               <div class="omo-pillar-grid">
                 <div class="omo-pillar-card">
                   <h5>1. Overall Rating &amp; Title Status</h5>
                   <span class="omo-acq-badge">FCDA C of O / AGIS Allocation</span>
-                  <p><b>Moderate Risk:</b> Prime FCDA district with strong AGIS title backing; caution required on hillside boundary overlaps and unperfected village excisions.</p>
+                  <p><b>Moderate Risk:</b> Prime FCDA district with strong AGIS title backing; caution required on
+                    hillside boundary overlaps and unperfected village excisions.</p>
                 </div>
                 <div class="omo-pillar-card">
                   <h5>2. Levies, Soil &amp; Infrastructure</h5>
-                  <p><b>Levies:</b> Minimal inside gated estates; ₦150k–₦400k informal site-clearing claims on fringe plots.<br><b>Terrain:</b> Rocky hillside upland; low flood risk, retaining-wall engineering advised on sloped plots.</p>
+                  <p><b>Levies:</b> Minimal inside gated estates; ₦150k–₦400k informal site-clearing claims on fringe
+                    plots.<br><b>Terrain:</b> Rocky hillside upland; low flood risk, retaining-wall engineering advised
+                    on sloped plots.</p>
                 </div>
               </div>
             </div>
 
             <div class="result-box" id="omoResult"></div>
-            <div class="dash-note" id="omoRegulatoryFooter">Abuja FCT intelligence compiled from verified field monitoring, SURCON cadastral boundary records, and AGIS / FCDA judicial &amp; land-use audits.</div>
+            <div class="dash-note" id="omoRegulatoryFooter">Abuja FCT intelligence compiled from verified field
+              monitoring, SURCON cadastral boundary records, and AGIS / FCDA judicial &amp; land-use audits.</div>
           </div>
 
           <!-- Embedded Field Audit Request & Incident Report Card -->
           <div class="dash-card" id="omoReportCard" style="margin-top:16px;">
             <h3>Request Field Audit or Report Area Incident</h3>
-            <p>Need our compliance desk to inspect an unlisted Abuja district, or observed double-sale claims, community levy demands, or boundary disputes? Submit a structured request below.</p>
+            <p>Need our compliance desk to inspect an unlisted Abuja district, or observed double-sale claims, community
+              levy demands, or boundary disputes? Submit a structured request below.</p>
             <div class="tool-form two">
               <div>
                 <label for="omoReportArea">District / Community Area</label>
@@ -7058,17 +7311,20 @@
               <div class="escrow-step-box">
                 <div class="escrow-step-num">Step 1</div>
                 <div class="escrow-step-title">Fund Escrow First</div>
-                <div class="escrow-step-desc">Deposit 100% upfront or build your protected balance in tranches as money comes in.</div>
+                <div class="escrow-step-desc">Deposit 100% upfront or build your protected balance in tranches as money
+                  comes in.</div>
               </div>
               <div class="escrow-step-box">
                 <div class="escrow-step-num">Step 2</div>
                 <div class="escrow-step-title">Work Starts Only When Funded</div>
-                <div class="escrow-step-desc">No verification, survey, or transfer begins until that stage's funds are secured in escrow.</div>
+                <div class="escrow-step-desc">No verification, survey, or transfer begins until that stage's funds are
+                  secured in escrow.</div>
               </div>
               <div class="escrow-step-box">
                 <div class="escrow-step-num">Step 3</div>
                 <div class="escrow-step-title">Release on Verification</div>
-                <div class="escrow-step-desc">Funds release strictly upon uploaded AGIS searches, SURCON surveys, or executed deeds.</div>
+                <div class="escrow-step-desc">Funds release strictly upon uploaded AGIS searches, SURCON surveys, or
+                  executed deeds.</div>
               </div>
             </div>
 
@@ -7122,17 +7378,21 @@
               <div class="fee-funding-box">
                 <div style="font-size:12px; font-weight:800; color:#081830;">Escrow Funding Mode</div>
                 <div class="fee-funding-modes">
-                  <button type="button" class="fee-mode-btn active" data-funding-mode="upfront">100% Upfront Deposit</button>
-                  <button type="button" class="fee-mode-btn" data-funding-mode="tranche">Pay-As-You-Earn / Tranche Funding</button>
+                  <button type="button" class="fee-mode-btn active" data-funding-mode="upfront">100% Upfront
+                    Deposit</button>
+                  <button type="button" class="fee-mode-btn" data-funding-mode="tranche">Pay-As-You-Earn / Tranche
+                    Funding</button>
                 </div>
                 <div id="feeTrancheInputs" class="fee-grid-3" style="display:none; margin-top:12px;">
                   <div>
                     <label for="feeEscrowDeposit">Current / Initial Escrow Deposit (₦)</label>
-                    <input type="text" id="feeEscrowDeposit" inputmode="numeric" value="4,500,000" placeholder="e.g. 4,500,000">
+                    <input type="text" id="feeEscrowDeposit" inputmode="numeric" value="4,500,000"
+                      placeholder="e.g. 4,500,000">
                   </div>
                   <div>
                     <label for="feeEscrowTopup">Planned Monthly Top-Up (₦, Optional)</label>
-                    <input type="text" id="feeEscrowTopup" inputmode="numeric" value="2,500,000" placeholder="e.g. 2,500,000">
+                    <input type="text" id="feeEscrowTopup" inputmode="numeric" value="2,500,000"
+                      placeholder="e.g. 2,500,000">
                   </div>
                   <div>
                     <label for="feeFundingCurrency">Funding Currency (Wallet &amp; FX)</label>
@@ -7384,17 +7644,20 @@
             <div class="tool-form" style="margin-top:12px;">
               <div>
                 <label for="buildLogSummary">Daily Progress Summary *</label>
-                <input type="text" id="buildLogSummary" placeholder="e.g. Ground-floor slab formwork and rebar inspection completed">
+                <input type="text" id="buildLogSummary"
+                  placeholder="e.g. Ground-floor slab formwork and rebar inspection completed">
               </div>
             </div>
             <div class="tool-form two" style="margin-top:10px;">
               <div>
                 <label for="buildLogWork">Work Completed Today</label>
-                <textarea id="buildLogWork" rows="2" placeholder="Concrete volume poured, blocks laid, trades on site..."></textarea>
+                <textarea id="buildLogWork" rows="2"
+                  placeholder="Concrete volume poured, blocks laid, trades on site..."></textarea>
               </div>
               <div>
                 <label for="buildLogBlockers">Blockers / Material Needs</label>
-                <textarea id="buildLogBlockers" rows="2" placeholder="Rain delay, pending granite delivery, electrical conduit check..."></textarea>
+                <textarea id="buildLogBlockers" rows="2"
+                  placeholder="Rain delay, pending granite delivery, electrical conduit check..."></textarea>
               </div>
             </div>
             <div class="tool-form two" style="margin-top:10px;">
@@ -7420,7 +7683,8 @@
         <div id="userView-materials" style="display:none;">
           <div class="dash-card">
             <h3>Supply Chain &amp; Building Materials Price Index</h3>
-            <p>Verified Abuja FCT market price ranges across 11 construction material &amp; labour categories (62 tracked
+            <p>Verified Abuja FCT market price ranges across 11 construction material &amp; labour categories (62
+              tracked
               items) for auditing contractor claims and planning build budgets.</p>
             <div class="mat-controls-bar" style="grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));">
               <div>
@@ -7502,38 +7766,42 @@
           </div>
         </div>
 
-  <!-- CHAT -->
-  <div id="userView-chat" style="display:none;">
-    <div class="dash-chat-wrap">
-      <div class="dash-chat-head">
-        <div class="av">A</div>
-        <div>
-          <div class="name">Apexx Crestway desk</div>
-          <div class="status" id="dashChatDeskStatus"><span class="dot"></span>Checking desk status…</div>
+        <!-- CHAT -->
+        <div id="userView-chat" style="display:none;">
+          <div class="dash-chat-wrap">
+            <div class="dash-chat-head">
+              <div class="av">A</div>
+              <div>
+                <div class="name">Apexx Crestway desk</div>
+                <div class="status" id="dashChatDeskStatus"><span class="dot"></span>Checking desk status…</div>
+              </div>
+            </div>
+            <div class="dash-chat-body" id="dashChatBody">
+              <div class="dash-chat-empty">Say hello. You're talking to our customer care team, not a bot.
+              </div>
+            </div>
+            <div class="chat-file-preview" id="dashChatFilePreview">
+              <span id="dashChatFileLabel"></span>
+              <button type="button" id="dashChatFileClear" aria-label="Remove attachment">×</button>
+            </div>
+            <div class="dash-chat-input">
+              <input type="file" id="dashChatFileInput" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt,.csv"
+                style="display:none;">
+              <button type="button" class="chat-attach-btn" id="dashChatAttachBtn" title="Attach image or document"
+                aria-label="Attach image or document">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#081830" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" style="display:block; flex-shrink:0;">
+                  <path
+                    d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+                </svg>
+              </button>
+              <input type="text" id="dashChatInput" placeholder="Type a message or attach a file…">
+              <button id="dashChatSendBtn">Send</button>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="dash-chat-body" id="dashChatBody">
-        <div class="dash-chat-empty">Say hello. You're talking to our customer care team, not a bot.
-        </div>
-      </div>
-      <div class="chat-file-preview" id="dashChatFilePreview">
-        <span id="dashChatFileLabel"></span>
-        <button type="button" id="dashChatFileClear" aria-label="Remove attachment">×</button>
-      </div>
-      <div class="dash-chat-input">
-        <input type="file" id="dashChatFileInput" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt,.csv" style="display:none;">
-        <button type="button" class="chat-attach-btn" id="dashChatAttachBtn" title="Attach image or document" aria-label="Attach image or document">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#081830" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block; flex-shrink:0;">
-            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
-          </svg>
-        </button>
-        <input type="text" id="dashChatInput" placeholder="Type a message or attach a file…">
-        <button id="dashChatSendBtn">Send</button>
-      </div>
+      </main>
     </div>
-  </div>
-  </main>
-  </div>
   </div>
 
   <!-- ===== ADMIN (gate + dashboard, one routed page) ===== -->
@@ -7544,7 +7812,7 @@
           <a href="#" class="app-back" data-nav="home">← Back</a>
           <a href="#" class="app-brand" data-nav="home"><img src="APEXX.PNG" alt="" class="mark-img"
               onerror="this.style.display='none'"><span class="app-brand-word"><span class="apexx">APEXX</span><span
-              class="accent">CRESTWAY</span></span></a>
+                class="accent">CRESTWAY</span></span></a>
           <a href="#" class="app-topbar-link" data-nav="login">User login</a>
         </div>
       </header>
@@ -7669,6 +7937,31 @@
                 </svg>
                 Verified Listings (Tool 5)
               </button>
+              <button id="adminOpenOpsDeedsBtn" class="admin-menu-item">
+                <svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg>
+                Deed Scans Queue (Tool 1)
+              </button>
+              <button id="adminOpenOpsGisBtn" class="admin-menu-item">
+                <svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                GIS Acquisition Zones (Tool 2)
+              </button>
+              <button id="adminOpenOpsKycBtn" class="admin-menu-item">
+                <svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="8.5" cy="7" r="4" />
+                  <polyline points="17 11 19 13 23 9" />
+                </svg>
+                KYC Verification Queue
+              </button>
               <button id="adminOpenOpsComplianceBtn" class="admin-menu-item">
                 <svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                   stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -7694,10 +7987,13 @@
             </div>
           </div>
 
-          <button type="button" id="adminInstallPwaBtn" class="admin-top-btn" style="display:none; padding:0 10px; width:auto;">Install App</button>
+          <button type="button" id="adminInstallPwaBtn" class="admin-top-btn"
+            style="display:none; padding:0 10px; width:auto;">Install App</button>
           <div class="notif-bell-wrap">
-            <button type="button" class="notif-bell-btn" id="adminNotifBellBtn" title="Admin Notifications" aria-label="Admin Notifications">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <button type="button" class="notif-bell-btn" id="adminNotifBellBtn" title="Admin Notifications"
+              aria-label="Admin Notifications">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
                 <path d="M13.73 21a2 2 0 0 1-3.46 0" />
               </svg>
@@ -7806,6 +8102,9 @@
                 3)</button>
               <button type="button" class="admin-ops-tab-btn" data-ops-tab="listings">Verified Listings (Tool
                 5)</button>
+              <button type="button" class="admin-ops-tab-btn" data-ops-tab="deeds">Deed Scans Queue (Tool 1)</button>
+              <button type="button" class="admin-ops-tab-btn" data-ops-tab="gis">GIS Zones (Tool 2)</button>
+              <button type="button" class="admin-ops-tab-btn" data-ops-tab="kyc">KYC Verification Queue</button>
               <button type="button" class="admin-ops-tab-btn" data-ops-tab="compliance">API &amp; Compliance (Phase
                 4)</button>
             </div>
@@ -7949,27 +8248,33 @@
                 <div class="admin-ops-grid" style="margin-top:10px;">
                   <div>
                     <label for="adminOmoSummary">1-Sentence Plain-English Summary (Pillar 1)</label>
-                    <textarea id="adminOmoSummary" rows="2" placeholder="Clear buyer-friendly explanation of the district risk tier..."></textarea>
+                    <textarea id="adminOmoSummary" rows="2"
+                      placeholder="Clear buyer-friendly explanation of the district risk tier..."></textarea>
                   </div>
                   <div>
                     <label for="adminOmoHiddenLevies">Hidden Community Levies (Pillar 3)</label>
-                    <textarea id="adminOmoHiddenLevies" rows="2" placeholder="Estimated foundation/roofing/youth/estate entry charges..."></textarea>
+                    <textarea id="adminOmoHiddenLevies" rows="2"
+                      placeholder="Estimated foundation/roofing/youth/estate entry charges..."></textarea>
                   </div>
                   <div>
                     <label for="adminOmoFlood">Flood Vulnerability (Pillar 4)</label>
-                    <textarea id="adminOmoFlood" rows="2" placeholder="Elevation profile, drainage channels, rainy-season exposure..."></textarea>
+                    <textarea id="adminOmoFlood" rows="2"
+                      placeholder="Elevation profile, drainage channels, rainy-season exposure..."></textarea>
                   </div>
                   <div>
                     <label for="adminOmoSoil">Soil &amp; Foundation Impact (Pillar 4)</label>
-                    <textarea id="adminOmoSoil" rows="2" placeholder="Firm dry upland vs rocky/reclaimed land requiring raft/piling..."></textarea>
+                    <textarea id="adminOmoSoil" rows="2"
+                      placeholder="Firm dry upland vs rocky/reclaimed land requiring raft/piling..."></textarea>
                   </div>
                   <div>
                     <label for="adminOmoAccess">Access &amp; Security (Pillar 5)</label>
-                    <textarea id="adminOmoAccess" rows="2" placeholder="Paved vs untarred roads, estate gating, neighborhood security..."></textarea>
+                    <textarea id="adminOmoAccess" rows="2"
+                      placeholder="Paved vs untarred roads, estate gating, neighborhood security..."></textarea>
                   </div>
                   <div>
                     <label for="adminOmoUtilities">Utilities &amp; Growth (Pillar 5)</label>
-                    <textarea id="adminOmoUtilities" rows="2" placeholder="Power grid/transformer proximity, borehole depth, catalytic projects..."></textarea>
+                    <textarea id="adminOmoUtilities" rows="2"
+                      placeholder="Power grid/transformer proximity, borehole depth, catalytic projects..."></textarea>
                   </div>
                 </div>
                 <div class="admin-ops-grid" style="margin-top:10px;">
@@ -8060,7 +8365,8 @@
                 </div>
                 <div style="margin-top:10px;">
                   <label for="adminLstDesc">Property Description &amp; Due Diligence Summary</label>
-                  <textarea id="adminLstDesc" rows="2" placeholder="Dry upland plot, AGIS search confirmed clear, fenced boundary..."></textarea>
+                  <textarea id="adminLstDesc" rows="2"
+                    placeholder="Dry upland plot, AGIS search confirmed clear, fenced boundary..."></textarea>
                 </div>
                 <div style="margin-top:12px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
                   <button type="button" id="adminLstSaveBtn" class="btn-sm">Publish Verified Listing</button>
@@ -8073,14 +8379,110 @@
               </div>
             </div>
 
+            <!-- TAB 3C: TOOL 1 DEED SCANS COMPLIANCE QUEUE -->
+            <div id="adminOpsTab-deeds" style="display:none;">
+              <div class="admin-ops-card">
+                <h4>Title Document Scans — Compliance Desk Sign-Off (Tool 1)</h4>
+                <p style="font-size:12.5px; color:#475569; margin:0 0 12px;">Review AI-scanned Deeds of Assignment, C of
+                  Os, and Survey Plans. Saving a verdict notifies the client immediately and stamps their Stored
+                  Verification Documents table.</p>
+                <div id="adminDeedsTableWrap" class="admin-table-wrap"></div>
+              </div>
+            </div>
+
+            <!-- TAB 3D: TOOL 2 GIS ACQUISITION ZONES MANAGER -->
+            <div id="adminOpsTab-gis" style="display:none;">
+              <div class="admin-ops-card">
+                <h4>Add or Edit GIS Acquisition / Gazette Zone (Tool 2)</h4>
+                <input type="hidden" id="adminGisId" value="">
+                <div class="admin-ops-grid">
+                  <div>
+                    <label for="adminGisName">Zone / Corridor Name *</label>
+                    <input type="text" id="adminGisName" placeholder="e.g. Abuja Airport Buffer Zone">
+                  </div>
+                  <div>
+                    <label for="adminGisState">State</label>
+                    <input type="text" id="adminGisState" value="Abuja">
+                  </div>
+                  <div>
+                    <label for="adminGisType">Zone Classification</label>
+                    <select id="adminGisType">
+                      <option value="committed_acquisition">Committed Government Acquisition</option>
+                      <option value="gazetted">Gazetted / FCDA Approved</option>
+                      <option value="excision">Excision / Special Economic Zone</option>
+                      <option value="private">Private Estate Scheme</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="adminGisUtm">UTM Zone</label>
+                    <select id="adminGisUtm">
+                      <option value="32" selected>Zone 32N (Abuja / Central)</option>
+                      <option value="31">Zone 31N (Lagos / West)</option>
+                      <option value="33">Zone 33N (East)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="adminGisMinLat">Min Latitude (°N) *</label>
+                    <input type="number" step="0.0001" id="adminGisMinLat" placeholder="e.g. 8.9500">
+                  </div>
+                  <div>
+                    <label for="adminGisMaxLat">Max Latitude (°N) *</label>
+                    <input type="number" step="0.0001" id="adminGisMaxLat" placeholder="e.g. 9.0500">
+                  </div>
+                  <div>
+                    <label for="adminGisMinLng">Min Longitude (°E) *</label>
+                    <input type="number" step="0.0001" id="adminGisMinLng" placeholder="e.g. 7.2000">
+                  </div>
+                  <div>
+                    <label for="adminGisMaxLng">Max Longitude (°E) *</label>
+                    <input type="number" step="0.0001" id="adminGisMaxLng" placeholder="e.g. 7.3500">
+                  </div>
+                </div>
+                <div style="margin-top:12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <button type="button" id="adminGisSaveBtn" class="btn-sm">Save GIS Zone</button>
+                  <button type="button" id="adminGisClearBtn" class="btn-sm ghost">Clear Form</button>
+                  <div id="adminGisMsg" style="flex:1; min-width:200px;"></div>
+                </div>
+              </div>
+              <div class="admin-ops-card">
+                <h4>Active Master Plan &amp; Acquisition Zones</h4>
+                <div id="adminGisZonesTableWrap" class="admin-table-wrap"></div>
+              </div>
+              <div class="admin-ops-card">
+                <h4>Recent Client Coordinate Checks</h4>
+                <div id="adminGisChecksTableWrap" class="admin-table-wrap"></div>
+              </div>
+            </div>
+
+            <!-- TAB 3E: MANUAL KYC VERIFICATION QUEUE -->
+            <div id="adminOpsTab-kyc" style="display:none;">
+              <div class="admin-ops-card">
+                <div
+                  style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+                  <h4 style="margin:0;">Manual User KYC Verification Queue</h4>
+                  <button type="button" id="adminRefreshKycQueueBtn" class="btn-sm ghost"
+                    style="padding:5px 12px; height:auto; font-size:12px;">Refresh Queue</button>
+                </div>
+                <p style="font-size:12.5px; color:#475569; margin:0 0 12px;">Inspect each user's uploaded NIN,
+                  International Passport, Driver's License, or CAC document before clicking <b>Verify User</b> or
+                  <b>Reject</b>.</p>
+                <div id="adminKycQueueWrap" class="admin-table-wrap"></div>
+              </div>
+            </div>
+
             <!-- TAB 4: PHASE 4 API & COMPLIANCE READINESS -->
             <div id="adminOpsTab-compliance" style="display:none;">
               <div class="admin-ops-card">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+                <div
+                  style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
                   <h4 style="margin:0;">External API &amp; Secret Readiness (Phase 4)</h4>
-                  <button type="button" id="adminRefreshComplianceBtn" class="btn-sm ghost" style="padding:5px 12px; height:auto; font-size:12px;">Refresh Status</button>
+                  <button type="button" id="adminRefreshComplianceBtn" class="btn-sm ghost"
+                    style="padding:5px 12px; height:auto; font-size:12px;">Refresh Status</button>
                 </div>
-                <p style="font-size:12.5px; color:#475569; margin:0 0 12px;">Shows which external institutional APIs and production secrets are wired in Cloudflare Workers. Webhook endpoints <code>/api/webhooks/psp</code> and <code>/api/webhooks/kyc</code> are live and ready for HMAC signature verification once keys are added.</p>
+                <p style="font-size:12.5px; color:#475569; margin:0 0 12px;">Shows which external institutional APIs and
+                  production secrets are wired in Cloudflare Workers. Webhook endpoints <code>/api/webhooks/psp</code>
+                  and <code>/api/webhooks/kyc</code> are live and ready for HMAC signature verification once keys are
+                  added.</p>
                 <div id="adminIntegrationsWrap" class="admin-table-wrap"></div>
               </div>
               <div class="admin-ops-card">
@@ -8182,9 +8584,10 @@
                         id="adminKvRole">—</span></div>
                     <div class="admin-kv-row"><span class="admin-kv-label">KYC Tier</span><span class="admin-kv-val"
                         id="adminKvKyc">—</span></div>
-                    <div class="admin-kv-row"><span class="admin-kv-label">KYC Status &amp; ID</span><span class="admin-kv-val"
-                        id="adminKvKycDetail">—</span></div>
-                    <div style="margin:10px 0 12px; display:flex; gap:6px; flex-wrap:wrap;" id="adminKycActionsRow"></div>
+                    <div class="admin-kv-row"><span class="admin-kv-label">KYC Status &amp; ID</span><span
+                        class="admin-kv-val" id="adminKvKycDetail">—</span></div>
+                    <div style="margin:10px 0 12px; display:flex; gap:6px; flex-wrap:wrap;" id="adminKycActionsRow">
+                    </div>
                     <div class="admin-kv-row"><span class="admin-kv-label">Investor Category</span><span
                         class="admin-kv-val" id="adminKvInvestor">—</span></div>
                     <div class="admin-kv-row"><span class="admin-kv-label">Record Type</span><span class="admin-kv-val"
@@ -8276,17 +8679,22 @@
               <!-- TAB 4: INQUIRIES & CHAT -->
               <div id="adminTab-chat" class="admin-tab-pane" style="display:none; height:100%;">
                 <div class="admin-chat-container">
-                  <div class="admin-presence-bar" id="adminChatPresenceBar"><span class="pres-dot"></span>Client status: Checking last seen…</div>
+                  <div class="admin-presence-bar" id="adminChatPresenceBar"><span class="pres-dot"></span>Client status:
+                    Checking last seen…</div>
                   <div class="admin-chat-messages" id="adminChatBody"></div>
                   <div class="chat-file-preview" id="adminChatFilePreview">
                     <span id="adminChatFileLabel"></span>
                     <button type="button" id="adminChatFileClear" aria-label="Remove attachment">×</button>
                   </div>
                   <div class="admin-chat-footer">
-                    <input type="file" id="adminChatFileInput" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt,.csv" style="display:none;">
-                    <button type="button" class="chat-attach-btn" id="adminChatAttachBtn" title="Attach image or document" aria-label="Attach image or document">
-                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#081830" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block; flex-shrink:0;">
-                        <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+                    <input type="file" id="adminChatFileInput" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt,.csv"
+                      style="display:none;">
+                    <button type="button" class="chat-attach-btn" id="adminChatAttachBtn"
+                      title="Attach image or document" aria-label="Attach image or document">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#081830" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" style="display:block; flex-shrink:0;">
+                        <path
+                          d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
                       </svg>
                     </button>
                     <input type="text" id="adminChatInput" placeholder="Reply or attach a file…">
@@ -8473,7 +8881,7 @@
       catch (e) { return ''; }
     }
 
-    /* Every call sends the httpOnly session cookie automatically via
+    /* Every call sends the HttpOnly session cookie automatically via
        credentials:'include' — no token is ever stored in JS-readable
        storage anymore. That's the whole point of the Phase 1 auth change. */
     async function api(path, { method = 'GET', body } = {}) {
@@ -8647,7 +9055,7 @@
     (async () => {
       try {
         const d = await api('/api/economic-nodes');
-        renderNodes(d.status === 'success' && d.nodes.length ? d.nodes : FALLBACK_NODES);
+        renderNodes(d.status === 'success' && d.nodes && d.nodes.length ? d.nodes : FALLBACK_NODES);
       } catch (e) { renderNodes(FALLBACK_NODES); }
     })();
 
@@ -8683,7 +9091,12 @@
       else { w.classList.remove('error'); e.style.display = 'none'; }
     }
     const isGmail = v => /^[^\s@]+@gmail\.com$/i.test((v || '').trim());
-    const isNgPhone = v => !v.trim() || /^(0[7-9][0-1]\d{8}|\+234[7-9][0-1]\d{8})$/.test(v.replace(/\s/g, ''));
+    const isNgPhone = v => {
+      const cleaned = (v || '').replace(/[\s\-()]/g, '');
+      return !cleaned || /^(0[7-9][0-1]\d{8}|\+?\d{7,15})$/.test(cleaned);
+    };
+
+    if ($('hpWebsiteUrl')) $('hpWebsiteUrl').value = '';
 
     form.addEventListener('submit', async e => {
       e.preventDefault();
@@ -8691,10 +9104,9 @@
       let ok = true;
       if (F.fullName.value.trim().length < 2) { fieldErr('f-name', 'Enter your full name'); ok = false; } else fieldErr('f-name');
       if (!isGmail(F.gmail.value)) { fieldErr('f-gmail', 'Must be a valid @gmail.com address'); ok = false; } else fieldErr('f-gmail');
-      if (!isNgPhone(F.phone.value)) { fieldErr('f-phone', 'Use 080… or +234…'); ok = false; } else fieldErr('f-phone');
+      if (!isNgPhone(F.phone.value)) { fieldErr('f-phone', 'Enter a valid phone number (e.g. 080… or +234…)'); ok = false; } else fieldErr('f-phone');
       if (!F.investorType.value) { fieldErr('f-investor', 'Select an investor type'); ok = false; } else fieldErr('f-investor');
       if (!F.interestArea.value) { fieldErr('f-interest', 'Select an interest area'); ok = false; } else fieldErr('f-interest');
-      if ($('company').value) return;           // honeypot
       if (!ok) return;
 
       submitBtn.disabled = true; submitBtn.textContent = 'Creating account…';
@@ -8702,9 +9114,7 @@
         name: F.fullName.value.trim(), gmail: F.gmail.value.trim().toLowerCase(),
         phone: F.phone.value.trim(), investorType: F.investorType.value,
         interest: F.interestArea.value, message: F.message.value.trim(), source: location.href,
-        company: $('company').value   // honeypot — real bots skip the browser and call
-        // the API directly, so this has to be checked
-        // server-side too, not just here.
+        company: ($('hpWebsiteUrl') && $('hpWebsiteUrl').value) || ''
       };
       try {
         const d = await api('/api/register', { method: 'POST', body: payload });
@@ -8945,6 +9355,7 @@
       clearInterval(chatTimer);
       if (view === 'chat') { refreshChat(); chatTimer = setInterval(refreshChat, 4000); }
       if (view === 'search') loadMarketplaceListings();
+      if (view === 'gis') loadGisHistory();
       if (view === 'materials') loadMaterials();
       if (view === 'escrow') loadUserEscrowDeals();
       if (view === 'build') { loadMilestones(); loadSiteUpdatesFeed(); }
@@ -9042,8 +9453,17 @@
             const price = (Number(l.price_kobo || 0) / 100) || Number(l.price_ngn || 0);
             const loc = [l.location_address || l.location, l.lga, l.state].filter(Boolean).join(', ');
             const safeTitle = esc(l.title).replace(/'/g, "\\'");
+            let firstImgKey = '';
+            try {
+              const imgs = typeof l.images === 'string' ? JSON.parse(l.images || '[]') : (Array.isArray(l.images) ? l.images : []);
+              if (imgs.length) firstImgKey = imgs[0];
+            } catch (_) {}
+            const photoHtml = firstImgKey
+              ? `<img src="${API_BASE}/api/documents/download?key=${encodeURIComponent(firstImgKey)}" alt="${esc(l.title)}" style="width:100%; height:148px; object-fit:cover; border-radius:6px; margin-bottom:8px; border:1px solid #e2e8f0;" loading="lazy">`
+              : '';
             return `<div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:14px 15px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
               <div>
+                ${photoHtml}
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
                   <span class="verdict ${badgeCls(l.verification_badge)}" style="font-size:10px; padding:3px 9px;">${esc(badgeLabel(l.verification_badge))}</span>
                   <span class="mat-pill">${esc((l.category || 'land').replace(/_/g, ' '))}</span>
@@ -9078,6 +9498,51 @@
     });
     $('dashSearchCat')?.addEventListener('change', loadMarketplaceListings);
     $('dashSearchBadge')?.addEventListener('change', loadMarketplaceListings);
+
+    $('userLstPrice')?.addEventListener('input', e => {
+      const n = numOnly(e.target.value);
+      e.target.value = n ? n.toLocaleString('en-NG') : '';
+    });
+    $('userLstSubmitBtn')?.addEventListener('click', async () => {
+      const btn = $('userLstSubmitBtn');
+      const msg = $('userLstSubmitMsg');
+      const title = $('userLstTitle')?.value.trim() || '';
+      const priceNgn = numOnly($('userLstPrice')?.value || '');
+      const location = $('userLstLocation')?.value.trim() || '';
+      if (!title || priceNgn <= 0 || !location) {
+        if (msg) msg.innerHTML = '<div class="msg-box msg-err">Enter property title, valid Naira price, and district/location.</div>';
+        return;
+      }
+      btn.disabled = true; btn.textContent = 'Submitting...';
+      if (msg) msg.innerHTML = '';
+      try {
+        const fd = new FormData();
+        fd.append('title', title);
+        fd.append('category', $('userLstCategory')?.value || 'land');
+        fd.append('priceNgn', String(priceNgn));
+        fd.append('location', location);
+        fd.append('state', $('userLstState')?.value.trim() || 'FCT Abuja');
+        fd.append('lga', $('userLstLga')?.value.trim() || 'AMAC');
+        fd.append('cOfONumber', $('userLstTitleRef')?.value.trim() || '');
+        fd.append('surveyPlanNumber', $('userLstSurveyRef')?.value.trim() || '');
+        fd.append('description', $('userLstDesc')?.value.trim() || '');
+        const photoEl = $('userLstPhoto');
+        if (photoEl && photoEl.files && photoEl.files[0]) fd.append('photo', photoEl.files[0]);
+        const resp = await fetch(API_BASE + '/api/listings/create', { method: 'POST', credentials: 'include', body: fd });
+        const res = await resp.json();
+        if (res.status === 'success') {
+          if (msg) msg.innerHTML = `<div class="msg-box msg-ok">${esc(res.message)}</div>`;
+          ['userLstTitle', 'userLstPrice', 'userLstLocation', 'userLstTitleRef', 'userLstSurveyRef', 'userLstDesc'].forEach(id => { if ($(id)) $(id).value = ''; });
+          if (photoEl) photoEl.value = '';
+        } else {
+          if (msg) msg.innerHTML = `<div class="msg-box msg-err">${esc(res.message || 'Submission failed.')}</div>`;
+        }
+      } catch (_) {
+        if (msg) msg.innerHTML = '<div class="msg-box msg-err">Property submission service unreachable right now.</div>';
+      } finally {
+        btn.disabled = false; btn.textContent = 'Submit for Desk Verification';
+      }
+    });
 
     /* Tool 1 (AI Deed Document Scanner) moved cleanly to /js/deed-scanner.js */
 
@@ -9224,10 +9689,40 @@
 
         if (d.mapboxToken) window.MAPBOX_TOKEN = d.mapboxToken;
         renderGisSatelliteMap(d.lat, d.lng, `${label} (${d.lat.toFixed(5)}°, ${d.lng.toFixed(5)}°)`);
+        loadGisHistory();
       } catch (e) {
         showError(box, 'Cadastral Geodesy Engine is momentarily unreachable.');
       }
     });
+
+    async function loadGisHistory() {
+      const wrap = $('gisHistoryWrap');
+      if (!wrap) return;
+      try {
+        const d = await api('/api/gis/history');
+        const list = d.checks || [];
+        wrap.innerHTML = list.length ? `
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Date</th><th>WGS-84 Coordinates</th><th>Zone / Verdict</th><th>Action</th></tr></thead>
+              <tbody>
+                ${list.map(c => `
+                  <tr>
+                    <td style="font-size:11.5px;">${timeLabel(c.created_at)}</td>
+                    <td style="font-family:var(--mono); font-size:11.5px;">${Number(c.converted_lat || 0).toFixed(5)}, ${Number(c.converted_lng || 0).toFixed(5)}</td>
+                    <td><span class="mat-pill">${esc(c.matched_zone || (c.zone_type || 'uncommitted').replace(/_/g, ' '))}</span></td>
+                    <td><button type="button" class="btn-sm ghost" style="padding:3px 9px; height:auto; font-size:11px;" onclick="window.inspectListingOnGis(${Number(c.converted_lat)}, ${Number(c.converted_lng)})">Re-Plot</button></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        ` : '<div class="dash-note" style="margin-top:0;">No coordinate checks saved yet. Run a check above to build your parcel history.</div>';
+      } catch (_) {
+        wrap.innerHTML = '<div class="dash-note" style="margin-top:0;">Log in to view your saved coordinate checks.</div>';
+      }
+    }
+    $('gisHistoryRefreshBtn')?.addEventListener('click', loadGisHistory);
 
     /* ================= TOOL 3: COMMUNITY RISK PROFILER (ABUJA FCT 5-PILLAR) ================= */
     if ($('omoArea') && $('omoAreaSelect')) {
@@ -9321,7 +9816,7 @@
                 ${metaLoc ? `<span class="mat-pill region">${metaLoc}</span>` : ''}
               </div>
               <p style="margin:6px 0 0; font-size:13px; color:#334155; line-height:1.5;">
-                ${esc(d.summary || d.notes || 'Structured field risk assessment on file.')}
+                 (d.summary || d.notes || 'Structured field risk assessment on file.')}
               </p>
             </div>
             <div style="text-align:right;">
@@ -9527,6 +10022,35 @@
       }
     }
 
+    window.printEscrowAgreement = (dealCode, milestonesJson) => {
+      try {
+        const ms = JSON.parse(decodeURIComponent(milestonesJson));
+        const u = session.get() || {};
+        const total = ms.reduce((a, m) => a + ((m.amount_kobo || 0) / 100), 0);
+        const w = window.open('', '_blank', 'width=820,height=920');
+        if (!w) return alert('Please allow pop-ups to print or save the Escrow Agreement PDF.');
+        w.document.write(`<!doctype html><html><head><title>Escrow Agreement — ${esc(dealCode)}</title><style>
+          body{font-family:Inter,Arial,sans-serif;color:#081830;padding:36px;line-height:1.55;}
+          .head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #081830;padding-bottom:14px;margin-bottom:20px;}
+          h1{font-size:20px;margin:0;} h2{font-size:14px;margin:20px 0 8px;text-transform:uppercase;color:#1d4ed8;}
+          table{width:100%;border-collapse:collapse;margin-top:8px;} th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left;font-size:12.5px;}
+          th{background:#f8fafc;} .note{margin-top:20px;padding:12px;background:#f8fafc;border:1px solid #cbd5e1;font-size:11.5px;color:#475569;}
+          @media print{.noprint{display:none;}}
+        </style></head><body>
+          <div class="head"><div><h1>APEXXCRESTWAY</h1><div style="font-size:12px;color:#475569;">Pre-Funded Milestone Escrow Agreement Summary</div></div>
+          <div style="text-align:right;font-size:12px;"><b>Deal Code:</b> ${esc(dealCode)}<br><b>Generated:</b> ${new Date().toLocaleDateString('en-NG')}</div></div>
+          <div style="font-size:13px;"><b>Buyer Account:</b> ${esc(u.gmail || u.email || '—')}<br><b>Total Escrow Schedule Value:</b> ${ngn(total)}</div>
+          <h2>Milestone Disbursement Schedule</h2>
+          <table><thead><tr><th>#</th><th>Milestone Deliverable</th><th>Share</th><th>Amount (NGN)</th><th>Status</th></tr></thead><tbody>
+          ${ms.map((m, i) => `<tr><td>${i + 1}</td><td>${esc(m.label)}</td><td>${m.pct}%</td><td>${ngn((m.amount_kobo || 0) / 100)}</td><td>${esc((m.status || 'PENDING').toUpperCase())}</td></tr>`).join('')}
+          </tbody></table>
+          <div class="note"><b>Escrow Custody &amp; Release Rules:</b> No work commences until the relevant tranche is pre-funded. Funds release strictly upon independent verification of deliverables (AGIS searches, SURCON surveys, executed deeds, or geo-tagged site inspections). This summary is generated for buyer due-diligence and settlement planning.</div>
+          <div class="noprint" style="margin-top:20px;"><button onclick="window.print()" style="padding:9px 18px;background:#081830;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:700;">Print / Save as PDF</button></div>
+        </body></html>`);
+        w.document.close();
+      } catch (_) {}
+    };
+
     window.selectUserEscrowDeal = async (dealId, dealCode) => {
       sessionStorage.setItem('apexx_deal_id', dealId);
       const prevWrap = $('escrowMilestonesPreview');
@@ -9535,8 +10059,12 @@
       try {
         const d = await api(`/api/escrow/deals/${dealId}/milestones`);
         const ms = d.milestones || [];
+        const encodedMs = encodeURIComponent(JSON.stringify(ms));
         prevWrap.innerHTML = ms.length ? `
-          <div style="font-size:13px; font-weight:800; margin-bottom:8px;">Milestones for ${esc(dealCode || '#' + dealId)}</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <div style="font-size:13px; font-weight:800;">Milestones for ${esc(dealCode || '#' + dealId)}</div>
+            <button type="button" class="btn-sm ghost" style="padding:4px 11px; height:auto; font-size:11.5px; border-color:#1d4ed8; color:#1d4ed8;" onclick="window.printEscrowAgreement('${esc(dealCode || '#' + dealId)}', '${encodedMs}')">Print / Save Escrow Agreement (PDF)</button>
+          </div>
           ${ms.map((m, i) => {
             const st = (m.status || 'PENDING').toUpperCase();
             const cls = st === 'VERIFIED' || st === 'RELEASED' ? 'v-clear' : st === 'DISPUTED' ? 'v-risk' : 'v-review';
@@ -9571,9 +10099,9 @@
         } catch (_) { }
       }
       if (!dealId) {
-        wrap.innerHTML = '<div class="dash-note" style="margin-top:0;">No active build yet. Open an escrow deal and your milestones will appear here.</div>';
-        if (sel) sel.innerHTML = '<option value="">No active deal</option>';
-        if (gallery) gallery.innerHTML = '';
+        wrap.innerHTML = '<div class="dash-note" style="margin-top:0;">No active build yet. Open an escrow deal and your milestone    ll appear here.</div>';
+              l) sel.innerHTML = '<option value="">No active deal</option>';
+              llery) gallery.innerHTML = '';
         return;
       }
       wrap.innerHTML = 'Loading milestones…';
@@ -9729,15 +10257,51 @@
       } catch (_) {}
     });
 
-    /* Tool 8: Daily Site Engineer Progress Logs */
+    /* Tool 8: Daily Site Engineer Progress Logs + Offline Queue Auto-Sync */
+    const OFFLINE_LOG_KEY = 'apexx_offline_site_logs';
+    function getOfflineSiteLogs() {
+      try { return JSON.parse(localStorage.getItem(OFFLINE_LOG_KEY) || '[]'); } catch (_) { return []; }
+    }
+    function setOfflineSiteLogs(arr) {
+      try { localStorage.setItem(OFFLINE_LOG_KEY, JSON.stringify(arr || [])); } catch (_) {}
+    }
+
+    async function syncOfflineSiteLogs() {
+      const pending = getOfflineSiteLogs();
+      if (!pending.length || !navigator.onLine) return;
+      const remaining = [];
+      let syncedCount = 0;
+      for (const item of pending) {
+        try {
+          const res = await api('/api/construction/site-update', { method: 'POST', body: item });
+          if (res && res.status === 'success') syncedCount++;
+          else remaining.push(item);
+        } catch (_) {
+          remaining.push(item);
+        }
+      }
+      setOfflineSiteLogs(remaining);
+      if (syncedCount > 0) {
+        const msg = $('buildSiteLogMsg');
+        if (msg) msg.innerHTML = `<div class="msg-box msg-ok">Auto-synced ${syncedCount} offline site log(s) back to server.</div>`;
+      }
+    }
+    window.addEventListener('online', () => { syncOfflineSiteLogs().then(() => loadSiteUpdatesFeed()); });
+
     async function loadSiteUpdatesFeed() {
       const feed = $('buildSiteLogFeed');
       if (!feed) return;
+      await syncOfflineSiteLogs();
       const dealId = sessionStorage.getItem('apexx_deal_id') || '';
+      const offlinePending = getOfflineSiteLogs();
+      const offlineHtml = offlinePending.length ? `
+        <div class="dash-note" style="margin-top:0; margin-bottom:10px; border-color:#93c5fd; background:#eff6ff; color:#1e3a8a;">
+          <b>${offlinePending.length} site log(s) queued offline</b> — will sync automatically once internet signal returns.
+        </div>` : '';
       try {
         const d = await api(dealId ? `/api/construction/site-updates?dealId=${encodeURIComponent(dealId)}` : '/api/construction/site-updates');
         const list = d.updates || [];
-        feed.innerHTML = list.length ? `
+        feed.innerHTML = offlineHtml + (list.length ? `
           <div class="fee-section-title" style="margin-bottom:8px;">Recent Site Progress Logs</div>
           ${list.map(u => `
             <div style="border:1px solid #e2e8f0; border-radius:8px; padding:11px 13px; background:#f8fafc; margin-bottom:8px;">
@@ -9750,9 +10314,9 @@
               ${(u.geo_lat && u.geo_lng) ? `<div style="font-size:11px; color:#1d4ed8; margin-top:4px;">GPS: ${Number(u.geo_lat).toFixed(5)}, ${Number(u.geo_lng).toFixed(5)}</div>` : ''}
             </div>
           `).join('')}
-        ` : '<div class="dash-note" style="margin-top:0;">No daily site logs recorded yet for this build.</div>';
+        ` : '<div class="dash-note" style="margin-top:0;">No daily site logs recorded yet for this build.</div>');
       } catch (_) {
-        feed.innerHTML = '<div class="dash-note" style="margin-top:0;">Could not load site progress logs right now.</div>';
+        feed.innerHTML = offlineHtml + '<div class="dash-note" style="margin-top:0;">Offline mode — logs submitted now are saved locally and sync automatically.</div>';
       }
     }
 
@@ -9788,13 +10352,20 @@
         if (msg) msg.innerHTML = '<div class="msg-box msg-err">Enter a daily progress summary first.</div>';
         return;
       }
+      const payload = {
+        projectId: dealId,
+        summary,
+        workCompleted,
+        blockers,
+        lat,
+        lng,
+        offlineClientUuid: 'site-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8)
+      };
       btn.disabled = true; btn.textContent = 'Submitting...';
       if (msg) msg.innerHTML = '';
       try {
-        const res = await api('/api/construction/site-update', {
-          method: 'POST',
-          body: { projectId: dealId, summary, workCompleted, blockers, lat, lng }
-        });
+        if (!navigator.onLine) throw new Error('offline');
+        const res = await api('/api/construction/site-update', { method: 'POST', body: payload });
         if (res.status === 'success') {
           if (msg) msg.innerHTML = `<div class="msg-box msg-ok">${esc(res.message || 'Site progress log recorded.')}</div>`;
           ['buildLogSummary', 'buildLogWork', 'buildLogBlockers'].forEach(id => { if ($(id)) $(id).value = ''; });
@@ -9803,7 +10374,12 @@
           if (msg) msg.innerHTML = `<div class="msg-box msg-err">${esc(res.message || 'Failed to record log.')}</div>`;
         }
       } catch (_) {
-        if (msg) msg.innerHTML = '<div class="msg-box msg-err">Site log service is temporarily unreachable.</div>';
+        const queued = getOfflineSiteLogs();
+        queued.push(payload);
+        setOfflineSiteLogs(queued);
+        if (msg) msg.innerHTML = '<div class="msg-box msg-ok">Saved offline on this device — will auto-sync as soon as connection returns.</div>';
+        ['buildLogSummary', 'buildLogWork', 'buildLogBlockers'].forEach(id => { if ($(id)) $(id).value = ''; });
+        loadSiteUpdatesFeed();
       } finally {
         btn.disabled = false; btn.textContent = 'Submit Daily Site Log';
       }
@@ -10187,9 +10763,9 @@
             $('adminEmailLabel').textContent = d.user.email;
             showAdminAuthed();
           } else {
-            $('adminOtpMsg').innerHTML = '<div class="msg-box msg-err">This account does not have administrator privileges.</div>';
+            $('adminOtpMsg').innerHTML = '<div class="msg-box msg-err">This account does not have administrator privilege</div>';
           }
-        } else {
+   else {
           $('adminOtpMsg').innerHTML = `<div class="msg-box msg-err">${esc(d.message || 'Incorrect code.')}</div>`;
         }
       } catch (e) {
@@ -10497,7 +11073,10 @@
           $('adminKvCreated').textContent = c.createdAt ? new Date(c.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) : '—';
           $('adminKvRole').textContent = (c.role || 'buyer').toUpperCase();
           $('adminKvKyc').textContent = 'Tier ' + (c.kycTier || 1);
-          const kycFileLink = c.kycDocR2Key ? ` · <a href="${API_BASE}/api/documents/download?key=${encodeURIComponent(c.kycDocR2Key)}" target="_blank" style="color:#1d4ed8; text-decoration:underline;">View ID</a>` : '';
+          const kycDocUrl = c.kycDocR2Key ? `${API_BASE}/api/documents/download?key=${encodeURIComponent(c.kycDocR2Key)}` : '';
+          const kycFileLink = kycDocUrl
+            ? ` · <button type="button" onclick="window.openChatAttachmentPreview ? window.openChatAttachmentPreview('${esc(kycDocUrl)}', 'KYC_ID_${esc(c.kycDocType || 'Document')}', '', 0) : window.open('${esc(kycDocUrl)}', '_blank')" style="background:none; border:none; padding:0; color:#1d4ed8; font-weight:700; text-decoration:underline; cursor:pointer; font-size:12px;">Inspect Uploaded ID</button>`
+            : '';
           if ($('adminKvKycDetail')) {
             $('adminKvKycDetail').innerHTML = `${esc((c.kycStatus || 'unverified').toUpperCase())}${c.kycDocType ? ` (${esc(c.kycDocType)}: ${esc(c.kycIdRef)})` : ''}${kycFileLink}`;
           }
@@ -10517,9 +11096,22 @@
             ? interests.map(i => `<span class="admin-tag-pill">${esc(i)}</span>`).join('')
             : '<span style="color:rgba(10,25,47,.4); font-size:12px;">No specific interest tags recorded.</span>';
 
-          // Tab 2: Escrow & Deals
+          // Tab 2: Escrow & Deals + Client Daily Site Engineer Logs
           const escrows = res.escrows || [];
-          if ($('adminDealMilestonesBox')) $('adminDealMilestonesBox').innerHTML = '';
+          const siteLogs = res.siteUpdates || [];
+          if ($('adminDealMilestonesBox')) {
+            $('adminDealMilestonesBox').innerHTML = siteLogs.length ? `
+              <div style="margin-top:12px; padding:12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px;">
+                <div style="font-size:12px; font-weight:800; color:#081830; margin-bottom:8px;">Client Daily Site Engineer Progress Logs (${siteLogs.length})</div>
+                ${siteLogs.slice(0, 8).map(u => `
+                  <div style="padding:8px 0; border-bottom:1px solid #e2e8f0; font-size:12px;">
+                    <div style="display:flex; justify-content:space-between; gap:8px;"><b>${esc(u.summary)}</b><span style="color:#64748b; font-size:11px;">${esc((u.created_at || '').slice(0, 16))}</span></div>
+                    ${u.work_completed ? `<div style="color:#334155; margin-top:2px;">Work: ${esc(u.work_completed)}</div>` : ''}
+                    ${u.blockers ? `<div style="color:#991b1b; margin-top:2px;">Blockers: ${esc(u.blockers)}</div>` : ''}
+                  </div>
+                `).join('')}
+              </div>` : '';
+          }
           if (escrows.length) {
             $('adminEscrowsContainer').innerHTML = `
           <div class="admin-table-wrap">
@@ -10854,23 +11446,44 @@
     });
   </script>
   <!-- IN-CHAT UNIVERSAL IMAGE, PDF & DOCUMENT VIEWER MODAL -->
-  <div class="chat-preview-modal" id="chatPreviewModal" role="dialog" aria-modal="true" aria-labelledby="chatPreviewTitle">
+  <div class="chat-preview-modal" id="chatPreviewModal" role="dialog" aria-modal="true"
+    aria-labelledby="chatPreviewTitle">
     <div class="chat-preview-dialog">
       <div class="chat-preview-head">
         <div class="chat-preview-title" id="chatPreviewTitle">Attachment Preview</div>
         <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
-          <button type="button" class="btn-sm ghost" id="chatPreviewDownloadBtn" style="height:32px; padding:0 12px; font-size:12px;">Download</button>
-          <button type="button" class="btn-sm" id="chatPreviewCloseBtn" style="height:32px; padding:0 12px; font-size:12px;">Close</button>
+          <button type="button" class="btn-sm ghost" id="chatPreviewDownloadBtn"
+            style="height:32px; padding:0 12px; font-size:12px;">Download</button>
+          <button type="button" class="btn-sm" id="chatPreviewCloseBtn"
+            style="height:32px; padding:0 12px; font-size:12px;">Close</button>
         </div>
       </div>
       <div class="chat-preview-body" id="chatPreviewBody"></div>
     </div>
   </div>
 
-  <script src="/js/deed-scanner.js?v=20261130"></script>
-  <script src="/js/fee-calculator.js?v=20261130"></script>
-  <script src="/js/admin-data-tools.js?v=20261130"></script>
-  <script src="/js/pwa-notifications.js?v=20261211"></script>
+  <!-- TIMED SMART PWA INSTALL PROMPT BANNER -->
+  <div class="pwa-install-banner" id="pwaInstallBanner" role="dialog" aria-labelledby="pwaInstallTitle">
+    <div class="pwa-install-top">
+      <img src="/icon-192.png" alt="APEXXCRESTWAY App" class="pwa-install-icon">
+      <div class="pwa-install-copy">
+        <div class="pwa-install-title" id="pwaInstallTitle">Install APEXXCRESTWAY App</div>
+        <div class="pwa-install-desc">Add our web app to your home screen for faster access to Abuja title checks,
+          escrow planning, and instant desk alerts.</div>
+      </div>
+      <button type="button" class="pwa-install-x" id="pwaBannerCloseBtn" aria-label="Dismiss install prompt">×</button>
+    </div>
+    <div class="pwa-install-manual" id="pwaBannerManualSteps"></div>
+    <div class="pwa-install-actions">
+      <button type="button" class="pwa-install-btn-cancel" id="pwaBannerLaterBtn">Not now</button>
+      <button type="button" class="pwa-install-btn-primary" id="pwaBannerInstallBtn">Install App</button>
+    </div>
+  </div>
+
+  <script src="/js/deed-scanner.js?v=20261212c"></script>
+  <script src="/js/fee-calculator.js?v=20261212"></script>
+  <script src="/js/admin-data-tools.js?v=20261212d"></script>
+  <script src="/js/pwa-notifications.js?v=20261212b"></script>
 </body>
 
 </html>
