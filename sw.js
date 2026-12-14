@@ -1,5 +1,5 @@
 /* APEXXCRESTWAY Progressive Web App & Background Web Push Service Worker */
-const SW_VERSION = 'apexx-pwa-v1';
+const SW_VERSION = 'apexx-pwa-v2';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
@@ -14,7 +14,10 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
   event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request))
+    fetch(event.request).catch(async () => {
+      const cached = await caches.match(event.request);
+      return cached || new Response('Offline', { status: 503, statusText: 'Service Unavailable' });
+    })
   );
 });
 
