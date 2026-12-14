@@ -7844,6 +7844,7 @@
             </p>
             <form id="adminPasswordBox" onsubmit="return false;"
               style="display:none; margin-top:12px; padding-top:12px; border-top:1px dashed var(--line);">
+              <input type="text" name="username" autocomplete="username" value="apexxbashir@gmail.com" style="display:none;" aria-hidden="true" tabindex="-1">
               <div class="field"><label>Password or Staging Code</label><input type="password" id="adminPasswordInput"
                   autocomplete="current-password" placeholder="Password or 123456"></div>
               <button type="button" class="submit" id="adminPasswordSubmitBtn" style="background:#081830;">Log in</button>
@@ -10763,9 +10764,9 @@
             $('adminEmailLabel').textContent = d.user.email;
             showAdminAuthed();
           } else {
-            $('adminOtpMsg').innerHTML = '<div class="msg-box msg-err">This account does not have administrator privilege</div>';
+            $('adminOtpMsg').innerHTML = '<div class="msg-box msg-err">This account does not have administrator privileges.</div>';
           }
-   else {
+        } else {
           $('adminOtpMsg').innerHTML = `<div class="msg-box msg-err">${esc(d.message || 'Incorrect code.')}</div>`;
         }
       } catch (e) {
