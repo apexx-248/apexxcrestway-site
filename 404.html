@@ -9117,10 +9117,30 @@
         interest: F.interestArea.value, message: F.message.value.trim(), source: location.href,
         company: ($('hpWebsiteUrl') && $('hpWebsiteUrl').value) || ''
       };
+      let dupRedirectTimer = null;
+      function redirectToLoginWithEmail(emailStr) {
+        if (dupRedirectTimer) { clearTimeout(dupRedirectTimer); dupRedirectTimer = null; }
+        openLoginModal();
+        showGmailStep();
+        if ($('loginGmail')) $('loginGmail').value = emailStr;
+        if ($('loginMsg')) {
+          $('loginMsg').innerHTML = '<div class="msg-box msg-ok">You already have an account. Please log in.</div>';
+        }
+        if ($('sendCodeBtn')) $('sendCodeBtn').focus();
+      }
+
       try {
         const d = await api('/api/register', { method: 'POST', body: payload });
-        if (d.status === 'success' || d.status === 'duplicate') {
-          formMsg.innerHTML = `<div class="msg-box msg-ok">${d.status === 'duplicate' ? 'You already have an account — sending you a login code.' : 'Account created. Sending your login code…'}</div>`;
+        if (d.status === 'duplicate') {
+          formMsg.innerHTML = `
+            <div class="msg-box msg-err" style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <span><b>You already have an account.</b> Please log in.</span>
+              <button type="button" id="dupGoLoginBtn" class="btn-sm" style="height:32px; padding:0 12px; font-size:12px; background:#081830; color:#fff; border:none;">Log In →</button>
+            </div>`;
+          $('dupGoLoginBtn')?.addEventListener('click', () => redirectToLoginWithEmail(payload.gmail));
+          dupRedirectTimer = setTimeout(() => redirectToLoginWithEmail(payload.gmail), 1600);
+        } else if (d.status === 'success') {
+          formMsg.innerHTML = '<div class="msg-box msg-ok">Account created. Sending your login code…</div>';
           form.reset();
           await api('/api/otp/request', { method: 'POST', body: { gmail: payload.gmail } });
           openLoginModal(); showOtpStep(payload.gmail);
