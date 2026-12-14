@@ -23,16 +23,22 @@
   }[c]));
 
   /* ---------- 1. Web Audio System Notification Chime ---------- */
+  let audioUnlocked = false;
   function unlockAudio() {
+    if (audioUnlocked) return;
     try {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
       if (!audioCtx) audioCtx = new Ctx();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().then(() => { audioUnlocked = true; }).catch(() => { });
+      } else {
+        audioUnlocked = true;
+      }
     } catch (_) { }
   }
-  window.addEventListener('pointerdown', unlockAudio, { once: false, passive: true });
-  window.addEventListener('keydown', unlockAudio, { once: false, passive: true });
+  window.addEventListener('click', unlockAudio, { once: true, passive: true });
+  window.addEventListener('keydown', unlockAudio, { once: true, passive: true });
 
   function isSoundMuted() {
     return localStorage.getItem('apexx_sound_muted') === '1';
@@ -40,11 +46,15 @@
 
   function playApexxNotificationSound(force = false) {
     if (!force && isSoundMuted()) return;
+    if (!force && !audioUnlocked) return;
     try {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
       if (!audioCtx) audioCtx = new Ctx();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (audioCtx.state === 'suspended') {
+        if (!force) return;
+        audioCtx.resume().catch(() => { });
+      }
 
       const now = audioCtx.currentTime;
       const playTone = (freq, startOffset, duration, peakGain) => {
