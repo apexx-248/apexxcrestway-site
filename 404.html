@@ -11446,9 +11446,10 @@
                     </div>` : ''}
                     ${flags.length ? `<div style="margin-top:8px; font-size:11.5px; color:#991b1b; background:#fef2f2; border:1px solid #fecaca; border-radius:6px; padding:7px 10px;"><b>Flags Detected:</b> ${flags.map(f => esc(f)).join(' · ')}</div>` : ''}
                     ${d.review_notes ? `<div style="margin-top:7px; font-size:11.5px; color:#065f46;"><b>Compliance Desk Note:</b> ${esc(d.review_notes)}</div>` : ''}
-                    <div style="margin-top:10px; padding-top:8px; border-top:1px solid #f1f5f9; display:flex; gap:6px; flex-wrap:wrap;">
-                      <button type="button" onclick="window.updateDocVerdict(${d.id}, 'clear', '${esc(clientMail)}')" class="admin-top-btn" style="padding:4px 10px; font-size:11px; background:#065f46; color:#fff; border-color:#065f46;">Approve (Clear)</button>
-                      <button type="button" onclick="window.updateDocVerdict(${d.id}, 'high_risk', '${esc(clientMail)}')" class="admin-top-btn" style="padding:4px 10px; font-size:11px; border-color:#dc2626; color:#dc2626;">Flag High Risk</button>
+                    <div style="margin-top:10px; padding-top:8px; border-top:1px solid #f1f5f9; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                      <button type="button" onclick="window.updateDocVerdict(${d.id}, 'clear', '${esc(clientMail)}', this)" class="admin-top-btn" style="padding:4px 10px; font-size:11px; background:#065f46; color:#fff; border-color:#065f46;">Approve (Clear)</button>
+                      <button type="button" onclick="window.updateDocVerdict(${d.id}, 'high_risk', '${esc(clientMail)}', this)" class="admin-top-btn" style="padding:4px 10px; font-size:11px; border-color:#dc2626; color:#dc2626;">Flag High Risk</button>
+                      <span class="deed-verdict-msg" style="font-size:11.5px; font-weight:700; margin-left:4px;"></span>
                     </div>
                   </div>`;
             }).join('')}
@@ -11583,19 +11584,49 @@
       }
     };
 
-    window.updateDocVerdict = async (docId, verdict, clientEmail) => {
+    window.updateDocVerdict = async (docId, verdict, clientEmail, btnEl) => {
+      const card = btnEl ? btnEl.closest('div[style*="border-radius:10px"]') : null;
+      const msgEl = card ? card.querySelector('.deed-verdict-msg') : null;
+      const origText = btnEl ? btnEl.textContent : '';
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'Saving...'; }
+      if (msgEl) { msgEl.style.color = '#1e3a8a'; msgEl.textContent = 'Updating verdict...'; }
       try {
         const res = await api(`/api/admin/documents/${docId}/verdict`, {
           method: 'POST',
           body: { verdict }
         });
-        if (res.status === 'success') {
-          if (clientEmail && typeof loadAdminClientDetails === 'function') {
-            loadAdminClientDetails(clientEmail);
+        if (res && res.status === 'success') {
+          if (card) {
+            const badge = card.querySelector('.verdict');
+            if (badge) {
+              badge.className = `verdict ${verdict === 'clear' ? 'ok' : verdict === 'high_risk' ? 'bad' : 'warn'}`;
+              badge.textContent = verdict === 'high_risk' ? 'HIGH RISK' : verdict.toUpperCase();
+            }
           }
+          if (msgEl) {
+            msgEl.style.color = verdict === 'clear' ? '#065f46' : '#dc2626';
+            msgEl.textContent = verdict === 'clear'
+              ? 'Approved (CLEAR) — client notified'
+              : 'Flagged HIGH RISK — client notified';
+          }
+          const targetEmail = clientEmail || activeGmail;
+          if (targetEmail) {
+            const currentName = $('adminDetailName')?.textContent || targetEmail;
+            setTimeout(() => {
+              openAdminThread(targetEmail, currentName).then(() => {
+                const projBtn = document.querySelector('.admin-tab-btn[data-admin-tab="projects"]');
+                if (projBtn) projBtn.click();
+              });
+            }, 600);
+          }
+        } else {
+          if (msgEl) { msgEl.style.color = '#dc2626'; msgEl.textContent = res?.message || 'Could not update verdict.'; }
         }
       } catch (err) {
         console.error('Failed to update verdict:', err);
+        if (msgEl) { msgEl.style.color = '#dc2626'; msgEl.textContent = 'Network error updating verdict.'; }
+      } finally {
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = origText; }
       }
     };
 
