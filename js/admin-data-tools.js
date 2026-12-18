@@ -879,7 +879,7 @@
           btn.disabled = true;
           btn.textContent = '...';
           try {
-            await adminApi('/api/admin/kyc-tier', {
+            await adminApi('/api/admin/users/kyc-tier', {
               method: 'POST',
               body: { email, kycTier, kycStatus, kycNotes }
             });
