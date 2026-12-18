@@ -9413,11 +9413,25 @@
     }
     $('saveInterestsBtn').addEventListener('click', async () => {
       const u = session.get(); if (!u) return;
-      u.interests = [...selectedInterests]; session.set(u);
-      try { await api('/api/interests', { method: 'POST', body: { gmail: u.gmail, interests: selectedInterests } }); } catch (e) { }
-      $('interestSaveMsg').textContent = 'Saved';
-      setTimeout(() => $('interestSaveMsg').textContent = '', 2000);
-      renderProfile();
+      const btn = $('saveInterestsBtn');
+      const msgEl = $('interestSaveMsg');
+      btn.disabled = true; btn.textContent = 'Saving…';
+      if (msgEl) msgEl.textContent = '';
+      try {
+        const res = await api('/api/interests', { method: 'POST', body: { gmail: u.gmail, interests: selectedInterests } });
+        u.interests = [...selectedInterests]; session.set(u);
+        if (msgEl) {
+          msgEl.textContent = (res && res.emailed)
+            ? 'Saved — email confirmation sent to you and our admin desk.'
+            : 'Saved';
+          setTimeout(() => { if (msgEl) msgEl.textContent = ''; }, 4500);
+        }
+        renderProfile();
+      } catch (e) {
+        if (msgEl) msgEl.textContent = 'Could not save right now.';
+      } finally {
+        btn.disabled = false; btn.textContent = 'Save interests';
+      }
     });
 
     function renderProfile() {
