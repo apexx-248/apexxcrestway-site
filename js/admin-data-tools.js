@@ -595,21 +595,21 @@
       wrap.innerHTML = rows.length ? `
         <div style="display:flex; flex-direction:column; gap:12px;">
           ${rows.map((s) => {
-            const ef = s.extractedFields || {};
-            const vCls = s.verdict === 'clear' ? 'v-clear' : s.verdict === 'high_risk' ? 'v-risk' : 'v-review';
-            const fileUrl = s.r2Key ? `${API_ORIGIN}/api/documents/download?key=${encodeURIComponent(s.r2Key)}` : '';
-            const details = [
-              ef.grantor && ['Grantor', ef.grantor],
-              ef.grantee && ['Grantee', ef.grantee],
-              (s.regNumber || ef.regNumber) && ['Reg Number', s.regNumber || ef.regNumber],
-              ef.surveyPlanNumber && ['Survey Plan', ef.surveyPlanNumber],
-              ef.surveyorName && ['Surveyor', ef.surveyorName],
-              typeof ef.hasGovernorConsent === 'boolean' && ['Governor\'s Consent', ef.hasGovernorConsent ? 'Detected' : 'Not detected'],
-              typeof ef.hasSurconSeal === 'boolean' && ['SURCON Seal', ef.hasSurconSeal ? 'Detected' : 'Not detected'],
-              typeof ef.hasBeaconNumbers === 'boolean' && ['Beacon Numbers', ef.hasBeaconNumbers ? 'Detected' : 'Not detected']
-            ].filter(Boolean);
-            const flagsList = Array.isArray(s.flags) ? s.flags : [];
-            return `
+        const ef = s.extractedFields || {};
+        const vCls = s.verdict === 'clear' ? 'v-clear' : s.verdict === 'high_risk' ? 'v-risk' : 'v-review';
+        const fileUrl = s.r2Key ? `${API_ORIGIN}/api/documents/download?key=${encodeURIComponent(s.r2Key)}` : '';
+        const details = [
+          ef.grantor && ['Grantor', ef.grantor],
+          ef.grantee && ['Grantee', ef.grantee],
+          (s.regNumber || ef.regNumber) && ['Reg Number', s.regNumber || ef.regNumber],
+          ef.surveyPlanNumber && ['Survey Plan', ef.surveyPlanNumber],
+          ef.surveyorName && ['Surveyor', ef.surveyorName],
+          typeof ef.hasGovernorConsent === 'boolean' && ['Governor\'s Consent', ef.hasGovernorConsent ? 'Detected' : 'Not detected'],
+          typeof ef.hasSurconSeal === 'boolean' && ['SURCON Seal', ef.hasSurconSeal ? 'Detected' : 'Not detected'],
+          typeof ef.hasBeaconNumbers === 'boolean' && ['Beacon Numbers', ef.hasBeaconNumbers ? 'Detected' : 'Not detected']
+        ].filter(Boolean);
+        const flagsList = Array.isArray(s.flags) ? s.flags : [];
+        return `
               <div data-scan-id="${s.id}" style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:13px 15px;">
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
                   <div>
@@ -620,7 +620,7 @@
                     </div>
                   </div>
                   <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                    <span class="verdict ${vCls}" style="font-size:10px; padding:3px 9px;">${escHtml((s.verdict || 'review').toUpperCase())} · ${s.riskScore ?? 0}/100</span>
+                    <span class="verdict ${vCls}" style="font-size:10px; padding:3px 9px;">${escHtml((s.verdict || 'review').toUpperCase())}</span>
                     ${fileUrl ? `<button type="button" class="adm-deed-preview admin-top-btn" data-url="${escHtml(fileUrl)}" data-name="${escHtml(s.fileName || 'Document')}" data-type="${escHtml(ef.mimeType || '')}" style="padding:4px 9px; font-size:11px; border-color:#1d4ed8; color:#1d4ed8;">Inspect Document</button>` : ''}
                     ${fileUrl ? `<a href="${escHtml(fileUrl)}" target="_blank" class="admin-top-btn" style="padding:4px 9px; font-size:11px; text-decoration:none; color:#334155;">Download</a>` : ''}
                   </div>
@@ -641,7 +641,7 @@
                   ${s.reviewedBy ? `<span style="font-size:10.5px; color:#065f46;">Reviewed by ${escHtml(s.reviewedBy)}</span>` : ''}
                 </div>
               </div>`;
-          }).join('')}
+      }).join('')}
         </div>
       ` : '<div class="admin-empty-state">No title documents scanned yet.</div>';
 
@@ -880,7 +880,7 @@
           btn.disabled = true;
           btn.textContent = '...';
           try {
-            await adminApi('/api/admin/users/kyc-tier', {
+            await adminApi('/api/admin/kyc-tier', {
               method: 'POST',
               body: { email, kycTier, kycStatus, kycNotes }
             });
