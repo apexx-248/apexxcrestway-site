@@ -593,51 +593,74 @@
       const res = await adminApi('/api/admin/deed-scans');
       const rows = res.scans || [];
       wrap.innerHTML = rows.length ? `
-        <table class="admin-table">
-          <thead>
-            <tr>
-              <th>Client &amp; Document</th>
-              <th>Reg No. &amp; Score</th>
-              <th>Verdict &amp; Compliance Desk Note</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rows.map((s) => `
-              <tr data-scan-id="${s.id}">
-                <td>
-                  <div style="font-weight:700;">${escHtml(s.fileName || s.docType)}</div>
-                  <div style="font-size:11px; color:#64748b;">${escHtml(s.userEmail)} · ${escHtml(s.docType)} · ${escHtml((s.createdAt || '').slice(0, 10))}</div>
-                  ${s.r2Key ? `<a href="${API_ORIGIN}/api/documents/download?key=${encodeURIComponent(s.r2Key)}" target="_blank" style="font-size:11px; color:#1d4ed8; font-weight:600; text-decoration:underline;">Open Uploaded File</a>` : ''}
-                </td>
-                <td>
-                  <div style="font-family:var(--mono); font-size:11.5px;">${escHtml(s.regNumber || '—')}</div>
-                  <div style="font-size:11px; color:#475569; margin-top:3px;">Risk: <b>${s.riskScore ?? 0}/100</b></div>
-                </td>
-                <td>
-                  <select class="adm-deed-verdict" style="min-width:125px; margin-bottom:4px;">
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          ${rows.map((s) => {
+            const ef = s.extractedFields || {};
+            const vCls = s.verdict === 'clear' ? 'v-clear' : s.verdict === 'high_risk' ? 'v-risk' : 'v-review';
+            const fileUrl = s.r2Key ? `${API_ORIGIN}/api/documents/download?key=${encodeURIComponent(s.r2Key)}` : '';
+            const details = [
+              ef.grantor && ['Grantor', ef.grantor],
+              ef.grantee && ['Grantee', ef.grantee],
+              (s.regNumber || ef.regNumber) && ['Reg Number', s.regNumber || ef.regNumber],
+              ef.surveyPlanNumber && ['Survey Plan', ef.surveyPlanNumber],
+              ef.surveyorName && ['Surveyor', ef.surveyorName],
+              typeof ef.hasGovernorConsent === 'boolean' && ['Governor\'s Consent', ef.hasGovernorConsent ? 'Detected' : 'Not detected'],
+              typeof ef.hasSurconSeal === 'boolean' && ['SURCON Seal', ef.hasSurconSeal ? 'Detected' : 'Not detected'],
+              typeof ef.hasBeaconNumbers === 'boolean' && ['Beacon Numbers', ef.hasBeaconNumbers ? 'Detected' : 'Not detected']
+            ].filter(Boolean);
+            const flagsList = Array.isArray(s.flags) ? s.flags : [];
+            return `
+              <div data-scan-id="${s.id}" style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:13px 15px;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
+                  <div>
+                    <div style="font-size:13.5px; font-weight:800; color:#081830;">${escHtml(s.fileName || s.docType)}</div>
+                    <div style="font-size:11.5px; color:#64748b; margin-top:2px;">
+                      <b>${escHtml(s.userEmail)}</b> · ${escHtml((s.docType || '').replace(/_/g, ' '))} · ${escHtml((s.createdAt || '').slice(0, 16))}
+                      ${ef.aiEngine ? ` · <span style="color:#1d4ed8; font-weight:700;">${escHtml(ef.aiEngine)}</span>` : ''}
+                    </div>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <span class="verdict ${vCls}" style="font-size:10px; padding:3px 9px;">${escHtml((s.verdict || 'review').toUpperCase())} · ${s.riskScore ?? 0}/100</span>
+                    ${fileUrl ? `<button type="button" class="adm-deed-preview admin-top-btn" data-url="${escHtml(fileUrl)}" data-name="${escHtml(s.fileName || 'Document')}" data-type="${escHtml(ef.mimeType || '')}" style="padding:4px 9px; font-size:11px; border-color:#1d4ed8; color:#1d4ed8;">Inspect Document</button>` : ''}
+                    ${fileUrl ? `<a href="${escHtml(fileUrl)}" target="_blank" class="admin-top-btn" style="padding:4px 9px; font-size:11px; text-decoration:none; color:#334155;">Download</a>` : ''}
+                  </div>
+                </div>
+                ${ef.summary ? `<div style="margin-top:9px; padding:8px 10px; background:#f8fafc; border-left:3px solid #1d4ed8; border-radius:4px; font-size:12px; color:#1e293b; line-height:1.45;"><b>AI Forensic Summary:</b> ${escHtml(ef.summary)}</div>` : ''}
+                ${details.length ? `<div style="margin-top:9px; display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:6px 12px; font-size:11.5px; background:#f8fafc; padding:8px 10px; border-radius:6px; border:1px solid #e2e8f0;">
+                  ${details.map(([k, v]) => `<div><span style="color:#64748b;">${escHtml(k)}:</span> <b style="color:#081830;">${escHtml(v)}</b></div>`).join('')}
+                </div>` : ''}
+                ${flagsList.length ? `<div style="margin-top:8px; font-size:11.5px; color:#991b1b; background:#fef2f2; border:1px solid #fecaca; border-radius:6px; padding:7px 10px;"><b>Flags Detected:</b> ${flagsList.map(f => escHtml(f)).join(' · ')}</div>` : ''}
+                <div style="margin-top:10px; padding-top:10px; border-top:1px solid #f1f5f9; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <select class="adm-deed-verdict" style="width:auto; min-width:140px;">
                     <option value="clear" ${s.verdict === 'clear' ? 'selected' : ''}>CLEAR (Verified)</option>
                     <option value="review" ${s.verdict === 'review' ? 'selected' : ''}>REVIEW (Manual Check)</option>
                     <option value="high_risk" ${s.verdict === 'high_risk' ? 'selected' : ''}>HIGH RISK (Flagged)</option>
                   </select>
-                  <input type="text" class="adm-deed-note" value="${escHtml(s.reviewNotes || '')}" placeholder="Desk verification note..." style="min-width:190px;">
-                  ${s.reviewedBy ? `<div style="font-size:10.5px; color:#065f46; margin-top:3px;">Reviewed by ${escHtml(s.reviewedBy)}</div>` : ''}
-                </td>
-                <td>
-                  <button type="button" class="adm-deed-save admin-top-btn" style="padding:4px 10px; font-size:11px; border-color:#1d4ed8; color:#1d4ed8;">Save &amp; Notify</button>
-                </td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
+                  <input type="text" class="adm-deed-note" value="${escHtml(s.reviewNotes || '')}" placeholder="Compliance desk note for client..." style="flex:1; min-width:190px;">
+                  <button type="button" class="adm-deed-save admin-top-btn" style="padding:5px 12px; font-size:11.5px; background:#081830; color:#fff; border-color:#081830;">Save &amp; Notify</button>
+                  ${s.reviewedBy ? `<span style="font-size:10.5px; color:#065f46;">Reviewed by ${escHtml(s.reviewedBy)}</span>` : ''}
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
       ` : '<div class="admin-empty-state">No title documents scanned yet.</div>';
+
+      wrap.querySelectorAll('.adm-deed-preview').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (typeof window.openChatAttachmentPreview === 'function') {
+            window.openChatAttachmentPreview(btn.dataset.url, btn.dataset.name, btn.dataset.type || '', 0);
+          } else {
+            window.open(btn.dataset.url, '_blank');
+          }
+        });
+      });
 
       wrap.querySelectorAll('.adm-deed-save').forEach((btn) => {
         btn.addEventListener('click', async () => {
-          const tr = btn.closest('tr');
-          const id = tr.dataset.scanId;
-          const verdict = tr.querySelector('.adm-deed-verdict')?.value || 'review';
-          const reviewNotes = tr.querySelector('.adm-deed-note')?.value.trim() || '';
+          const card = btn.closest('[data-scan-id]');
+          const id = card.dataset.scanId;
+          const verdict = card.querySelector('.adm-deed-verdict')?.value || 'review';
+          const reviewNotes = card.querySelector('.adm-deed-note')?.value.trim() || '';
           btn.disabled = true;
           btn.textContent = '...';
           try {
@@ -803,11 +826,11 @@
           </thead>
           <tbody>
             ${rows.map((u) => {
-              const st = (u.kyc_status || 'unverified').toLowerCase();
-              const stCls = st === 'verified' ? 'v-clear' : st === 'rejected' ? 'v-risk' : 'v-review';
-              const docUrl = u.kyc_doc_r2_key ? `${API_ORIGIN}/api/documents/download?key=${encodeURIComponent(u.kyc_doc_r2_key)}` : '';
-              const docName = u.kyc_doc_r2_key ? u.kyc_doc_r2_key.split('/').pop() : 'ID_Document';
-              return `
+        const st = (u.kyc_status || 'unverified').toLowerCase();
+        const stCls = st === 'verified' ? 'v-clear' : st === 'rejected' ? 'v-risk' : 'v-review';
+        const docUrl = u.kyc_doc_r2_key ? `${API_ORIGIN}/api/documents/download?key=${encodeURIComponent(u.kyc_doc_r2_key)}` : '';
+        const docName = u.kyc_doc_r2_key ? u.kyc_doc_r2_key.split('/').pop() : 'ID_Document';
+        return `
                 <tr data-kyc-email="${escHtml(u.email)}">
                   <td>
                     <div style="font-weight:700;">${escHtml(u.name || u.email)}</div>
@@ -836,7 +859,7 @@
                     </div>
                   </td>
                 </tr>`;
-            }).join('')}
+      }).join('')}
           </tbody>
         </table>
       ` : '<div class="admin-empty-state">No KYC documents submitted yet. When a user uploads their NIN or Passport, it will appear here for your manual approval.</div>';
