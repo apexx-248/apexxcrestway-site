@@ -6614,7 +6614,8 @@
             </div>
             <div class="field"><label>Message (optional)</label><textarea id="message" rows="3"
                 placeholder="Tell us about your land or construction needs, budget, timeline…"></textarea></div>
-            <input class="hp" type="text" id="hpWebsiteUrl" name="hp_website_url_x9" tabindex="-1" autocomplete="new-password" aria-hidden="true">
+            <input class="hp" type="text" id="hpWebsiteUrl" name="hp_website_url_x9" tabindex="-1"
+              autocomplete="new-password" aria-hidden="true">
             <div id="formMsg"></div>
             <button type="submit" class="submit" id="submitBtn">Create account</button>
             <p class="fine">By joining you agree to KYC verification on your first deal. Unsubscribe anytime.</p>
@@ -6861,7 +6862,9 @@
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div>
                 <h3 style="margin:0;">Identity &amp; KYC Verification (2-Level)</h3>
-                <p style="margin-top:4px;"><b>Level 1 (Email OTP):</b> Complete. <b>Level 2 (National ID):</b> Upload your NIN, International Passport, Driver's License, Voter's Card, or CAC document for automated or manual compliance desk verification.</p>
+                <p style="margin-top:4px;"><b>Level 1 (Email OTP):</b> Complete. <b>Level 2 (National ID):</b> Upload
+                  your NIN, International Passport, Driver's License, Voter's Card, or CAC document for automated or
+                  manual compliance desk verification.</p>
               </div>
               <span class="verdict v-review" id="userKycBadge">Level 1 · Email OTP Verified</span>
             </div>
@@ -7843,10 +7846,12 @@
             </p>
             <form id="adminPasswordBox" onsubmit="return false;"
               style="display:none; margin-top:12px; padding-top:12px; border-top:1px dashed var(--line);">
-              <input type="text" name="username" autocomplete="username" value="apexxbashir@gmail.com" style="display:none;" aria-hidden="true" tabindex="-1">
+              <input type="text" name="username" autocomplete="username" value="apexxbashir@gmail.com"
+                style="display:none;" aria-hidden="true" tabindex="-1">
               <div class="field"><label>Password or Staging Code</label><input type="password" id="adminPasswordInput"
                   autocomplete="current-password" placeholder="Password or 123456"></div>
-              <button type="button" class="submit" id="adminPasswordSubmitBtn" style="background:#081830;">Log in</button>
+              <button type="button" class="submit" id="adminPasswordSubmitBtn" style="background:#081830;">Log
+                in</button>
             </form>
             <p class="fine" style="margin-top:16px;"><a href="#" data-nav="home"
                 style="color:rgba(8,24,48,.5); font-weight:600;">← Back to site</a></p>
@@ -8473,7 +8478,8 @@
                 </div>
                 <p style="font-size:12.5px; color:#475569; margin:0 0 12px;">Inspect each user's uploaded NIN,
                   International Passport, Driver's License, or CAC document before clicking <b>Verify User</b> or
-                  <b>Reject</b>.</p>
+                  <b>Reject</b>.
+                </p>
                 <div id="adminKycQueueWrap" class="admin-table-wrap"></div>
               </div>
             </div>
@@ -9598,18 +9604,18 @@
 
         box.innerHTML = `<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:14px;">
           ${list.map(l => {
-            const price = (Number(l.price_kobo || 0) / 100) || Number(l.price_ngn || 0);
-            const loc = [l.location_address || l.location, l.lga, l.state].filter(Boolean).join(', ');
-            const safeTitle = esc(l.title).replace(/'/g, "\\'");
-            let firstImgKey = '';
-            try {
-              const imgs = typeof l.images === 'string' ? JSON.parse(l.images || '[]') : (Array.isArray(l.images) ? l.images : []);
-              if (imgs.length) firstImgKey = imgs[0];
-            } catch (_) {}
-            const photoHtml = firstImgKey
-              ? `<img src="${API_BASE}/api/documents/download?key=${encodeURIComponent(firstImgKey)}" alt="${esc(l.title)}" style="width:100%; height:148px; object-fit:cover; border-radius:6px; margin-bottom:8px; border:1px solid #e2e8f0;" loading="lazy">`
-              : '';
-            return `<div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:14px 15px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+          const price = (Number(l.price_kobo || 0) / 100) || Number(l.price_ngn || 0);
+          const loc = [l.location_address || l.location, l.lga, l.state].filter(Boolean).join(', ');
+          const safeTitle = esc(l.title).replace(/'/g, "\\'");
+          let firstImgKey = '';
+          try {
+            const imgs = typeof l.images === 'string' ? JSON.parse(l.images || '[]') : (Array.isArray(l.images) ? l.images : []);
+            if (imgs.length) firstImgKey = imgs[0];
+          } catch (_) { }
+          const photoHtml = firstImgKey
+            ? `<img src="${API_BASE}/api/documents/download?key=${encodeURIComponent(firstImgKey)}" alt="${esc(l.title)}" style="width:100%; height:148px; object-fit:cover; border-radius:6px; margin-bottom:8px; border:1px solid #e2e8f0;" loading="lazy">`
+            : '';
+          return `<div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:14px 15px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
               <div>
                 ${photoHtml}
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
@@ -9630,7 +9636,7 @@
                 ${(l.lat && l.lng) ? `<button type="button" class="btn-sm ghost" style="padding:6px 10px; height:auto; font-size:11.5px;" onclick="window.inspectListingOnGis(${Number(l.lat)}, ${Number(l.lng)})">GIS Map</button>` : ''}
               </div>
             </div>`;
-          }).join('')}
+        }).join('')}
         </div>`;
       } catch (e) {
         box.innerHTML = '<div class="msg-box msg-err">Marketplace is temporarily unavailable.</div>';
@@ -10196,7 +10202,7 @@
           <div class="noprint" style="margin-top:20px;"><button onclick="window.print()" style="padding:9px 18px;background:#081830;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:700;">Print / Save as PDF</button></div>
         </body></html>`);
         w.document.close();
-      } catch (_) {}
+      } catch (_) { }
     };
 
     window.selectUserEscrowDeal = async (dealId, dealCode) => {
@@ -10214,13 +10220,13 @@
             <button type="button" class="btn-sm ghost" style="padding:4px 11px; height:auto; font-size:11.5px; border-color:#1d4ed8; color:#1d4ed8;" onclick="window.printEscrowAgreement('${esc(dealCode || '#' + dealId)}', '${encodedMs}')">Print / Save Escrow Agreement (PDF)</button>
           </div>
           ${ms.map((m, i) => {
-            const st = (m.status || 'PENDING').toUpperCase();
-            const cls = st === 'VERIFIED' || st === 'RELEASED' ? 'v-clear' : st === 'DISPUTED' ? 'v-risk' : 'v-review';
-            return `<div class="kv-row">
+          const st = (m.status || 'PENDING').toUpperCase();
+          const cls = st === 'VERIFIED' || st === 'RELEASED' ? 'v-clear' : st === 'DISPUTED' ? 'v-risk' : 'v-review';
+          return `<div class="kv-row">
               <span class="k">${i + 1}. ${esc(m.label)} (${m.pct}%) · ${ngn((m.amount_kobo || 0) / 100)}</span>
               <span><span class="verdict ${cls}" style="font-size:10px; padding:2px 8px;">${esc(st)}</span></span>
             </div>`;
-          }).join('')}` : '<div class="dash-note" style="margin-top:0;">No milestones recorded for this deal.</div>';
+        }).join('')}` : '<div class="dash-note" style="margin-top:0;">No milestones recorded for this deal.</div>';
       } catch (_) {
         prevWrap.innerHTML = '<div class="dash-note" style="margin-top:0;">Failed to load deal milestones.</div>';
       }
@@ -10282,14 +10288,14 @@
             <div class="fee-section-title" style="margin-bottom:8px;">Uploaded Milestone Evidence</div>
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px;">
               ${withEv.map(m => {
-                const url = `${API_BASE}/api/documents/download?key=${encodeURIComponent(m.evidence_r2_key)}`;
-                const isPdf = /\.pdf$/i.test(m.evidence_r2_key);
-                return `<div style="border:1px solid #e2e8f0; border-radius:8px; padding:10px; background:#f8fafc;">
+            const url = `${API_BASE}/api/documents/download?key=${encodeURIComponent(m.evidence_r2_key)}`;
+            const isPdf = /\.pdf$/i.test(m.evidence_r2_key);
+            return `<div style="border:1px solid #e2e8f0; border-radius:8px; padding:10px; background:#f8fafc;">
                   <div style="font-size:12px; font-weight:700; margin-bottom:6px;">${esc(m.label)}</div>
                   ${isPdf ? `<a href="${url}" target="_blank" class="chat-doc-pill">Open PDF Evidence</a>` : `<a href="${url}" target="_blank"><img src="${url}" alt="${esc(m.label)}" style="width:100%; height:130px; object-fit:cover; border-radius:6px;"></a>`}
                   ${(m.geo_lat && m.geo_lng) ? `<div style="font-size:11px; color:#475569; margin-top:5px;">GPS: ${Number(m.geo_lat).toFixed(5)}, ${Number(m.geo_lng).toFixed(5)}</div>` : ''}
                 </div>`;
-              }).join('')}
+          }).join('')}
             </div>` : '';
         }
       } catch (e) { wrap.innerHTML = '<div class="dash-note" style="margin-top:0;">Couldn\'t load milestones right now.</div>'; }
@@ -10385,7 +10391,7 @@
             offset += view.getUint16(offset, false);
           }
         }
-      } catch (_) {}
+      } catch (_) { }
       return null;
     }
 
@@ -10402,7 +10408,7 @@
           if ($('buildDroneLng')) $('buildDroneLng').value = gps.lng.toFixed(6);
           if (note) note.textContent = `EXIF GPS auto-detected from photo: ${gps.lat.toFixed(5)}, ${gps.lng.toFixed(5)}`;
         }
-      } catch (_) {}
+      } catch (_) { }
     });
 
     /* Tool 8: Daily Site Engineer Progress Logs + Offline Queue Auto-Sync */
@@ -10411,7 +10417,7 @@
       try { return JSON.parse(localStorage.getItem(OFFLINE_LOG_KEY) || '[]'); } catch (_) { return []; }
     }
     function setOfflineSiteLogs(arr) {
-      try { localStorage.setItem(OFFLINE_LOG_KEY, JSON.stringify(arr || [])); } catch (_) {}
+      try { localStorage.setItem(OFFLINE_LOG_KEY, JSON.stringify(arr || [])); } catch (_) { }
     }
 
     async function syncOfflineSiteLogs() {
@@ -11179,6 +11185,43 @@
     $('adminMemberSearchInput')?.addEventListener('input', renderAdminList);
     $('adminSortSelect')?.addEventListener('change', renderAdminList);
 
+    /* Smart Notification Deep-Link Helper for Admin */
+    window.openAdminClientFromNotification = async function (emailOrName, tabName = 'profile') {
+      if (!cachedSignups || !cachedSignups.length) {
+        await loadSignups();
+      }
+      const query = String(emailOrName || '').trim().toLowerCase();
+      let match = null;
+      if (query) {
+        match = cachedSignups.find(s => (s.gmail || s.email || '').toLowerCase() === query)
+          || cachedSignups.find(s => (s.name || '').toLowerCase() === query)
+          || cachedSignups.find(s => (s.name || '').toLowerCase().includes(query) || (s.gmail || '').toLowerCase().includes(query));
+      }
+      if (!match && query && query.includes('@')) {
+        match = { gmail: query, name: query.split('@')[0] };
+      }
+      if (!match) return false;
+
+      if (window.ApexxAdminDataTools && typeof window.ApexxAdminDataTools.closeDataOpsWorkspace === 'function') {
+        window.ApexxAdminDataTools.closeDataOpsWorkspace();
+      }
+      await openAdminThread(match.gmail || match.email, match.name || match.gmail);
+
+      const targetTab = ['profile', 'escrow', 'projects', 'chat'].includes(tabName) ? tabName : 'profile';
+      const tabBtn = document.querySelector(`.admin-tab-btn[data-admin-tab="${targetTab}"]`);
+      if (tabBtn) tabBtn.click();
+
+      if (targetTab === 'chat') {
+        setTimeout(() => {
+          const log = $('adminChatLog');
+          if (log) log.scrollTop = log.scrollHeight;
+          const inp = $('adminChatInput');
+          if (inp) inp.focus();
+        }, 120);
+      }
+      return true;
+    };
+
     /* Active Client Details, Tab Population, and Chat */
     async function openAdminThread(gmail, name) {
       activeGmail = gmail;
@@ -11317,27 +11360,27 @@
           if (deeds.length) {
             $('adminDeedsContainer').innerHTML = `<div style="display:flex; flex-direction:column; gap:12px;">
               ${deeds.map(d => {
-                let ef = {};
-                try { ef = typeof d.extracted_fields === 'string' ? JSON.parse(d.extracted_fields || '{}') : (d.extracted_fields || {}); } catch (_) {}
-                let flags = [];
-                try { flags = typeof d.flags === 'string' ? JSON.parse(d.flags || '[]') : (Array.isArray(d.flags) ? d.flags : []); } catch (_) {}
-                const vCls = d.verdict === 'clear' ? 'v-clear' : d.verdict === 'high_risk' ? 'v-risk' : 'v-review';
-                const fileUrl = d.r2_key ? `${API_BASE}/api/documents/download?key=${encodeURIComponent(d.r2_key)}` : '';
-                const safeName = esc(d.file_name || d.doc_type || 'Document').replace(/'/g, "\\'");
-                const safeMime = esc(ef.mimeType || '').replace(/'/g, "\\'");
-                const safeUrl = esc(fileUrl).replace(/'/g, "\\'");
-                const details = [
-                  ef.grantor && ['Grantor', ef.grantor],
-                  ef.grantee && ['Grantee', ef.grantee],
-                  (d.reg_number || ef.regNumber) && ['Reg Number', d.reg_number || ef.regNumber],
-                  ef.surveyPlanNumber && ['Survey Plan No.', ef.surveyPlanNumber],
-                  ef.surveyorName && ['Licensed Surveyor', ef.surveyorName],
-                  typeof ef.hasGovernorConsent === 'boolean' && ['Governor\'s Consent', ef.hasGovernorConsent ? 'Detected' : 'Not detected'],
-                  typeof ef.hasSurconSeal === 'boolean' && ['SURCON Seal', ef.hasSurconSeal ? 'Detected' : 'Not detected'],
-                  typeof ef.hasBeaconNumbers === 'boolean' && ['Beacon Numbers', ef.hasBeaconNumbers ? 'Detected' : 'Not detected'],
-                  ef.clientNotes && ['Client Notes', ef.clientNotes]
-                ].filter(Boolean);
-                return `
+              let ef = {};
+              try { ef = typeof d.extracted_fields === 'string' ? JSON.parse(d.extracted_fields || '{}') : (d.extracted_fields || {}); } catch (_) { }
+              let flags = [];
+              try { flags = typeof d.flags === 'string' ? JSON.parse(d.flags || '[]') : (Array.isArray(d.flags) ? d.flags : []); } catch (_) { }
+              const vCls = d.verdict === 'clear' ? 'v-clear' : d.verdict === 'high_risk' ? 'v-risk' : 'v-review';
+              const fileUrl = d.r2_key ? `${API_BASE}/api/documents/download?key=${encodeURIComponent(d.r2_key)}` : '';
+              const safeName = esc(d.file_name || d.doc_type || 'Document').replace(/'/g, "\\'");
+              const safeMime = esc(ef.mimeType || '').replace(/'/g, "\\'");
+              const safeUrl = esc(fileUrl).replace(/'/g, "\\'");
+              const details = [
+                ef.grantor && ['Grantor', ef.grantor],
+                ef.grantee && ['Grantee', ef.grantee],
+                (d.reg_number || ef.regNumber) && ['Reg Number', d.reg_number || ef.regNumber],
+                ef.surveyPlanNumber && ['Survey Plan No.', ef.surveyPlanNumber],
+                ef.surveyorName && ['Licensed Surveyor', ef.surveyorName],
+                typeof ef.hasGovernorConsent === 'boolean' && ['Governor\'s Consent', ef.hasGovernorConsent ? 'Detected' : 'Not detected'],
+                typeof ef.hasSurconSeal === 'boolean' && ['SURCON Seal', ef.hasSurconSeal ? 'Detected' : 'Not detected'],
+                typeof ef.hasBeaconNumbers === 'boolean' && ['Beacon Numbers', ef.hasBeaconNumbers ? 'Detected' : 'Not detected'],
+                ef.clientNotes && ['Client Notes', ef.clientNotes]
+              ].filter(Boolean);
+              return `
                   <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:13px 15px;">
                     <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
                       <div>
@@ -11364,7 +11407,7 @@
                       <button type="button" onclick="window.updateDocVerdict(${d.id}, 'high_risk', '${esc(clientMail)}')" class="admin-top-btn" style="padding:4px 10px; font-size:11px; border-color:#dc2626; color:#dc2626;">Flag High Risk</button>
                     </div>
                   </div>`;
-              }).join('')}
+            }).join('')}
             </div>`;
           } else {
             $('adminDeedsContainer').innerHTML = '<div class="admin-empty-state">No deed document scans submitted by this client.</div>';
@@ -11441,10 +11484,10 @@
                 </thead>
                 <tbody>
                   ${ms.map(m => {
-                    const st = (m.status || 'PENDING').toUpperCase();
-                    const vCls = st === 'VERIFIED' || st === 'RELEASED' ? 'v-clear' : st === 'DISPUTED' ? 'v-risk' : 'v-review';
-                    const ev = m.evidence_r2_key ? `<a href="${API_BASE}/api/documents/download?key=${encodeURIComponent(m.evidence_r2_key)}" target="_blank" style="color:#1d4ed8; text-decoration:underline;">View</a>` : '—';
-                    return `
+          const st = (m.status || 'PENDING').toUpperCase();
+          const vCls = st === 'VERIFIED' || st === 'RELEASED' ? 'v-clear' : st === 'DISPUTED' ? 'v-risk' : 'v-review';
+          const ev = m.evidence_r2_key ? `<a href="${API_BASE}/api/documents/download?key=${encodeURIComponent(m.evidence_r2_key)}" target="_blank" style="color:#1d4ed8; text-decoration:underline;">View</a>` : '—';
+          return `
                       <tr>
                         <td style="font-weight:600;">${esc(m.label)}</td>
                         <td>${m.pct}%</td>
@@ -11456,7 +11499,7 @@
                           <button type="button" onclick="window.adminSetMilestoneStatus(${m.id}, 'DISPUTED', ${dealId}, '${esc(dealCode)}', '${esc(clientEmail)}')" class="admin-top-btn" style="padding:3px 7px; font-size:10.5px; border-color:#dc2626; color:#dc2626;">Dispute</button>
                         </td>
                       </tr>`;
-                  }).join('')}
+        }).join('')}
                 </tbody>
               </table>
             </div>
@@ -11656,7 +11699,7 @@
   <script src="/js/deed-scanner.js?v=20261212c"></script>
   <script src="/js/fee-calculator.js?v=20261212"></script>
   <script src="/js/admin-data-tools.js?v=20261218e"></script>
-  <script src="/js/pwa-notifications.js?v=20261214"></script>
+  <script src="/js/pwa-notifications.js?v=20261218f"></script>
 </body>
 
 </html>
