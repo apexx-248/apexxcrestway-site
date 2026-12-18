@@ -494,8 +494,7 @@
                 <td style="font-weight:700;">${ngnFmt((l.price_kobo || 0) / 100)}</td>
                 <td>
                   <select class="adm-lst-badge" style="min-width:130px; margin-bottom:4px;">
-                    <option value="apexx_verified" ${l.verification_badge === 'apexx_verified' ? 'selected' : ''}>Apexx Verified</option>
-                    <option value="surveyor_inspected" ${l.verification_badge === 'surveyor_inspected' ? 'selected' : ''}>Surveyor Inspected</option>
+                    <option value="apexx_verified" ${l.verification_badge === 'apexx_verified' || l.verification_badge === 'surveyor_inspected' ? 'selected' : ''}>Apexx Verified</option>
                     <option value="title_checked" ${l.verification_badge === 'title_checked' ? 'selected' : ''}>Title Checked</option>
                     <option value="unverified" ${l.verification_badge === 'unverified' ? 'selected' : ''}>Unverified</option>
                   </select>
