@@ -238,7 +238,6 @@
       <div class="deed-output-header">
         <div class="deed-output-badges">
           <span class="deed-badge ${verdictMeta.cls}">${escapeHtml(verdictMeta.text)}</span>
-          <span class="deed-score-pill">Risk Score: ${escapeHtml(String(riskScore))}/100</span>
         </div>
         ${downloadAction}
       </div>
@@ -360,17 +359,16 @@
                 ${d.reviewNotes ? `<div style="font-size:11px; color:#334155; margin-top:4px; max-width:200px; line-height:1.35;"><b>Desk:</b> ${escapeHtml(d.reviewNotes)}</div>` : ''}
                 ${d.reviewedBy ? `<div style="font-size:10px; color:#065f46; margin-top:2px;">Signed off by Compliance Desk</div>` : ''}
               </td>
-              <td><strong>${escapeHtml(String(d.riskScore ?? 0))}</strong>/100</td>
               <td class="deed-date-cell">${escapeHtml(dateStr)}</td>
               <td>${dlLink}</td>
             </tr>
           `;
         }).join('');
       } else {
-        tbody.innerHTML = '<tr><td colspan="7" class="deed-table-empty">No documents uploaded yet. Select a deed or survey plan above to begin verification.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" class="deed-table-empty">No documents uploaded yet. Select a deed or survey plan above to begin verification.</td></tr>';
       }
     } catch (_) {
-      tbody.innerHTML = '<tr><td colspan="7" class="deed-table-error">Could not load stored verification documents.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" class="deed-table-error">Could not load stored verification documents.</td></tr>';
     }
   }
 
