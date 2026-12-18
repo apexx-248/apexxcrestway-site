@@ -841,19 +841,13 @@
                     ${docUrl ? `<button type="button" class="adm-kyc-preview admin-top-btn" data-url="${escHtml(docUrl)}" data-name="${escHtml(docName)}" style="margin-top:5px; padding:3px 9px; font-size:11px; border-color:#1d4ed8; color:#1d4ed8;">Inspect Uploaded ID</button>` : '<span style="font-size:11px; color:#94a3b8;">No file uploaded</span>'}
                   </td>
                   <td>
-                    <span class="verdict ${stCls}" style="font-size:10px; padding:3px 8px;">${escHtml(st.toUpperCase())}</span>
-                    <div style="margin-top:5px;">
-                      <select class="adm-kyc-tier" style="min-width:105px;">
-                        <option value="1" ${Number(u.kyc_tier) === 1 ? 'selected' : ''}>Tier 1</option>
-                        <option value="2" ${Number(u.kyc_tier) === 2 || !u.kyc_tier ? 'selected' : ''}>Tier 2 (Verified)</option>
-                        <option value="3" ${Number(u.kyc_tier) === 3 ? 'selected' : ''}>Tier 3 (Full KYC)</option>
-                      </select>
-                    </div>
+                    <span class="verdict ${stCls}" style="font-size:10px; padding:3px 8px;">${Number(u.kyc_tier) >= 2 && st === 'verified' ? 'LEVEL 2 · VERIFIED' : `LEVEL 1 · ${escHtml(st.toUpperCase())}`}</span>
+                    <div style="font-size:11px; color:#64748b; margin-top:4px;">Level 1: Email OTP ✓</div>
                   </td>
                   <td>
                     <input type="text" class="adm-kyc-note" value="${escHtml(u.kyc_notes || '')}" placeholder="Verification note (optional)..." style="min-width:170px; margin-bottom:6px;">
                     <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                      <button type="button" class="adm-kyc-act admin-top-btn" data-st="verified" style="padding:4px 10px; font-size:11px; background:#065f46; color:#fff; border-color:#065f46;">Verify User</button>
+                      <button type="button" class="adm-kyc-act admin-top-btn" data-st="verified" style="padding:4px 10px; font-size:11px; background:#065f46; color:#fff; border-color:#065f46;">Approve Level 2</button>
                       <button type="button" class="adm-kyc-act admin-top-btn" data-st="rejected" style="padding:4px 10px; font-size:11px; border-color:#dc2626; color:#dc2626;">Reject</button>
                     </div>
                   </td>
@@ -880,8 +874,7 @@
           const tr = btn.closest('tr');
           const email = tr.dataset.kycEmail;
           const kycStatus = btn.dataset.st;
-          let kycTier = parseInt(tr.querySelector('.adm-kyc-tier')?.value || '2', 10);
-          if (kycStatus === 'verified' && kycTier < 2) kycTier = 2;
+          const kycTier = kycStatus === 'verified' ? 2 : 1;
           const kycNotes = tr.querySelector('.adm-kyc-note')?.value.trim() || '';
           btn.disabled = true;
           btn.textContent = '...';
