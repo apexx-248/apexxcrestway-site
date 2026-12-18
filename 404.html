@@ -7110,7 +7110,6 @@
                       <th>File Name</th>
                       <th>Reg Number</th>
                       <th>Verdict</th>
-                      <th>Risk Score</th>
                       <th>Date</th>
                       <th>Action</th>
                     </tr>
@@ -11436,7 +11435,7 @@
                         </div>
                       </div>
                       <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
-                        <span class="verdict ${vCls}" style="font-size:10px; padding:3px 9px;">${esc((d.verdict || 'review').toUpperCase())} · ${d.risk_score || 0}/100</span>
+                        <span class="verdict ${vCls}" style="font-size:10px; padding:3px 9px;">${esc((d.verdict || 'review').toUpperCase())}</span>
                         ${fileUrl ? `<button type="button" onclick="window.openChatAttachmentPreview ? window.openChatAttachmentPreview('${safeUrl}', '${safeName}', '${safeMime}', 0) : window.open('${safeUrl}', '_blank')" class="admin-top-btn" style="padding:3px 8px; font-size:11px; border-color:#1d4ed8; color:#1d4ed8;">Inspect Document</button>` : ''}
                         ${fileUrl ? `<a href="${esc(fileUrl)}" target="_blank" class="admin-top-btn" style="padding:3px 8px; font-size:11px; text-decoration:none; color:#334155;">Download</a>` : ''}
                       </div>
@@ -11741,9 +11740,9 @@
     </div>
   </div>
 
-  <script src="/js/deed-scanner.js?v=20261212c"></script>
+  <script src="/js/deed-scanner.js?v=20261218g"></script>
   <script src="/js/fee-calculator.js?v=20261212"></script>
-  <script src="/js/admin-data-tools.js?v=20261218e"></script>
+  <script src="/js/admin-data-tools.js?v=20261218g"></script>
   <script src="/js/pwa-notifications.js?v=20261218f"></script>
 </body>
 
