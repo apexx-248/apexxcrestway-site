@@ -11425,7 +11425,7 @@
                 ef.clientNotes && ['Client Notes', ef.clientNotes]
               ].filter(Boolean);
               return `
-                  <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:13px 15px;">
+                  <div class="admin-deed-card" style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:13px 15px;">
                     <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
                       <div>
                         <div style="font-size:13.5px; font-weight:800; color:#081830;">${esc(d.file_name || (d.doc_type || 'Document').replace(/_/g, ' '))}</div>
@@ -11447,8 +11447,8 @@
                     ${flags.length ? `<div style="margin-top:8px; font-size:11.5px; color:#991b1b; background:#fef2f2; border:1px solid #fecaca; border-radius:6px; padding:7px 10px;"><b>Flags Detected:</b> ${flags.map(f => esc(f)).join(' · ')}</div>` : ''}
                     ${d.review_notes ? `<div style="margin-top:7px; font-size:11.5px; color:#065f46;"><b>Compliance Desk Note:</b> ${esc(d.review_notes)}</div>` : ''}
                     <div style="margin-top:10px; padding-top:8px; border-top:1px solid #f1f5f9; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                      <button type="button" onclick="window.updateDocVerdict(${d.id}, 'clear', '${esc(clientMail)}', this)" class="admin-top-btn" style="padding:4px 10px; font-size:11px; background:#065f46; color:#fff; border-color:#065f46;">Approve (Clear)</button>
-                      <button type="button" onclick="window.updateDocVerdict(${d.id}, 'high_risk', '${esc(clientMail)}', this)" class="admin-top-btn" style="padding:4px 10px; font-size:11px; border-color:#dc2626; color:#dc2626;">Flag High Risk</button>
+                      <button type="button" data-vbtn="clear" onclick="window.updateDocVerdict(${d.id}, 'clear', '${esc(clientMail)}', this)" class="admin-top-btn" style="padding:5px 12px; font-size:11.5px; outline:none; box-shadow:none; background:${d.verdict === 'clear' ? '#065f46' : '#ffffff'}; color:${d.verdict === 'clear' ? '#ffffff' : '#065f46'}; border-color:#065f46;">${d.verdict === 'clear' ? 'Approved (Clear)' : 'Approve (Clear)'}</button>
+                      <button type="button" data-vbtn="high_risk" onclick="window.updateDocVerdict(${d.id}, 'high_risk', '${esc(clientMail)}', this)" class="admin-top-btn" style="padding:5px 12px; font-size:11.5px; outline:none; box-shadow:none; background:${d.verdict === 'high_risk' ? '#dc2626' : '#ffffff'}; color:${d.verdict === 'high_risk' ? '#ffffff' : '#dc2626'}; border-color:#dc2626;">${d.verdict === 'high_risk' ? 'Flagged High Risk' : 'Flag High Risk'}</button>
                       <span class="deed-verdict-msg" style="font-size:11.5px; font-weight:700; margin-left:4px;"></span>
                     </div>
                   </div>`;
@@ -11585,11 +11585,12 @@
     };
 
     window.updateDocVerdict = async (docId, verdict, clientEmail, btnEl) => {
-      const card = btnEl ? btnEl.closest('div[style*="border-radius:10px"]') : null;
+      const card = btnEl ? btnEl.closest('.admin-deed-card') : null;
       const msgEl = card ? card.querySelector('.deed-verdict-msg') : null;
-      const origText = btnEl ? btnEl.textContent : '';
-      if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'Saving...'; }
-      if (msgEl) { msgEl.style.color = '#1e3a8a'; msgEl.textContent = 'Updating verdict...'; }
+      const clearBtn = card ? card.querySelector('[data-vbtn="clear"]') : null;
+      const riskBtn = card ? card.querySelector('[data-vbtn="high_risk"]') : null;
+      if (btnEl) { btnEl.blur(); btnEl.disabled = true; btnEl.textContent = 'Saving...'; }
+      if (msgEl) { msgEl.style.color = '#1e3a8a'; msgEl.textContent = 'Saving verdict...'; }
       try {
         const res = await api(`/api/admin/documents/${docId}/verdict`, {
           method: 'POST',
@@ -11603,30 +11604,36 @@
               badge.textContent = verdict === 'high_risk' ? 'HIGH RISK' : verdict.toUpperCase();
             }
           }
+          if (clearBtn) {
+            const isClear = verdict === 'clear';
+            clearBtn.style.background = isClear ? '#065f46' : '#ffffff';
+            clearBtn.style.color = isClear ? '#ffffff' : '#065f46';
+            clearBtn.textContent = isClear ? 'Approved (Clear)' : 'Approve (Clear)';
+          }
+          if (riskBtn) {
+            const isRisk = verdict === 'high_risk';
+            riskBtn.style.background = isRisk ? '#dc2626' : '#ffffff';
+            riskBtn.style.color = isRisk ? '#ffffff' : '#dc2626';
+            riskBtn.textContent = isRisk ? 'Flagged High Risk' : 'Flag High Risk';
+          }
           if (msgEl) {
             msgEl.style.color = verdict === 'clear' ? '#065f46' : '#dc2626';
             msgEl.textContent = verdict === 'clear'
-              ? 'Approved (CLEAR) — client notified'
-              : 'Flagged HIGH RISK — client notified';
-          }
-          const targetEmail = clientEmail || activeGmail;
-          if (targetEmail) {
-            const currentName = $('adminDetailName')?.textContent || targetEmail;
-            setTimeout(() => {
-              openAdminThread(targetEmail, currentName).then(() => {
-                const projBtn = document.querySelector('.admin-tab-btn[data-admin-tab="projects"]');
-                if (projBtn) projBtn.click();
-              });
-            }, 600);
+              ? 'Approved (CLEAR) — saved & client notified'
+              : 'Flagged HIGH RISK — saved & client notified';
           }
         } else {
+          if (clearBtn) clearBtn.textContent = 'Approve (Clear)';
+          if (riskBtn) riskBtn.textContent = 'Flag High Risk';
           if (msgEl) { msgEl.style.color = '#dc2626'; msgEl.textContent = res?.message || 'Could not update verdict.'; }
         }
       } catch (err) {
         console.error('Failed to update verdict:', err);
+        if (clearBtn) clearBtn.textContent = 'Approve (Clear)';
+        if (riskBtn) riskBtn.textContent = 'Flag High Risk';
         if (msgEl) { msgEl.style.color = '#dc2626'; msgEl.textContent = 'Network error updating verdict.'; }
       } finally {
-        if (btnEl) { btnEl.disabled = false; btnEl.textContent = origText; }
+        if (btnEl) btnEl.disabled = false;
       }
     };
 
