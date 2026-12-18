@@ -161,11 +161,13 @@
           pollNotificationsNow();
         } else if (msg.type === 'APEXX_NOTIFICATION_CLICK') {
           const data = msg.data || {};
-          if (data.url === '/admin' && typeof window.navigate === 'function') {
-            window.navigate('admin');
-          } else if (typeof window.switchView === 'function' && data.kind === 'chat') {
-            window.switchView('chat');
-          }
+          const role = (data.url && String(data.url).startsWith('/admin')) ? 'admin' : 'customer';
+          navigateFromNotification({
+            kind: data.kind || 'general',
+            url: data.url || '',
+            title: data.title || '',
+            body: data.body || ''
+          }, role);
         }
       });
       refreshPushButtonsState();
@@ -457,6 +459,113 @@
   }
 
   /* ---------- 4. Background Polling & Notification Dropdowns ---------- */
+  function extractEmailOrNameFromNotification(n) {
+    const combined = `${n.title || ''} ${n.body || ''}`;
+    const emailMatch = combined.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+    if (emailMatch) return emailMatch[0].toLowerCase();
+    const dashMatch = String(n.title || '').match(/[—–-]\s*(.+)$/);
+    if (dashMatch && dashMatch[1]) return dashMatch[1].trim();
+    return '';
+  }
+
+  async function navigateFromNotification(n, role) {
+    const kind = String(n.kind || 'general').toLowerCase();
+    const rawUrl = String(n.url || '');
+    const hashIdx = rawUrl.indexOf('#');
+    const hashPart = hashIdx >= 0 ? rawUrl.slice(hashIdx + 1) : '';
+
+    if (role === 'admin') {
+      if (typeof window.navigate === 'function' && !$id('adminShell')?.classList.contains('authed')) {
+        window.navigate('admin');
+      }
+
+      // 1. Explicit hash routing: #ops:<tab> or #<clientTab>:<email>
+      if (hashPart.startsWith('ops:')) {
+        const opsTab = hashPart.slice(4);
+        if (window.ApexxAdminDataTools && typeof window.ApexxAdminDataTools.openDataOpsWorkspace === 'function') {
+          window.ApexxAdminDataTools.openDataOpsWorkspace(opsTab || 'fees');
+          return;
+        }
+      }
+      if (hashPart.includes(':')) {
+        const [tabName, encodedTarget] = hashPart.split(':');
+        const target = decodeURIComponent(encodedTarget || '');
+        if (typeof window.openAdminClientFromNotification === 'function') {
+          const opened = await window.openAdminClientFromNotification(target, tabName);
+          if (opened) return;
+        }
+      }
+
+      // 2. Smart fallback for existing notifications using kind + extracted email/name
+      const inferredTarget = extractEmailOrNameFromNotification(n);
+      if (kind === 'chat') {
+        if (inferredTarget && typeof window.openAdminClientFromNotification === 'function') {
+          await window.openAdminClientFromNotification(inferredTarget, 'chat');
+        }
+        return;
+      }
+      if (kind === 'interests') {
+        if (inferredTarget && typeof window.openAdminClientFromNotification === 'function') {
+          await window.openAdminClientFromNotification(inferredTarget, 'profile');
+        }
+        return;
+      }
+      if (kind === 'kyc') {
+        if (window.ApexxAdminDataTools && typeof window.ApexxAdminDataTools.openDataOpsWorkspace === 'function') {
+          window.ApexxAdminDataTools.openDataOpsWorkspace('kyc');
+        } else if (inferredTarget && typeof window.openAdminClientFromNotification === 'function') {
+          await window.openAdminClientFromNotification(inferredTarget, 'profile');
+        }
+        return;
+      }
+      if (kind === 'deed') {
+        if (inferredTarget && typeof window.openAdminClientFromNotification === 'function') {
+          const opened = await window.openAdminClientFromNotification(inferredTarget, 'projects');
+          if (opened) return;
+        }
+        if (window.ApexxAdminDataTools && typeof window.ApexxAdminDataTools.openDataOpsWorkspace === 'function') {
+          window.ApexxAdminDataTools.openDataOpsWorkspace('deeds');
+        }
+        return;
+      }
+      if (kind === 'listing') {
+        if (window.ApexxAdminDataTools && typeof window.ApexxAdminDataTools.openDataOpsWorkspace === 'function') {
+          window.ApexxAdminDataTools.openDataOpsWorkspace('listings');
+        }
+        return;
+      }
+      if (kind === 'escrow') {
+        if (inferredTarget && typeof window.openAdminClientFromNotification === 'function') {
+          await window.openAdminClientFromNotification(inferredTarget, 'escrow');
+        }
+        return;
+      }
+      if (kind === 'newsletter') {
+        if (window.ApexxAdminDataTools && typeof window.ApexxAdminDataTools.openDataOpsWorkspace === 'function') {
+          window.ApexxAdminDataTools.openDataOpsWorkspace('newsletter');
+        }
+        return;
+      }
+      return;
+    }
+
+    // Customer / Client smart routing
+    if (typeof window.switchView === 'function') {
+      const validViews = new Set(['overview', 'listings', 'interests', 'profile', 'deed', 'gis', 'risk', 'fee', 'escrow', 'build', 'materials', 'wallet', 'chat']);
+      if (hashPart && validViews.has(hashPart)) {
+        window.switchView(hashPart);
+        return;
+      }
+      if (kind === 'chat') window.switchView('chat');
+      else if (kind === 'deed') window.switchView('deed');
+      else if (kind === 'escrow') window.switchView('escrow');
+      else if (kind === 'kyc') window.switchView('profile');
+      else if (kind === 'interests') window.switchView('interests');
+      else if (kind === 'listing') window.switchView('listings');
+      else window.switchView('overview');
+    }
+  }
+
   function renderNotificationList(listEl, items, role) {
     if (!listEl) return;
     if (!items || !items.length) {
@@ -466,25 +575,26 @@
     listEl.innerHTML = items.map((n) => {
       const dt = parseUtcTimestamp(n.created_at);
       const when = dt ? dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' · ' + dt.toLocaleDateString([], { day: 'numeric', month: 'short' }) : '';
-      return `<div class="notif-item ${n.is_read ? '' : 'unread'}" data-kind="${escH(n.kind)}">
+      return `<div class="notif-item ${n.is_read ? '' : 'unread'}" role="button" tabindex="0" data-kind="${escH(n.kind)}" data-url="${escH(n.url || '')}" data-title="${escH(n.title || '')}" data-body="${escH(n.body || '')}" style="cursor:pointer;">
         <div class="notif-item-head">
           <strong>${escH(n.title)}</strong>
           <span>${escH(when)}</span>
         </div>
         <div class="notif-item-body">${escH(n.body)}</div>
+        <div style="margin-top:5px; font-size:11px; font-weight:700; color:#1d4ed8;">Open &rarr;</div>
       </div>`;
     }).join('');
 
     listEl.querySelectorAll('.notif-item').forEach((row) => {
-      row.addEventListener('click', () => {
-        const kind = row.dataset.kind;
-        if (role === 'customer' && typeof window.switchView === 'function') {
-          if (kind === 'chat') window.switchView('chat');
-          else if (kind === 'deed') window.switchView('deed');
-          else if (kind === 'escrow') window.switchView('escrow');
-          else if (kind === 'kyc') window.switchView('overview');
-        }
+      row.addEventListener('click', async () => {
+        row.classList.remove('unread');
         closeAllNotifDropdowns();
+        await navigateFromNotification({
+          kind: row.dataset.kind,
+          url: row.dataset.url,
+          title: row.dataset.title,
+          body: row.dataset.body
+        }, role);
       });
     });
   }
