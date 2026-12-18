@@ -78,7 +78,7 @@
     document.querySelectorAll('.admin-ops-tab-btn').forEach((b) => {
       b.classList.toggle('active', b.dataset.opsTab === tab);
     });
-    ['fees', 'materials', 'omonile', 'listings', 'deeds', 'gis', 'kyc', 'compliance'].forEach((t) => {
+    ['fees', 'materials', 'omonile', 'listings', 'deeds', 'gis', 'kyc', 'newsletter', 'compliance'].forEach((t) => {
       const el = byId(`adminOpsTab-${t}`);
       if (el) el.style.display = t === tab ? 'block' : 'none';
     });
@@ -89,6 +89,7 @@
     if (tab === 'deeds') loadAdminDeedScans();
     if (tab === 'gis') loadAdminGisZones();
     if (tab === 'kyc') loadAdminKycQueue();
+    if (tab === 'newsletter') loadAdminNewsletterData();
     if (tab === 'compliance') loadAdminComplianceData();
   }
 
@@ -967,6 +968,260 @@
     }
   }
 
+  // ==================== SMART INTEREST-BASED NEWSLETTERS ====================
+  let nlInterestsCache = [];
+  const nlSectionDrafts = {};
+
+  function getSelectedNlMode() {
+    return byId('adminNlModeAll')?.checked ? 'all' : 'interests';
+  }
+
+  function getSelectedNlInterests() {
+    return Array.from(document.querySelectorAll('.adm-nl-int-cb:checked')).map((el) => el.value);
+  }
+
+  function captureNlSectionDrafts() {
+    document.querySelectorAll('.adm-nl-sec-card').forEach((card) => {
+      const key = card.dataset.interest;
+      if (!key) return;
+      nlSectionDrafts[key] = {
+        heading: card.querySelector('.adm-nl-sec-heading')?.value || '',
+        body: card.querySelector('.adm-nl-sec-body')?.value || ''
+      };
+    });
+  }
+
+  function renderNlPerInterestSections() {
+    const wrap = byId('adminNlSectionsWrap');
+    if (!wrap) return;
+    captureNlSectionDrafts();
+    const selected = getSelectedNlInterests();
+    if (!selected.length) {
+      wrap.innerHTML = '';
+      return;
+    }
+
+    wrap.innerHTML = `
+      <div style="font-size:12px; font-weight:700; color:#0b1b30; margin-bottom:8px;">
+        Per-Interest Update Content (${selected.length} selected — multi-interest members receive 1 combined email with only their matching blocks)
+      </div>
+      <div style="display:grid; grid-template-columns:1fr; gap:10px;">
+        ${selected.map((intName) => {
+          const draft = nlSectionDrafts[intName] || { heading: '', body: '' };
+          return `
+            <div class="adm-nl-sec-card" data-interest="${escHtml(intName)}" style="background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #0b1b30; border-radius:8px; padding:12px 14px;">
+              <div style="font-size:11.5px; font-weight:800; color:#1d4ed8; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:8px;">${escHtml(intName)}</div>
+              <input type="text" class="adm-nl-sec-heading" value="${escHtml(draft.heading)}" placeholder="Section headline for ${escHtml(intName)} (optional)" style="width:100%; padding:7px 10px; border:1px solid #cbd5e1; border-radius:7px; font-size:12.5px; margin-bottom:8px; background:#fff;" />
+              <textarea class="adm-nl-sec-body" rows="3" placeholder="Write the specific update for users interested in ${escHtml(intName)}..." style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:7px; font-size:12.5px; resize:vertical; background:#fff;">${escHtml(draft.body)}</textarea>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  async function refreshNewsletterAudiencePreview() {
+    const box = byId('adminNlAudienceBox');
+    if (!box) return;
+    const targetMode = getSelectedNlMode();
+    const selectedInterests = getSelectedNlInterests();
+
+    if (targetMode === 'interests' && !selectedInterests.length) {
+      box.innerHTML = 'Select one or more interest areas above to preview matching unique recipients.';
+      return;
+    }
+
+    box.innerHTML = 'Calculating smart deduplicated audience...';
+    try {
+      const res = await adminApi('/api/admin/newsletters/preview', {
+        method: 'POST',
+        body: { targetMode, selectedInterests }
+      });
+      if (res.status !== 'success') {
+        box.innerHTML = `<span style="color:#b91c1c;">${escHtml(res.message || 'Unable to preview audience.')}</span>`;
+        return;
+      }
+
+      const samples = Array.isArray(res.sampleRecipients) ? res.sampleRecipients : [];
+      const multiNote = res.multiMatchCount > 0
+        ? ` · <b>${res.multiMatchCount} member${res.multiMatchCount === 1 ? '' : 's'}</b> match multiple selected interests and will receive <b>1 single combined digest email</b>.`
+        : '';
+
+      const sampleHtml = samples.length
+        ? `<div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:6px;">
+            ${samples.slice(0, 10).map((s) => `
+              <span style="display:inline-flex; align-items:center; gap:5px; background:#fff; border:1px solid #bfdbfe; border-radius:999px; padding:3px 9px; font-size:11px; color:#0b1b30;">
+                <b>${escHtml(s.name)}</b> (${escHtml(s.email)})
+                ${s.matchedInterests && s.matchedInterests.length > 1 ? `<span style="background:#dbeafe; color:#1d4ed8; border-radius:999px; padding:1px 6px; font-weight:700;">${s.matchedInterests.length} interests combined</span>` : ''}
+              </span>
+            `).join('')}
+            ${res.uniqueRecipients > 10 ? `<span style="font-size:11px; color:#475569; align-self:center;">+${res.uniqueRecipients - 10} more</span>` : ''}
+          </div>`
+        : '';
+
+      box.innerHTML = `
+        <div><b>Smart Audience Match:</b> Will deliver to <b>${res.uniqueRecipients} unique member${res.uniqueRecipients === 1 ? '' : 's'}</b> (1 email + 1 push alert each, zero duplicates)${multiNote}</div>
+        ${sampleHtml}
+      `;
+    } catch (_) {
+      box.innerHTML = '<span style="color:#b91c1c;">Failed to load audience preview.</span>';
+    }
+  }
+
+  async function loadAdminNewsletterData() {
+    const grid = byId('adminNlInterestGrid');
+    const histWrap = byId('adminNlHistoryWrap');
+    if (grid) grid.innerHTML = '<div style="font-size:12px; color:#64748b;">Loading interest segments...</div>';
+    if (histWrap) histWrap.innerHTML = '<div class="admin-empty-state">Loading sent campaigns...</div>';
+
+    try {
+      const res = await adminApi('/api/admin/newsletters');
+      if (res.status !== 'success') throw new Error(res.message || 'Failed to load');
+
+      nlInterestsCache = res.interests || [];
+      const previouslyChecked = new Set(getSelectedNlInterests());
+
+      if (grid) {
+        grid.innerHTML = nlInterestsCache.map((item) => {
+          const isChecked = previouslyChecked.has(item.name);
+          return `
+            <label style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 11px; background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; cursor:pointer; font-size:12.5px; color:#0b1b30;">
+              <span style="display:inline-flex; align-items:center; gap:7px; font-weight:600;">
+                <input type="checkbox" class="adm-nl-int-cb" value="${escHtml(item.name)}" ${isChecked ? 'checked' : ''} />
+                ${escHtml(item.name)}
+              </span>
+              <span style="background:#f1f5f9; color:#334155; font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; white-space:nowrap;">${item.subscriberCount} member${item.subscriberCount === 1 ? '' : 's'}</span>
+            </label>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.adm-nl-int-cb').forEach((cb) => {
+          cb.addEventListener('change', () => {
+            renderNlPerInterestSections();
+            refreshNewsletterAudiencePreview();
+          });
+        });
+      }
+
+      renderNlPerInterestSections();
+      refreshNewsletterAudiencePreview();
+
+      if (histWrap) {
+        const campaigns = res.campaigns || [];
+        histWrap.innerHTML = campaigns.length ? `
+          <table class="admin-ops-table">
+            <thead>
+              <tr>
+                <th>Sent At</th>
+                <th>Subject</th>
+                <th>Targeted Interests</th>
+                <th>Unique Recipients</th>
+                <th>Combined Digests</th>
+                <th>Delivered (Email / Push)</th>
+                <th>Sent By</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${campaigns.map((c) => `
+                <tr>
+                  <td style="font-size:11px; white-space:nowrap;">${escHtml((c.created_at || '').slice(0, 19).replace('T', ' '))}</td>
+                  <td style="font-weight:700; font-size:12px;">${escHtml(c.subject)}</td>
+                  <td style="font-size:11.5px;">${c.target_mode === 'all' ? '<span class="admin-pill-badge badge-role">All Members</span>' : (c.selectedInterests || []).map((i) => `<span class="admin-pill-badge badge-role" style="margin:1px 2px;">${escHtml(i)}</span>`).join('')}</td>
+                  <td style="font-weight:700;">${c.recipient_count || 0}</td>
+                  <td>${c.multi_interest_count || 0}</td>
+                  <td style="font-size:11.5px;">${c.emailed_count || 0} emails · ${c.notified_count || 0} alerts</td>
+                  <td style="font-size:11.5px;">${escHtml(c.sent_by || '')}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        ` : '<div class="admin-empty-state">No newsletter campaigns sent yet.</div>';
+      }
+    } catch (_) {
+      if (grid) grid.innerHTML = '<div style="font-size:12px; color:#b91c1c;">Failed to load interest segments.</div>';
+      if (histWrap) histWrap.innerHTML = '<div class="admin-empty-state">Failed to load campaign history.</div>';
+    }
+  }
+
+  async function submitAdminNewsletter() {
+    const btn = byId('adminNlSendBtn');
+    const msg = byId('adminNlStatusMsg');
+    const subject = (byId('adminNlSubject')?.value || '').trim();
+    const intro = (byId('adminNlIntro')?.value || '').trim();
+    const targetMode = getSelectedNlMode();
+    const selectedInterests = getSelectedNlInterests();
+    const ctaLabel = (byId('adminNlCtaLabel')?.value || 'Open APEXXCRESTWAY Dashboard').trim();
+    const ctaUrl = byId('adminNlCtaUrl')?.value || '/dashboard';
+    const sendEmail = byId('adminNlSendEmail')?.checked !== false;
+    const sendPush = byId('adminNlSendPush')?.checked !== false;
+
+    captureNlSectionDrafts();
+    const interestSections = {};
+    selectedInterests.forEach((intName) => {
+      const d = nlSectionDrafts[intName];
+      if (d && (d.heading.trim() || d.body.trim())) {
+        interestSections[intName] = { heading: d.heading.trim(), body: d.body.trim() };
+      }
+    });
+
+    if (!subject) {
+      if (msg) { msg.style.color = '#b91c1c'; msg.textContent = 'Please enter a newsletter subject.'; }
+      return;
+    }
+    if (targetMode === 'interests' && !selectedInterests.length) {
+      if (msg) { msg.style.color = '#b91c1c'; msg.textContent = 'Select at least one interest area.'; }
+      return;
+    }
+    if (!intro && Object.keys(interestSections).length === 0) {
+      if (msg) { msg.style.color = '#b91c1c'; msg.textContent = 'Enter a shared overview or content inside at least one interest block.'; }
+      return;
+    }
+    if (!sendEmail && !sendPush) {
+      if (msg) { msg.style.color = '#b91c1c'; msg.textContent = 'Select at least one delivery channel (Email or Push Notification).'; }
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Sending Broadcast...';
+    if (msg) { msg.style.color = '#1e3a8a'; msg.textContent = 'Dispatching personalized emails and push notifications...'; }
+
+    try {
+      const res = await adminApi('/api/admin/newsletters/send', {
+        method: 'POST',
+        body: {
+          subject,
+          intro,
+          targetMode,
+          selectedInterests,
+          interestSections,
+          ctaLabel,
+          ctaUrl,
+          sendEmail,
+          sendPush
+        }
+      });
+
+      if (res.status !== 'success') {
+        if (msg) { msg.style.color = '#b91c1c'; msg.textContent = res.message || 'Broadcast failed.'; }
+      } else {
+        if (msg) {
+          msg.style.color = '#065f46';
+          msg.textContent = `Sent to ${res.uniqueRecipients} unique member(s): ${res.emailedCount} email(s), ${res.notifiedCount} phone/app alert(s)${res.multiMatchCount ? `, ${res.multiMatchCount} combined multi-interest digest(s)` : ''}.`;
+        }
+        if (byId('adminNlSubject')) byId('adminNlSubject').value = '';
+        if (byId('adminNlIntro')) byId('adminNlIntro').value = '';
+        Object.keys(nlSectionDrafts).forEach((k) => delete nlSectionDrafts[k]);
+        renderNlPerInterestSections();
+        await loadAdminNewsletterData();
+      }
+    } catch (_) {
+      if (msg) { msg.style.color = '#b91c1c'; msg.textContent = 'Network error while sending newsletter.'; }
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Send Smart Newsletter & Alerts';
+    }
+  }
+
   function initAdminDataTools() {
     const openFeesBtn = byId('adminOpenOpsFeesBtn');
     const openMatBtn = byId('adminOpenOpsMaterialsBtn');
@@ -975,6 +1230,7 @@
     const openDeedsBtn = byId('adminOpenOpsDeedsBtn');
     const openGisBtn = byId('adminOpenOpsGisBtn');
     const openKycBtn = byId('adminOpenOpsKycBtn');
+    const openNlBtn = byId('adminOpenOpsNewsletterBtn');
     const openCompBtn = byId('adminOpenOpsComplianceBtn');
     const backBtn = byId('adminDataOpsBackBtn');
 
@@ -985,8 +1241,35 @@
     if (openDeedsBtn) openDeedsBtn.addEventListener('click', () => openDataOpsWorkspace('deeds'));
     if (openGisBtn) openGisBtn.addEventListener('click', () => openDataOpsWorkspace('gis'));
     if (openKycBtn) openKycBtn.addEventListener('click', () => openDataOpsWorkspace('kyc'));
+    if (openNlBtn) openNlBtn.addEventListener('click', () => openDataOpsWorkspace('newsletter'));
     if (openCompBtn) openCompBtn.addEventListener('click', () => openDataOpsWorkspace('compliance'));
     if (backBtn) backBtn.addEventListener('click', closeDataOpsWorkspace);
+    if (byId('adminRefreshNewsletterBtn')) {
+      byId('adminRefreshNewsletterBtn').addEventListener('click', loadAdminNewsletterData);
+    }
+    if (byId('adminNlSendBtn')) {
+      byId('adminNlSendBtn').addEventListener('click', submitAdminNewsletter);
+    }
+    if (byId('adminNlModeInterests')) {
+      byId('adminNlModeInterests').addEventListener('change', refreshNewsletterAudiencePreview);
+    }
+    if (byId('adminNlModeAll')) {
+      byId('adminNlModeAll').addEventListener('change', refreshNewsletterAudiencePreview);
+    }
+    if (byId('adminNlSelectAllBtn')) {
+      byId('adminNlSelectAllBtn').addEventListener('click', () => {
+        document.querySelectorAll('.adm-nl-int-cb').forEach((cb) => { cb.checked = true; });
+        renderNlPerInterestSections();
+        refreshNewsletterAudiencePreview();
+      });
+    }
+    if (byId('adminNlClearAllBtn')) {
+      byId('adminNlClearAllBtn').addEventListener('click', () => {
+        document.querySelectorAll('.adm-nl-int-cb').forEach((cb) => { cb.checked = false; });
+        renderNlPerInterestSections();
+        refreshNewsletterAudiencePreview();
+      });
+    }
     if (byId('adminRefreshKycQueueBtn')) {
       byId('adminRefreshKycQueueBtn').addEventListener('click', loadAdminKycQueue);
     }
