@@ -6919,7 +6919,6 @@
                 <select id="dashSearchBadge">
                   <option value="all" selected>All Verified Levels</option>
                   <option value="apexx_verified">Apexx Verified</option>
-                  <option value="surveyor_inspected">Surveyor Inspected</option>
                   <option value="title_checked">Title Checked</option>
                 </select>
               </div>
@@ -8350,7 +8349,6 @@
                     <label for="adminLstBadge">Verification Badge</label>
                     <select id="adminLstBadge">
                       <option value="apexx_verified" selected>Apexx Verified</option>
-                      <option value="surveyor_inspected">Surveyor Inspected</option>
                       <option value="title_checked">Title Checked</option>
                       <option value="unverified">Unverified</option>
                     </select>
@@ -9466,7 +9464,7 @@
           box.innerHTML = '<div class="dash-note" style="margin-top:0;">No verified listings match that filter yet. Try clearing filters or ask our desk in Live Chat for off-market Abuja plots.</div>';
           return;
         }
-        const badgeLabel = b => b === 'apexx_verified' ? 'Apexx Verified' : b === 'surveyor_inspected' ? 'Surveyor Inspected' : b === 'title_checked' ? 'Title Checked' : 'Pending Check';
+        const badgeLabel = b => b === 'apexx_verified' ? 'Apexx Verified' : b === 'title_checked' ? 'Title Checked' : 'Apexx Verified';
         const badgeCls = b => (b === 'apexx_verified' || b === 'surveyor_inspected') ? 'v-clear' : 'v-review';
 
         box.innerHTML = `<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:14px;">
@@ -11528,7 +11526,7 @@
 
   <script src="/js/deed-scanner.js?v=20261212c"></script>
   <script src="/js/fee-calculator.js?v=20261212"></script>
-  <script src="/js/admin-data-tools.js?v=20261218"></script>
+  <script src="/js/admin-data-tools.js?v=20261218b"></script>
   <script src="/js/pwa-notifications.js?v=20261214"></script>
 </body>
 
