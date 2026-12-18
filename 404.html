@@ -8118,7 +8118,8 @@
               <button type="button" class="admin-ops-tab-btn" data-ops-tab="deeds">Deed Scans Queue (Tool 1)</button>
               <button type="button" class="admin-ops-tab-btn" data-ops-tab="gis">GIS Zones (Tool 2)</button>
               <button type="button" class="admin-ops-tab-btn" data-ops-tab="kyc">KYC Verification Queue</button>
-              <button type="button" class="admin-ops-tab-btn" data-ops-tab="newsletter">Newsletters &amp; Broadcasts</button>
+              <button type="button" class="admin-ops-tab-btn" data-ops-tab="newsletter">Newsletters &amp;
+                Broadcasts</button>
               <button type="button" class="admin-ops-tab-btn" data-ops-tab="compliance">API &amp; Compliance (Phase
                 4)</button>
             </div>
@@ -8508,22 +8509,30 @@
             <!-- TAB 5: SMART INTEREST-BASED NEWSLETTERS & BROADCASTS -->
             <div id="adminOpsTab-newsletter" style="display:none;">
               <div class="admin-ops-card">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+                <div
+                  style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
                   <div>
                     <h4 style="margin:0;">Smart Interest-Based Newsletter &amp; Push Broadcast</h4>
-                    <p style="font-size:12.5px; color:#475569; margin:4px 0 0;">Send platform updates by user interest area via Email (Resend) and Phone/Browser Push Notifications. Users subscribed to multiple selected interests automatically receive <b>one single combined email</b> containing all of their matching interest updates.</p>
+                    <p style="font-size:12.5px; color:#475569; margin:4px 0 0;">Send platform updates by user interest
+                      area via Email (Resend) and Phone/Browser Push Notifications. Users subscribed to multiple
+                      selected interests automatically receive <b>one single combined email</b> containing all of their
+                      matching interest updates.</p>
                   </div>
-                  <button type="button" id="adminRefreshNewsletterBtn" class="btn-sm ghost" style="padding:5px 12px; height:auto; font-size:12px;">Refresh Audience</button>
+                  <button type="button" id="adminRefreshNewsletterBtn" class="btn-sm ghost"
+                    style="padding:5px 12px; height:auto; font-size:12px;">Refresh Audience</button>
                 </div>
 
                 <!-- Target Mode -->
-                <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:14px 0 12px; padding:10px 12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px;">
+                <div
+                  style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:14px 0 12px; padding:10px 12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px;">
                   <span style="font-size:12px; font-weight:700; color:#0b1b30;">Target Mode:</span>
-                  <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:#1e293b; cursor:pointer;">
+                  <label
+                    style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:#1e293b; cursor:pointer;">
                     <input type="radio" name="adminNlTargetMode" id="adminNlModeInterests" value="interests" checked />
                     Selected Interest Areas (Smart Combined Digest)
                   </label>
-                  <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:#1e293b; cursor:pointer;">
+                  <label
+                    style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:#1e293b; cursor:pointer;">
                     <input type="radio" name="adminNlTargetMode" id="adminNlModeAll" value="all" />
                     All Registered Members
                   </label>
@@ -8534,27 +8543,39 @@
                   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                     <label style="font-size:12px; font-weight:700; color:#0b1b30;">Select Target Interest Areas</label>
                     <div style="display:flex; gap:8px;">
-                      <button type="button" id="adminNlSelectAllBtn" class="btn-sm ghost" style="padding:3px 9px; height:auto; font-size:11px;">Select All</button>
-                      <button type="button" id="adminNlClearAllBtn" class="btn-sm ghost" style="padding:3px 9px; height:auto; font-size:11px;">Clear</button>
+                      <button type="button" id="adminNlSelectAllBtn" class="btn-sm ghost"
+                        style="padding:3px 9px; height:auto; font-size:11px;">Select All</button>
+                      <button type="button" id="adminNlClearAllBtn" class="btn-sm ghost"
+                        style="padding:3px 9px; height:auto; font-size:11px;">Clear</button>
                     </div>
                   </div>
-                  <div id="adminNlInterestGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:8px;"></div>
+                  <div id="adminNlInterestGrid"
+                    style="display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:8px;"></div>
                 </div>
 
                 <!-- Live Smart Audience Preview -->
-                <div id="adminNlAudienceBox" style="background:#f0f6ff; border:1px solid #bfdbfe; border-radius:8px; padding:12px 14px; margin-bottom:16px; font-size:12.5px; color:#1e3a8a;">
+                <div id="adminNlAudienceBox"
+                  style="background:#f0f6ff; border:1px solid #bfdbfe; border-radius:8px; padding:12px 14px; margin-bottom:16px; font-size:12.5px; color:#1e3a8a;">
                   Select one or more interest areas above to preview matching unique recipients.
                 </div>
 
                 <!-- Subject & General Intro -->
                 <div style="display:grid; grid-template-columns:1fr; gap:12px; margin-bottom:14px;">
                   <div>
-                    <label for="adminNlSubject" style="display:block; font-size:12px; font-weight:700; color:#0b1b30; margin-bottom:4px;">Newsletter Subject &amp; Push Alert Title *</label>
-                    <input id="adminNlSubject" type="text" placeholder="e.g. New Verified Guzape Plots &amp; Construction Escrow Update" style="width:100%; padding:9px 11px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px;" />
+                    <label for="adminNlSubject"
+                      style="display:block; font-size:12px; font-weight:700; color:#0b1b30; margin-bottom:4px;">Newsletter
+                      Subject &amp; Push Alert Title *</label>
+                    <input id="adminNlSubject" type="text"
+                      placeholder="e.g. New Verified Guzape Plots &amp; Construction Escrow Update"
+                      style="width:100%; padding:9px 11px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px;" />
                   </div>
                   <div>
-                    <label for="adminNlIntro" style="display:block; font-size:12px; font-weight:700; color:#0b1b30; margin-bottom:4px;">Shared Overview / General Message (Optional if filling interest blocks below)</label>
-                    <textarea id="adminNlIntro" rows="3" placeholder="Brief opening note shown to all matched recipients..." style="width:100%; padding:9px 11px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; resize:vertical;"></textarea>
+                    <label for="adminNlIntro"
+                      style="display:block; font-size:12px; font-weight:700; color:#0b1b30; margin-bottom:4px;">Shared
+                      Overview / General Message (Optional if filling interest blocks below)</label>
+                    <textarea id="adminNlIntro" rows="3"
+                      placeholder="Brief opening note shown to all matched recipients..."
+                      style="width:100%; padding:9px 11px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; resize:vertical;"></textarea>
                   </div>
                 </div>
 
@@ -8562,14 +8583,21 @@
                 <div id="adminNlSectionsWrap" style="margin-bottom:16px;"></div>
 
                 <!-- CTA & Delivery Channels -->
-                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:14px; padding:12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px;">
+                <div
+                  style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:14px; padding:12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px;">
                   <div>
-                    <label for="adminNlCtaLabel" style="display:block; font-size:11.5px; font-weight:700; color:#334155; margin-bottom:4px;">Button Label (Optional)</label>
-                    <input id="adminNlCtaLabel" type="text" value="Open APEXXCRESTWAY Dashboard" style="width:100%; padding:7px 10px; border:1px solid #cbd5e1; border-radius:7px; font-size:12.5px;" />
+                    <label for="adminNlCtaLabel"
+                      style="display:block; font-size:11.5px; font-weight:700; color:#334155; margin-bottom:4px;">Button
+                      Label (Optional)</label>
+                    <input id="adminNlCtaLabel" type="text" value="Open APEXXCRESTWAY Dashboard"
+                      style="width:100%; padding:7px 10px; border:1px solid #cbd5e1; border-radius:7px; font-size:12.5px;" />
                   </div>
                   <div>
-                    <label for="adminNlCtaUrl" style="display:block; font-size:11.5px; font-weight:700; color:#334155; margin-bottom:4px;">Destination Page</label>
-                    <select id="adminNlCtaUrl" style="width:100%; padding:7px 10px; border:1px solid #cbd5e1; border-radius:7px; font-size:12.5px; background:#fff;">
+                    <label for="adminNlCtaUrl"
+                      style="display:block; font-size:11.5px; font-weight:700; color:#334155; margin-bottom:4px;">Destination
+                      Page</label>
+                    <select id="adminNlCtaUrl"
+                      style="width:100%; padding:7px 10px; border:1px solid #cbd5e1; border-radius:7px; font-size:12.5px; background:#fff;">
                       <option value="/dashboard">Client Dashboard (/dashboard)</option>
                       <option value="/dashboard#listings">Verified Property Marketplace</option>
                       <option value="/dashboard#deed">AI Deed Document Scanner</option>
@@ -8580,11 +8608,13 @@
                     </select>
                   </div>
                   <div style="display:flex; flex-direction:column; justify-content:center; gap:6px;">
-                    <label style="display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; color:#0b1b30; cursor:pointer;">
+                    <label
+                      style="display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; color:#0b1b30; cursor:pointer;">
                       <input type="checkbox" id="adminNlSendEmail" checked />
                       Send Email via Resend
                     </label>
-                    <label style="display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; color:#0b1b30; cursor:pointer;">
+                    <label
+                      style="display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; color:#0b1b30; cursor:pointer;">
                       <input type="checkbox" id="adminNlSendPush" checked />
                       Send Phone &amp; App Push Notification
                     </label>
@@ -8592,7 +8622,8 @@
                 </div>
 
                 <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-                  <button type="button" id="adminNlSendBtn" class="btn-sm" style="padding:9px 18px; height:auto; font-size:13px;">Send Smart Newsletter &amp; Alerts</button>
+                  <button type="button" id="adminNlSendBtn" class="btn-sm"
+                    style="padding:9px 18px; height:auto; font-size:13px;">Send Smart Newsletter &amp; Alerts</button>
                   <span id="adminNlStatusMsg" style="font-size:12.5px; font-weight:600;"></span>
                 </div>
               </div>
@@ -9555,14 +9586,24 @@
       }
     });
 
+    function formatMemberSinceDate(raw) {
+      if (!raw) return '—';
+      const s = String(raw).trim();
+      const iso = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(s) ? s.replace(' ', 'T') + 'Z' : s;
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '—';
+      return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
     function renderProfile() {
       const u = session.get(); if (!u) return;
       const row = (k, v) => `<div class="kv-row"><span class="k">${k}</span><span class="v">${esc(v || '—')}</span></div>`;
+      const joined = u.createdAt || u.created_at || u.timestamp;
       $('profileDetails').innerHTML =
         row('Full name', u.name) + row('Gmail', u.gmail) + row('Phone', u.phone) +
         row('Investor type', u.investorType) +
         `<div class="kv-row"><span class="k">Interests</span><span style="display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end;">${(u.interests || []).map(i => `<span class="chip light">${esc(i)}</span>`).join('') || '—'}</span></div>` +
-        row('Member since', timeLabel(u.timestamp));
+        row('Member since', formatMemberSinceDate(joined));
     }
 
     /* ================= TOOL 5: VERIFIED PROPERTY MARKETPLACE ================= */
@@ -11261,7 +11302,11 @@
           $('adminKvName').textContent = c.name || '—';
           $('adminKvEmail').textContent = c.email || '—';
           $('adminKvPhone').textContent = c.phone || '—';
-          $('adminKvCreated').textContent = c.createdAt ? new Date(c.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) : '—';
+          const joinedDateLabel = formatMemberSinceDate(c.createdAt || c.created_at || s.timestamp);
+          $('adminKvCreated').textContent = joinedDateLabel;
+          if ($('adminDetailEmail') && joinedDateLabel !== '—') {
+            $('adminDetailEmail').textContent = `${c.email || gmail} · Member since ${joinedDateLabel}`;
+          }
           $('adminKvRole').textContent = (c.role || 'buyer').toUpperCase();
           const lvl = Math.min(2, Number(c.kycTier || 1));
           $('adminKvKyc').textContent = lvl >= 2 && c.kycStatus === 'verified' ? 'Level 2 (National ID Verified)' : 'Level 1 (Email OTP Verified)';
