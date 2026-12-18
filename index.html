@@ -6860,30 +6860,30 @@
           <div class="dash-card" id="userKycCard">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div>
-                <h3 style="margin:0;">Identity &amp; KYC Verification</h3>
-                <p style="margin-top:4px;">Upload your NIN, International Passport, Driver's License, or CAC document.
-                  Our compliance desk inspects your document directly and verifies your account.</p>
+                <h3 style="margin:0;">Identity &amp; KYC Verification (2-Level)</h3>
+                <p style="margin-top:4px;"><b>Level 1 (Email OTP):</b> Complete. <b>Level 2 (National ID):</b> Upload your NIN, International Passport, Driver's License, Voter's Card, or CAC document for automated or manual compliance desk verification.</p>
               </div>
-              <span class="verdict v-review" id="userKycBadge">Tier 1 · Unverified</span>
+              <span class="verdict v-review" id="userKycBadge">Level 1 · Email OTP Verified</span>
             </div>
             <div class="tool-form two" style="margin-top:14px;">
               <div>
-                <label for="userKycDocType">ID Document Type</label>
+                <label for="userKycDocType">National Identification Document</label>
                 <select id="userKycDocType">
                   <option value="NIN">National Identity Number (NIN)</option>
                   <option value="International Passport">International Passport</option>
                   <option value="Driver License">Driver's License</option>
+                  <option value="Voters Card">Permanent Voter's Card (PVC)</option>
                   <option value="CAC Registration">Corporate CAC Registration</option>
                 </select>
               </div>
               <div>
                 <label for="userKycIdRef">ID Reference Number</label>
-                <input type="text" id="userKycIdRef" placeholder="e.g. NIN / Passport / RC number">
+                <input type="text" id="userKycIdRef" placeholder="e.g. NIN / Passport / Licence number">
               </div>
             </div>
             <div class="tool-form" style="margin-top:10px;">
               <div>
-                <label for="userKycFile">Upload ID Image or PDF (Optional, max 10 MB)</label>
+                <label for="userKycFile">Upload National ID Image or PDF (max 10 MB)</label>
                 <input type="file" id="userKycFile" accept="image/*,.pdf" style="padding-top:8px;">
               </div>
             </div>
@@ -8581,7 +8581,7 @@
                     </h5>
                     <div class="admin-kv-row"><span class="admin-kv-label">Account Role</span><span class="admin-kv-val"
                         id="adminKvRole">—</span></div>
-                    <div class="admin-kv-row"><span class="admin-kv-label">KYC Tier</span><span class="admin-kv-val"
+                    <div class="admin-kv-row"><span class="admin-kv-label">KYC Level</span><span class="admin-kv-val"
                         id="adminKvKyc">—</span></div>
                     <div class="admin-kv-row"><span class="admin-kv-label">KYC Status &amp; ID</span><span
                         class="admin-kv-val" id="adminKvKycDetail">—</span></div>
@@ -9308,10 +9308,17 @@
       try {
         const res = await api('/api/kyc/status');
         if (res && res.status === 'success') {
-          const st = (res.kycStatus || 'unverified').toUpperCase();
-          const cls = res.kycStatus === 'verified' ? 'v-clear' : res.kycStatus === 'rejected' ? 'v-risk' : 'v-review';
+          const st = (res.kycStatus || 'unverified').toLowerCase();
+          const lvl = (Number(res.kycTier || 1) >= 2 && st === 'verified') ? 2 : 1;
+          const cls = st === 'verified' ? 'v-clear' : st === 'rejected' ? 'v-risk' : 'v-review';
           badge.className = `verdict ${cls}`;
-          badge.textContent = `Tier ${res.kycTier || 1} · ${st}`;
+          badge.textContent = lvl === 2
+            ? 'Level 2 · National ID Verified'
+            : st === 'pending'
+              ? 'Level 1 · Level 2 Pending Review'
+              : st === 'rejected'
+                ? 'Level 1 · Level 2 Rejected (Re-upload)'
+                : 'Level 1 · Email OTP Verified';
           if ($('userKycDocType') && res.kycDocType) $('userKycDocType').value = res.kycDocType;
           if ($('userKycIdRef') && res.kycIdRef) $('userKycIdRef').value = res.kycIdRef;
         }
@@ -11080,7 +11087,7 @@
       const s = cachedSignups.find(x => x.gmail === gmail) || {};
       const badgesHtml = [
         `<span class="admin-pill-badge badge-role">${esc(s.investorType || 'Buyer')}</span>`,
-        `<span class="admin-pill-badge badge-kyc">KYC Tier ${s.kycTier || 1}</span>`,
+        `<span class="admin-pill-badge badge-kyc">KYC Level ${Math.min(2, Number(s.kycTier || 1))}</span>`,
         s.isTestData ? `<span class="admin-pill-badge badge-test">Demo Record</span>` : ''
       ].filter(Boolean).join('');
       $('adminDetailBadges').innerHTML = badgesHtml;
@@ -11105,7 +11112,8 @@
           $('adminKvPhone').textContent = c.phone || '—';
           $('adminKvCreated').textContent = c.createdAt ? new Date(c.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) : '—';
           $('adminKvRole').textContent = (c.role || 'buyer').toUpperCase();
-          $('adminKvKyc').textContent = 'Tier ' + (c.kycTier || 1);
+          const lvl = Math.min(2, Number(c.kycTier || 1));
+          $('adminKvKyc').textContent = lvl >= 2 && c.kycStatus === 'verified' ? 'Level 2 (National ID Verified)' : 'Level 1 (Email OTP Verified)';
           const kycDocUrl = c.kycDocR2Key ? `${API_BASE}/api/documents/download?key=${encodeURIComponent(c.kycDocR2Key)}` : '';
           const kycFileLink = kycDocUrl
             ? ` · <button type="button" onclick="window.openChatAttachmentPreview ? window.openChatAttachmentPreview('${esc(kycDocUrl)}', 'KYC_ID_${esc(c.kycDocType || 'Document')}', '', 0) : window.open('${esc(kycDocUrl)}', '_blank')" style="background:none; border:none; padding:0; color:#1d4ed8; font-weight:700; text-decoration:underline; cursor:pointer; font-size:12px;">Inspect Uploaded ID</button>`
@@ -11116,9 +11124,8 @@
           if ($('adminKycActionsRow')) {
             const safeMail = esc(c.email || gmail);
             $('adminKycActionsRow').innerHTML = `
-              <button type="button" onclick="window.adminUpdateKycTier('${safeMail}', 2, 'verified')" class="admin-top-btn" style="padding:4px 9px; font-size:11px; border-color:#047857; color:#047857;">Verify Tier 2</button>
-              <button type="button" onclick="window.adminUpdateKycTier('${safeMail}', 3, 'verified')" class="admin-top-btn" style="padding:4px 9px; font-size:11px; border-color:#1d4ed8; color:#1d4ed8;">Verify Tier 3</button>
-              <button type="button" onclick="window.adminUpdateKycTier('${safeMail}', 1, 'rejected')" class="admin-top-btn" style="padding:4px 9px; font-size:11px; border-color:#dc2626; color:#dc2626;">Reject KYC</button>
+              <button type="button" onclick="window.adminUpdateKycTier('${safeMail}', 2, 'verified')" class="admin-top-btn" style="padding:4px 10px; font-size:11px; background:#065f46; color:#fff; border-color:#065f46;">Approve Level 2 KYC</button>
+              <button type="button" onclick="window.adminUpdateKycTier('${safeMail}', 1, 'rejected')" class="admin-top-btn" style="padding:4px 10px; font-size:11px; border-color:#dc2626; color:#dc2626;">Reject Level 2</button>
             `;
           }
           $('adminKvInvestor').textContent = c.investorType || '—';
@@ -11540,7 +11547,7 @@
 
   <script src="/js/deed-scanner.js?v=20261212c"></script>
   <script src="/js/fee-calculator.js?v=20261212"></script>
-  <script src="/js/admin-data-tools.js?v=20261218b"></script>
+  <script src="/js/admin-data-tools.js?v=20261218c"></script>
   <script src="/js/pwa-notifications.js?v=20261214"></script>
 </body>
 
