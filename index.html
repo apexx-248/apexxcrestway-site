@@ -6000,6 +6000,245 @@
     .pwa-install-manual.show {
       display: block;
     }
+    /* ===== DASHBOARD HUB UPGRADE: MOBILE DRAWER, OVERVIEW, LISTINGS, PROFILE & MODALS ===== */
+    .user-mob-menu-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .user-top-avatar-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #1d4ed8;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .user-mob-drawer-head {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 13px;
+      font-weight: 800;
+      color: #0b1b30;
+    }
+    .user-mob-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 24, 48, 0.45);
+      z-index: 998;
+    }
+    .user-mob-backdrop.show { display: block; }
+
+    @media (max-width: 900px) {
+      .user-mob-menu-btn { display: inline-flex; }
+      #userTopEmail { display: none !important; }
+      #userShell .user-body { display: block !important; }
+      #userShell .user-sidebar {
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 270px !important;
+        max-width: 82vw;
+        height: 100vh !important;
+        background: #ffffff !important;
+        border-right: 1px solid #e2e8f0 !important;
+        z-index: 999;
+        transform: translateX(-105%);
+        transition: transform 0.2s ease;
+        overflow-y: auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        padding: 0 0 24px 0 !important;
+      }
+      #userShell .user-sidebar.mob-open {
+        transform: translateX(0);
+      }
+      #userShell .user-sidebar .section-label {
+        display: block !important;
+        padding: 12px 14px 4px !important;
+      }
+      #userShell .user-sidebar .side-link {
+        width: calc(100% - 16px) !important;
+        margin: 2px 8px !important;
+        justify-content: flex-start !important;
+      }
+      .user-mob-drawer-head { display: flex; }
+    }
+
+    .ov-priority-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .ov-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .ov-kpi-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .ov-stack-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .ov-stack-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ov-stack-links {
+      display: grid;
+      gap: 7px;
+      margin-top: 4px;
+    }
+    .ov-stack-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 9px 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0b1b30;
+      cursor: pointer;
+      text-align: left;
+    }
+    .ov-stack-btn:hover { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+
+    .lst-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 12px 0;
+    }
+    .lst-corridor-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lst-corridor-chip.active {
+      background: #0b1b30;
+      color: #ffffff;
+      border-color: #0b1b30;
+    }
+    .lst-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .lst-trust-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .lst-card-media {
+      height: 140px;
+      background: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+      overflow: hidden;
+    }
+    .lst-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .lst-card-media-fallback {
+      height: 82px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    }
+    .lst-card-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .prof-grid-2 {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .prof-col-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .apexx-hub-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 24, 48, 0.55);
+      z-index: 1200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .apexx-hub-modal-card {
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+    @media (max-width: 860px) {
+      .ov-priority-grid, .ov-kpi-grid, .ov-stack-grid, .prof-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 
@@ -6691,11 +6930,16 @@
   <div class="user-shell" id="userShell">
     <div class="user-topbar">
       <div class="left">
+        <button type="button" class="user-mob-menu-btn" id="userMobMenuBtn" aria-label="Open menu">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          Menu
+        </button>
         <img src="APEXX.PNG" alt="" onerror="this.style.display='none'">
         <span class="title">APEXXCRESTWAY</span>
       </div>
       <div class="right">
         <span class="user-email" id="userTopEmail"></span>
+        <button type="button" class="user-top-avatar-btn" id="userTopAvatarBtn" title="Profile">U</button>
         <button type="button" id="userInstallPwaBtn" style="display:none;">Install App</button>
         <div class="notif-bell-wrap">
           <button type="button" class="notif-bell-btn" id="userNotifBellBtn" title="Notifications"
@@ -6726,7 +6970,12 @@
       </div>
     </div>
     <div class="user-body">
+      <div class="user-mob-backdrop" id="userMobBackdrop"></div>
       <aside class="user-sidebar">
+        <div class="user-mob-drawer-head">
+          <span>Navigation Menu</span>
+          <button type="button" id="userMobCloseBtn" style="background:none; border:1px solid #cbd5e1; border-radius:6px; padding:3px 9px; font-size:12px; font-weight:700; color:#334155; cursor:pointer;">Close</button>
+        </div>
         <div class="section-label">Account</div>
         <button class="side-link active" data-view="overview"><svg class="i" width="16" height="16" viewBox="0 0 24 24"
             fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -6817,96 +7066,150 @@
       </aside>
 
       <main class="user-main">
-        <!-- OVERVIEW -->
+        <!-- OVERVIEW COMMAND CENTER -->
         <div id="userView-overview">
-          <div class="dash-card">
-            <h3 id="overviewWelcome">Welcome back</h3>
-            <p>Your verification toolkit is on the left, split into the two stacks: everything for buying land sits
-              under Lands / Real Estate, everything for watching a build sits under Construction.</p>
-            <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
-              <span class="chip light"><svg class="i" width="14" height="14" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="5,13 10,18 19,7" />
-                </svg> Gmail verified</span>
-              <span class="chip light">Milestone-locked escrow</span>
-              <span class="chip light">Drone-verified milestones</span>
-            </div>
+          <div class="dash-card" style="margin-bottom:14px;">
+            <h3 id="overviewWelcome" style="margin:0 0 4px;">Welcome back</h3>
+            <p style="margin:0; font-size:13px; color:#475569;">Explore your verification and escrow toolkit below or via the navigation menu. Every Abuja FCT land check, milestone escrow, and build log is unified in one command center.</p>
           </div>
-          <div class="dash-card">
-            <h3>Quick Launch — Abuja FCT Verification &amp; Escrow Toolkit</h3>
-            <p>Jump straight into any verification tool or speak with our compliance desk.</p>
-            <div
-              style="margin-top:14px; display:grid; gap:10px; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));">
-              <button type="button" class="omo-cross-btn" onclick="switchView('deed')"><span><b>AI Deed
-                    Scanner</b><br><small style="font-weight:500; color:#64748b;">Scan C of O, Deeds &amp;
-                    Surveys</small></span><span>→</span></button>
-              <button type="button" class="omo-cross-btn" onclick="switchView('gis')"><span><b>GIS
-                    Coordinates</b><br><small style="font-weight:500; color:#64748b;">Satellite &amp; Acquisition
-                    Check</small></span><span>→</span></button>
-              <button type="button" class="omo-cross-btn" onclick="switchView('omonile')"><span><b>Community
-                    Risk</b><br><small style="font-weight:500; color:#64748b;">Abuja 5-Pillar Risk
-                    Reports</small></span><span>→</span></button>
-              <button type="button" class="omo-cross-btn" onclick="switchView('fees')"><span><b>Escrow
-                    Planner</b><br><small style="font-weight:500; color:#64748b;">Pre-Funded Tranches &amp;
-                    Fees</small></span><span>→</span></button>
-              <button type="button" class="omo-cross-btn" onclick="switchView('search')"><span><b>Verified
-                    Marketplace</b><br><small style="font-weight:500; color:#64748b;">Screened Abuja FCT
-                    Plots</small></span><span>→</span></button>
-              <button type="button" class="omo-cross-btn" onclick="switchView('chat')"><span><b>Chat With Our
-                    Desk</b><br><small style="font-weight:500; color:#64748b;">Send Files &amp; Live
-                    Questions</small></span><span>→</span></button>
+
+          <!-- 1. TOP PRIORITY BAR: 2-LEVEL KYC BANNER + WALLET & FX QUICK-GLANCE -->
+          <div class="ov-priority-grid">
+            <div class="dash-card" style="margin:0; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                  <span style="font-size:11px; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; color:#1d4ed8;">Account Verification</span>
+                  <span class="verdict warn" id="ovKycBannerPill" style="font-size:11px;">Level 1 · Email OTP Verified</span>
+                </div>
+                <h4 id="ovKycBannerTitle" style="margin:0 0 4px; font-size:15.5px; color:#0b1b30;">Complete Level 2 National ID Verification</h4>
+                <p id="ovKycBannerDesc" style="margin:0; font-size:12.5px; color:#475569; line-height:1.5;">Upload your NIN, International Passport, Driver's License, PVC, or CAC to unlock Escrow Funding and full deal allocation.</p>
+              </div>
+              <div>
+                <button type="button" class="btn-sm" id="ovKycBannerBtn" onclick="window.openKycModal()">Complete Level 2 KYC →</button>
+              </div>
+            </div>
+
+            <div class="dash-card" style="margin:0; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+                  <span style="font-size:11px; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; color:#1d4ed8;">Wallet &amp; FX Snapshot</span>
+                  <span id="ovWalletFx" style="font-size:11px; font-weight:700; color:#64748b;">1 USD ≈ ₦1,620</span>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px;">
+                  <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px 10px;">
+                    <div style="font-size:10.5px; font-weight:700; color:#64748b;">NGN Balance</div>
+                    <div id="ovWalletNgn" style="font-size:15px; font-weight:800; color:#0b1b30; margin-top:2px;">₦0.00</div>
+                  </div>
+                  <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px 10px;">
+                    <div style="font-size:10.5px; font-weight:700; color:#64748b;">USD Balance</div>
+                    <div id="ovWalletUsd" style="font-size:15px; font-weight:800; color:#0b1b30; margin-top:2px;">$0.00</div>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn-sm" style="padding:6px 12px; height:auto; font-size:12px;" onclick="switchView('wallet')">Fund Wallet</button>
+                <button type="button" class="btn-sm ghost" style="padding:6px 12px; height:auto; font-size:12px;" onclick="switchView('wallet')">Convert FX</button>
+              </div>
             </div>
           </div>
 
-          <div class="dash-card" id="userKycCard">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-              <div>
-                <h3 style="margin:0;">Identity &amp; KYC Verification (2-Level)</h3>
-                <p style="margin-top:4px;"><b>Level 1 (Email OTP):</b> Complete. <b>Level 2 (National ID):</b> Upload
-                  your NIN, International Passport, Driver's License, Voter's Card, or CAC document for automated or
-                  manual compliance desk verification.</p>
-              </div>
-              <span class="verdict v-review" id="userKycBadge">Level 1 · Email OTP Verified</span>
+          <!-- 2. AT-A-GLANCE PORTFOLIO & ESCROW KPIS -->
+          <div class="ov-kpi-grid">
+            <div class="ov-kpi-card">
+              <div style="font-size:11.5px; font-weight:700; color:#64748b;">Active Milestone Escrows</div>
+              <div id="ovKpiEscrowVal" style="font-size:20px; font-weight:800; color:#0b1b30; margin-top:4px;">₦0</div>
+              <div id="ovKpiEscrowSub" style="font-size:11.5px; color:#475569; margin-top:2px;">0 active escrow deals</div>
             </div>
-            <div class="tool-form two" style="margin-top:14px;">
+            <div class="ov-kpi-card">
+              <div style="font-size:11.5px; font-weight:700; color:#64748b;">Verified &amp; Saved Properties</div>
+              <div id="ovKpiPropsVal" style="font-size:20px; font-weight:800; color:#0b1b30; margin-top:4px;">0 Saved · 0 Verified</div>
+              <div id="ovKpiPropsSub" style="font-size:11.5px; color:#475569; margin-top:2px;">0 deed scans, 0 GIS checks</div>
+            </div>
+            <div class="ov-kpi-card">
+              <div style="font-size:11.5px; font-weight:700; color:#64748b;">Active Construction Projects</div>
+              <div id="ovKpiBuildVal" style="font-size:20px; font-weight:800; color:#0b1b30; margin-top:4px;">0 Active</div>
+              <div id="ovKpiBuildSub" style="font-size:11.5px; color:#475569; margin-top:2px;">Tracked via Live Build Dashboard</div>
+            </div>
+          </div>
+
+          <!-- 3. INTERACTIVE STACK LAUNCHERS -->
+          <div class="ov-stack-grid">
+            <div class="ov-stack-card">
               <div>
-                <label for="userKycDocType">National Identification Document</label>
-                <select id="userKycDocType">
-                  <option value="NIN">National Identity Number (NIN)</option>
-                  <option value="International Passport">International Passport</option>
-                  <option value="Driver License">Driver's License</option>
-                  <option value="Voters Card">Permanent Voter's Card (PVC)</option>
-                  <option value="CAC Registration">Corporate CAC Registration</option>
-                </select>
+                <span style="font-size:11px; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; color:#1d4ed8;">Stack 1 · Due Diligence</span>
+                <h4 style="margin:3px 0 4px; font-size:15.5px; color:#0b1b30;">Lands &amp; Real Estate Verification</h4>
+                <p style="margin:0; font-size:12.5px; color:#475569;">Verify titles, confirm Abuja FCT boundaries, assess community risk, and estimate all-in statutory costs before paying.</p>
               </div>
-              <div>
-                <label for="userKycIdRef">ID Reference Number</label>
-                <input type="text" id="userKycIdRef" placeholder="e.g. NIN / Passport / Licence number">
+              <div class="ov-stack-links">
+                <button type="button" class="ov-stack-btn" onclick="switchView('deed')"><span>Scan a Title Deed (AI Vision)</span><span>→</span></button>
+                <button type="button" class="ov-stack-btn" onclick="switchView('gis')"><span>Verify GIS Coordinates (UTM 32N)</span><span>→</span></button>
+                <button type="button" class="ov-stack-btn" onclick="switchView('omonile')"><span>Check Abuja Community Risk</span><span>→</span></button>
+                <button type="button" class="ov-stack-btn" onclick="switchView('fees')"><span>Calculate Hidden Fees &amp; Tranches</span><span>→</span></button>
+                <button type="button" class="ov-stack-btn" onclick="switchView('search')"><span>Browse Verified Abuja Listings</span><span>→</span></button>
               </div>
             </div>
-            <div class="tool-form" style="margin-top:10px;">
+
+            <div class="ov-stack-card">
               <div>
-                <label for="userKycFile">Upload National ID Image or PDF (max 10 MB)</label>
-                <input type="file" id="userKycFile" accept="image/*,.pdf" style="padding-top:8px;">
+                <span style="font-size:11px; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; color:#065f46;">Stack 2 · Protected Execution</span>
+                <h4 style="margin:3px 0 4px; font-size:15.5px; color:#0b1b30;">Construction &amp; Escrow Management</h4>
+                <p style="margin:0; font-size:12.5px; color:#475569;">Lock funds in milestone escrow, monitor daily engineer &amp; drone site logs, and benchmark Abuja material costs.</p>
+              </div>
+              <div class="ov-stack-links">
+                <button type="button" class="ov-stack-btn" onclick="switchView('escrow')"><span>Manage Milestone Escrow</span><span>→</span></button>
+                <button type="button" class="ov-stack-btn" onclick="switchView('build')"><span>Open Live Build Dashboard</span><span>→</span></button>
+                <button type="button" class="ov-stack-btn" onclick="switchView('materials')"><span>Check Abuja Material Price Index</span><span>→</span></button>
+                <button type="button" class="ov-stack-btn" onclick="switchView('wallet')"><span>Wallet &amp; FX Transfers</span><span>→</span></button>
+                <button type="button" class="ov-stack-btn" onclick="switchView('chat')"><span>Chat With Our Compliance Desk</span><span>→</span></button>
               </div>
             </div>
-            <div class="tool-actions" style="margin-top:12px;">
-              <button type="button" class="btn-sm" id="userKycSubmitBtn">Submit KYC for Review</button>
+          </div>
+
+          <!-- 4. RECENT ACTIVITY & DIRECT DESK SUPPORT -->
+          <div class="ov-priority-grid" style="margin-bottom:0;">
+            <div class="dash-card" style="margin:0;">
+              <h4 style="margin:0 0 8px; font-size:14.5px; color:#0b1b30;">Recent Verification &amp; Site Activity</h4>
+              <div id="ovRecentActivityList">
+                <div style="font-size:12.5px; color:#64748b;">Loading recent activity...</div>
+              </div>
             </div>
-            <div id="userKycMsg" style="margin-top:10px;"></div>
+            <div class="dash-card" style="margin:0; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+              <div>
+                <span style="font-size:11px; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; color:#065f46;">Direct Advisory Desk</span>
+                <h4 style="margin:4px 0 6px; font-size:15px; color:#0b1b30;">Need On-Site Verification or Advice?</h4>
+                <p style="margin:0; font-size:12.5px; color:#475569; line-height:1.55;">Share title documents, survey plans, or plot questions directly with our Abuja compliance desk for rapid turnaround.</p>
+              </div>
+              <button type="button" class="btn-sm" onclick="switchView('chat')">Chat With Our Desk →</button>
+            </div>
           </div>
         </div>
 
-        <!-- VERIFIED PROPERTY MARKETPLACE (Tool 5) -->
+        <!-- VERIFIED PROPERTY MARKETPLACE (Tool 5 — Abuja FCT) -->
         <div id="userView-search" style="display:none;">
           <div class="dash-card">
-            <h3>Verified Property Marketplace (Abuja FCT)</h3>
-            <p>Browse verified plots and real estate offerings screened for AGIS title status, SURCON survey plans, and
-              escrow eligibility. No unverified listings go live.</p>
-            <div class="fee-grid-3" style="margin-top:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
+              <div>
+                <h3 style="margin:0 0 4px;">Verified Property Marketplace (Abuja FCT)</h3>
+                <p style="margin:0;">Browse verified Abuja FCT plots and construction packages screened for AGIS title status, SURCON survey plans, and milestone escrow eligibility.</p>
+              </div>
+              <span id="dashSearchCount" style="font-size:12px; font-weight:800; color:#1d4ed8; background:#eff6ff; border:1px solid #bfdbfe; padding:5px 11px; border-radius:999px; white-space:nowrap;">Loading Verified Listings...</span>
+            </div>
+
+            <!-- Abuja FCT Corridor Quick-Filter Chips -->
+            <div class="lst-chips-row">
+              <button type="button" class="lst-corridor-chip active" data-corridor="all">All Abuja FCT</button>
+              <button type="button" class="lst-corridor-chip" data-corridor="Guzape">Guzape</button>
+              <button type="button" class="lst-corridor-chip" data-corridor="Lugbe">Lugbe</button>
+              <button type="button" class="lst-corridor-chip" data-corridor="Maitama">Maitama II</button>
+              <button type="button" class="lst-corridor-chip" data-corridor="Gwarinpa">Gwarinpa</button>
+              <button type="button" class="lst-corridor-chip" data-corridor="Katampe">Katampe Extension</button>
+              <button type="button" class="lst-corridor-chip" data-corridor="Kuje">Kuje</button>
+            </div>
+
+            <div class="fee-grid-3" style="margin-top:10px;">
               <div>
                 <label for="dashSearchQ">Search District / Title / Keyword</label>
-                <input type="text" id="dashSearchQ" placeholder="e.g. Guzape, Lugbe, Maitama II, C of O…">
+                <input type="text" id="dashSearchQ" placeholder="e.g. Guzape, Lugbe, C of O, 500sqm...">
               </div>
               <div>
                 <label for="dashSearchCat">Category</label>
@@ -6925,10 +7228,47 @@
                   <option value="title_checked">Title Checked</option>
                 </select>
               </div>
+              <div>
+                <label for="dashSearchBudget">Budget Range</label>
+                <select id="dashSearchBudget">
+                  <option value="all" selected>Any Budget</option>
+                  <option value="under30">Under ₦30M</option>
+                  <option value="30to80">₦30M – ₦80M</option>
+                  <option value="over80">Over ₦80M</option>
+                </select>
+              </div>
+              <div>
+                <label for="dashSearchTitleType">Title Type</label>
+                <select id="dashSearchTitleType">
+                  <option value="all" selected>All Title Types</option>
+                  <option value="c-of-o">C of O</option>
+                  <option value="r-of-o">R of O</option>
+                  <option value="consent">Governor's Consent</option>
+                  <option value="excision">Excision / Gazette</option>
+                </select>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <div>
+                  <label for="dashSearchCurrency">Currency</label>
+                  <select id="dashSearchCurrency">
+                    <option value="NGN" selected>NGN (₦)</option>
+                    <option value="USD">USD ($ approx.)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="dashSearchSort">Sort By</label>
+                  <select id="dashSearchSort">
+                    <option value="newest" selected>Newest</option>
+                    <option value="price_asc">Price: Low to High</option>
+                    <option value="price_desc">Price: High to Low</option>
+                    <option value="verification">Verification Level</option>
+                  </select>
+                </div>
+              </div>
             </div>
             <div class="tool-actions" style="margin-top:12px;">
-              <button type="button" class="btn-sm" id="dashSearchBtn">Filter Verified Listings</button>
-              <button type="button" class="btn-sm ghost" id="dashSearchResetBtn">Show All</button>
+              <button type="button" class="btn-sm" id="dashSearchBtn">Apply Filters</button>
+              <button type="button" class="btn-sm ghost" id="dashSearchResetBtn">Reset All</button>
             </div>
             <div id="dashSearchResult" style="margin-top:16px;"></div>
           </div>
@@ -6993,30 +7333,62 @@
           </div>
         </div>
 
-        <!-- INTERESTS -->
+        <!-- INTERESTS & WATCHLIST HUB -->
         <div id="userView-interests" style="display:none;">
           <div class="dash-card">
-            <h3>My interest areas</h3>
-            <p>Set during registration. Add or remove any time to change what we send you.</p>
-            <div class="interest-grid" id="myInterestsGrid"></div>
-            <div style="margin-top:20px;">
-              <div style="font-size:12px; font-weight:700;">Available options</div>
-              <div class="interest-picker" id="interestPicker"></div>
-              <div class="tool-actions">
-                <button class="btn-sm" id="saveInterestsBtn">Save interests</button>
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+              <div>
+                <h3 style="margin:0 0 4px;">My Interest Areas &amp; Personalization</h3>
+                <p style="margin:0;">Your selected pillars tailor recommended Abuja FCT plots in Search Listings, surface relevant verification workflows, and control targeted email/push alerts.</p>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <label for="interestAlertCadence" style="font-size:11.5px; font-weight:700; color:#475569; margin:0;">Email Alerts:</label>
+                <select id="interestAlertCadence" style="padding:5px 9px; border:1px solid #cbd5e1; border-radius:7px; font-size:12px; background:#fff;">
+                  <option value="instant">Instant Alerts</option>
+                  <option value="weekly">Weekly Digest</option>
+                  <option value="dashboard">Dashboard Only</option>
+                </select>
+                <span id="interestCadenceMsg" style="font-size:11.5px; font-weight:700;"></span>
+              </div>
+            </div>
+            <div style="font-size:12px; font-weight:700; color:#0b1b30; margin-bottom:6px;">Active Interest Tags</div>
+            <div class="interest-grid" id="myInterestsGrid" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+            <div style="margin-top:18px;">
+              <div style="font-size:12px; font-weight:700; color:#0b1b30;">Available Investment &amp; Verification Pillars</div>
+              <div id="interestPicker"></div>
+              <div class="tool-actions" style="margin-top:16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                <button type="button" class="btn-sm" id="saveInterestsBtn">Save interests</button>
+                <span id="interestLiveState" style="font-size:12px; font-weight:700; color:#64748b;">All changes saved</span>
                 <span id="interestSaveMsg" style="font-size:12px; color:var(--ok); font-weight:700;"></span>
               </div>
             </div>
           </div>
+
+          <div class="dash-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+              <div>
+                <h3 style="margin:0 0 3px;">Matched For You (Abuja FCT)</h3>
+                <p style="margin:0;">Verified listings aligned with your active interest pillars.</p>
+              </div>
+              <button type="button" class="btn-sm ghost" style="padding:5px 12px; height:auto; font-size:12px;" onclick="switchView('search')">View All Matching Listings →</button>
+            </div>
+            <div id="interestsMatchedFeed"></div>
+          </div>
+
+          <div class="dash-card">
+            <h3 style="margin:0 0 3px;">Saved Listings / Watchlist</h3>
+            <p style="margin:0 0 12px;">Specific properties you have bookmarked while browsing, ready for Deed Scanner, GIS verification, or Milestone Escrow.</p>
+            <div id="interestsWatchlistWrap"></div>
+          </div>
         </div>
 
-        <!-- PROFILE -->
+        <!-- PROFILE (FULL-WIDTH 2-COLUMN HUB) -->
         <div id="userView-profile" style="display:none;">
-          <div class="dash-card">
-            <h3>Profile</h3>
-            <p>Your verified buyer profile. Gmail is your identity for document sharing and KYC.</p>
-            <div id="profileDetails" style="margin-top:16px;"></div>
+          <div style="margin-bottom:14px;">
+            <h3 style="margin:0 0 4px; font-size:19px; color:#0b1b30;">Buyer Profile &amp; Account Readiness</h3>
+            <p style="margin:0; font-size:13px; color:#475569;">Manage your verified identity, profile picture, contact number, currency preference, and 2-Level KYC readiness.</p>
           </div>
+          <div id="profileDetails"></div>
         </div>
 
         <!-- DEED SCANNER -->
@@ -9444,7 +9816,16 @@
       userShell.classList.add('open');
       document.body.style.overflow = 'hidden';
       renderInterests(); renderProfile(); loadUserKycStatus(); switchView(view);
+      if (window.ApexxDashboardHub && typeof window.ApexxDashboardHub.onUserLoaded === 'function') {
+        window.ApexxDashboardHub.onUserLoaded(u);
+      }
     }
+
+    window.__apexxSyncUserSession = function (updatedUser) {
+      if (!updatedUser) return;
+      session.set(updatedUser);
+      selectedInterests = [...(updatedUser.interests || [])];
+    };
 
     async function loadUserKycStatus() {
       const badge = $('userKycBadge');
@@ -9480,6 +9861,10 @@
           if (msg) msg.innerHTML = '<div class="msg-box msg-err">Enter your ID reference number.</div>';
           return;
         }
+        if (!fileEl || !fileEl.files || !fileEl.files[0]) {
+          if (msg) msg.innerHTML = '<div class="msg-box msg-err">Please upload a clear photo or PDF of your National Identification document.</div>';
+          return;
+        }
         btn.disabled = true; btn.textContent = 'Submitting...';
         if (msg) msg.innerHTML = '';
         try {
@@ -9493,6 +9878,10 @@
             if (msg) msg.innerHTML = `<div class="msg-box msg-ok">${esc(res.message)}</div>`;
             if (fileEl) fileEl.value = '';
             loadUserKycStatus();
+            if (window.ApexxDashboardHub && typeof window.ApexxDashboardHub.onViewSwitch === 'function') {
+              window.ApexxDashboardHub.onViewSwitch('overview');
+              window.ApexxDashboardHub.onViewSwitch('profile');
+            }
           } else {
             if (msg) msg.innerHTML = `<div class="msg-box msg-err">${esc(res.message || 'Submission failed.')}</div>`;
           }
@@ -9534,6 +9923,9 @@
         if (typeof window.loadWalletFeeSchedule === 'function') window.loadWalletFeeSchedule();
       }
       if (view === 'deed' && typeof window.loadUserDocuments === 'function') window.loadUserDocuments();
+      if (window.ApexxDashboardHub && typeof window.ApexxDashboardHub.onViewSwitch === 'function') {
+        window.ApexxDashboardHub.onViewSwitch(view);
+      }
     }
     window.switchView = switchView;
     document.querySelectorAll('.side-link[data-view]').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
@@ -9566,18 +9958,24 @@
       const u = session.get(); if (!u) return;
       const btn = $('saveInterestsBtn');
       const msgEl = $('interestSaveMsg');
+      const toSave = (window.ApexxDashboardHub && typeof window.ApexxDashboardHub.getDraftInterests === 'function')
+        ? window.ApexxDashboardHub.getDraftInterests()
+        : selectedInterests;
       btn.disabled = true; btn.textContent = 'Saving…';
       if (msgEl) msgEl.textContent = '';
       try {
-        const res = await api('/api/interests', { method: 'POST', body: { gmail: u.gmail, interests: selectedInterests } });
-        u.interests = [...selectedInterests]; session.set(u);
+        const res = await api('/api/interests', { method: 'POST', body: { gmail: u.gmail, interests: toSave } });
+        selectedInterests = [...toSave];
+        u.interests = [...toSave]; session.set(u);
+        if (window.ApexxDashboardHub && typeof window.ApexxDashboardHub.markInterestsSaved === 'function') {
+          window.ApexxDashboardHub.markInterestsSaved(toSave);
+        }
         if (msgEl) {
           msgEl.textContent = (res && res.emailed)
-            ? 'Saved — email confirmation sent to you and our admin desk.'
-            : 'Saved';
+            ? 'Email confirmation sent to you and our admin desk.'
+            : 'Saved.';
           setTimeout(() => { if (msgEl) msgEl.textContent = ''; }, 4500);
         }
-        renderProfile();
       } catch (e) {
         if (msgEl) msgEl.textContent = 'Could not save right now.';
       } finally {
@@ -10230,7 +10628,7 @@
           table{width:100%;border-collapse:collapse;margin-top:8px;} th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left;font-size:12.5px;}
           th{background:#f8fafc;} .note{margin-top:20px;padding:12px;background:#f8fafc;border:1px solid #cbd5e1;font-size:11.5px;color:#475569;}
           @media print{.noprint{display:none;}}
-        </style></head><body>
+          </style></head><body>
           <div class="head"><div><h1>APEXXCRESTWAY</h1><div style="font-size:12px;color:#475569;">Pre-Funded Milestone Escrow Agreement Summary</div></div>
           <div style="text-align:right;font-size:12px;"><b>Deal Code:</b> ${esc(dealCode)}<br><b>Generated:</b> ${new Date().toLocaleDateString('en-NG')}</div></div>
           <div style="font-size:13px;"><b>Buyer Account:</b> ${esc(u.gmail || u.email || '—')}<br><b>Total Escrow Schedule Value:</b> ${ngn(total)}</div>
@@ -11201,7 +11599,7 @@
           : `<span style="color:rgba(10,25,47,.45);">${timeLabel(s.timestamp)}</span>`;
         return `
     <div class="admin-member-card ${s.gmail === activeGmail ? 'active' : ''}" data-gmail="${esc(s.gmail)}" data-name="${esc(s.name)}">
-      <div class="admin-member-av">${esc(initials(s.name))}</div>
+      <div class="admin-member-av" style="overflow:hidden;">${s.avatarUrl ? `<img src="${esc(API_BASE + s.avatarUrl)}" alt="" style="width:100%; height:100%; object-fit:cover;">` : esc(initials(s.name))}</div>
       <div class="admin-member-info">
         <div class="name-row">
           <div class="name">${esc(s.name || 'Anonymous Member')}</div>
@@ -11276,6 +11674,15 @@
       $('adminDetailEmail').textContent = gmail;
 
       const s = cachedSignups.find(x => x.gmail === gmail) || {};
+      const avEl = $('adminDetailAvatar');
+      if (avEl) {
+        avEl.style.overflow = 'hidden';
+        if (s.avatarUrl) {
+          avEl.innerHTML = `<img src="${esc(API_BASE + s.avatarUrl)}" alt="" style="width:100%; height:100%; object-fit:cover;">`;
+        } else {
+          avEl.textContent = initials(name);
+        }
+      }
       const badgesHtml = [
         `<span class="admin-pill-badge badge-role">${esc(s.investorType || 'Buyer')}</span>`,
         `<span class="admin-pill-badge badge-kyc">KYC Level ${Math.min(2, Number(s.kycTier || 1))}</span>`,
@@ -11446,6 +11853,9 @@
                     </div>` : ''}
                     ${flags.length ? `<div style="margin-top:8px; font-size:11.5px; color:#991b1b; background:#fef2f2; border:1px solid #fecaca; border-radius:6px; padding:7px 10px;"><b>Flags Detected:</b> ${flags.map(f => esc(f)).join(' · ')}</div>` : ''}
                     ${d.review_notes ? `<div style="margin-top:7px; font-size:11.5px; color:#065f46;"><b>Compliance Desk Note:</b> ${esc(d.review_notes)}</div>` : ''}
+                    <div style="margin-top:10px; padding-top:8px; border-top:1px solid #f1f5f9; display:flex; gap:6px; flex-wrap:wrap;">
+                      <button type="button" onclick="window.updateDocVerdict(${d.id}, 'clear', '${esc(clientMail)}')" class="admin-top-btn" style="padding:4px 10px; font-size:11px; background:#065f46; color:#fff; border-color:#065f46;">Approve (Clear)</button>
+                      <button type="button" onclick="window.updateDocVerdict(${d.id}, 'high_risk', '${esc(clientMail)}')" class="admin-top-btn" style="padding:4px 10px; font-size:11px; border-color:#dc2626; color:#dc2626;">Flag High Risk</button>
                     <div style="margin-top:10px; padding-top:8px; border-top:1px solid #f1f5f9; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                       <button type="button" data-vbtn="clear" onclick="window.updateDocVerdict(${d.id}, 'clear', '${esc(clientMail)}', this)" class="admin-top-btn" style="padding:5px 12px; font-size:11.5px; outline:none; box-shadow:none; background:${d.verdict === 'clear' ? '#065f46' : '#ffffff'}; color:${d.verdict === 'clear' ? '#ffffff' : '#065f46'}; border-color:#065f46;">${d.verdict === 'clear' ? 'Approved (Clear)' : 'Approve (Clear)'}</button>
                       <button type="button" data-vbtn="high_risk" onclick="window.updateDocVerdict(${d.id}, 'high_risk', '${esc(clientMail)}', this)" class="admin-top-btn" style="padding:5px 12px; font-size:11.5px; outline:none; box-shadow:none; background:${d.verdict === 'high_risk' ? '#dc2626' : '#ffffff'}; color:${d.verdict === 'high_risk' ? '#ffffff' : '#dc2626'}; border-color:#dc2626;">${d.verdict === 'high_risk' ? 'Flagged High Risk' : 'Flag High Risk'}</button>
@@ -11603,6 +12013,28 @@
               badge.className = `verdict ${verdict === 'clear' ? 'ok' : verdict === 'high_risk' ? 'bad' : 'warn'}`;
               badge.textContent = verdict === 'high_risk' ? 'HIGH RISK' : verdict.toUpperCase();
             }
+          };
+
+          async function refreshAdminThread() {
+            if (!activeGmail) return;
+            const body = $('adminChatBody'); if (!body) return;
+            try {
+              const d = await api(`/api/messages?gmail=${encodeURIComponent(activeGmail)}&role=admin`);
+              if (d.status === 'success') {
+                renderMessages(body, d.messages || [], 'admin');
+                if (typeof window.updateAdminClientPresenceHeader === 'function') {
+                  window.updateAdminClientPresenceHeader(d.peerLastSeen);
+                }
+                const curMember = cachedSignups.find(x => (x.gmail || x.email || '').toLowerCase() === activeGmail.toLowerCase());
+                if (curMember) {
+                  if (d.peerLastSeen) curMember.lastSeenAt = d.peerLastSeen;
+                  if (curMember.unread > 0) curMember.unread = 0;
+                  renderAdminList();
+                }
+                const chatBadge = $('adminDetailChatBadge');
+                if (chatBadge) chatBadge.style.display = 'none';
+              }
+            } catch (e) { }
           }
           if (clearBtn) {
             const isClear = verdict === 'clear';
@@ -11637,111 +12069,66 @@
       }
     };
 
-    async function refreshAdminThread() {
-      if (!activeGmail) return;
-      const body = $('adminChatBody'); if (!body) return;
-      try {
-        const d = await api(`/api/messages?gmail=${encodeURIComponent(activeGmail)}&role=admin`);
-        if (d.status === 'success') {
-          renderMessages(body, d.messages || [], 'admin');
-          if (typeof window.updateAdminClientPresenceHeader === 'function') {
-            window.updateAdminClientPresenceHeader(d.peerLastSeen);
+          async function sendAdminMessage() {
+            const input = $('adminChatInput'), btn = $('adminChatSendBtn'), text = input.value.trim();
+            if (!activeGmail || (!text && !pendingAdminChatFile)) return;
+            const fileToSend = pendingAdminChatFile;
+            input.value = ''; btn.disabled = true;
+            try {
+              if (fileToSend) {
+                const fd = new FormData();
+                fd.append('file', fileToSend);
+                fd.append('gmail', activeGmail);
+                fd.append('sender', 'admin');
+                if (text) fd.append('text', text);
+                const resp = await fetch(API_BASE + '/api/messages/upload', { method: 'POST', credentials: 'include', body: fd });
+                const res = await resp.json();
+                if (res.status !== 'success') throw new Error(res.message || 'Upload failed');
+                setAdminChatFile(null);
+              } else {
+                await api('/api/messages/send', { method: 'POST', body: { gmail: activeGmail, sender: 'admin', text } });
+              }
+              await refreshAdminThread();
+            } catch (e) {
+              input.value = text;
+            } finally {
+              btn.disabled = false;
+            }
           }
-          const curMember = cachedSignups.find(x => (x.gmail || x.email || '').toLowerCase() === activeGmail.toLowerCase());
-          if (curMember) {
-            if (d.peerLastSeen) curMember.lastSeenAt = d.peerLastSeen;
-            if (curMember.unread > 0) curMember.unread = 0;
-            renderAdminList();
-          }
-          const chatBadge = $('adminDetailChatBadge');
-          if (chatBadge) chatBadge.style.display = 'none';
-        }
-      } catch (e) { }
-    }
 
-    let pendingAdminChatFile = null;
-    function setAdminChatFile(file) {
-      pendingAdminChatFile = file || null;
-      const bar = $('adminChatFilePreview');
-      const lbl = $('adminChatFileLabel');
-      if (bar && lbl) {
-        if (file) {
-          lbl.textContent = `${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`;
-          bar.classList.add('show');
-        } else {
-          lbl.textContent = '';
-          bar.classList.remove('show');
-          if ($('adminChatFileInput')) $('adminChatFileInput').value = '';
-        }
-      }
-    }
-    $('adminChatAttachBtn')?.addEventListener('click', () => $('adminChatFileInput')?.click());
-    $('adminChatFileInput')?.addEventListener('change', e => {
-      const f = e.target.files && e.target.files[0];
-      if (f) setAdminChatFile(f);
-    });
-    $('adminChatFileClear')?.addEventListener('click', () => setAdminChatFile(null));
+          $('adminChatSendBtn')?.addEventListener('click', sendAdminMessage);
+          $('adminChatInput')?.addEventListener('keydown', e => { if (e.key === 'Enter') sendAdminMessage(); });
 
-    async function sendAdminMessage() {
-      const input = $('adminChatInput'), btn = $('adminChatSendBtn'), text = input.value.trim();
-      if (!activeGmail || (!text && !pendingAdminChatFile)) return;
-      const fileToSend = pendingAdminChatFile;
-      input.value = ''; btn.disabled = true;
-      try {
-        if (fileToSend) {
-          const fd = new FormData();
-          fd.append('file', fileToSend);
-          fd.append('gmail', activeGmail);
-          fd.append('sender', 'admin');
-          if (text) fd.append('text', text);
-          const resp = await fetch(API_BASE + '/api/messages/upload', { method: 'POST', credentials: 'include', body: fd });
-          const res = await resp.json();
-          if (res.status !== 'success') throw new Error(res.message || 'Upload failed');
-          setAdminChatFile(null);
-        } else {
-          await api('/api/messages/send', { method: 'POST', body: { gmail: activeGmail, sender: 'admin', text } });
-        }
-        await refreshAdminThread();
-      } catch (e) {
-        input.value = text;
-      } finally {
-        btn.disabled = false;
-      }
-    }
+          /* hidden admin entry: Ctrl+Shift+A */
+          addEventListener('keydown', e => {
+            if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+              e.preventDefault();
+              navigate('admin');
+            }
+          });
 
-    $('adminChatSendBtn')?.addEventListener('click', sendAdminMessage);
-    $('adminChatInput')?.addEventListener('keydown', e => { if (e.key === 'Enter') sendAdminMessage(); });
+          /* ---------- legal modals ---------- */
+          function openModal(id) { $(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
+          function closeModal(id) { $(id).classList.remove('open'); document.body.style.overflow = ''; }
+          document.querySelectorAll('[data-modal]').forEach(b =>
+            b.addEventListener('click', () => openModal(b.dataset.modal + 'Modal')));
+          document.querySelectorAll('[data-close]').forEach(b =>
+            b.addEventListener('click', () => closeModal(b.dataset.close)));
+          ['aboutModal', 'privacyModal', 'termsModal'].forEach(id => {
+            const el = $(id);
+            el.addEventListener('click', e => { if (e.target === el) closeModal(id); });
+          });
+          addEventListener('keydown', e => {
+            if (e.key === 'Escape') ['aboutModal', 'privacyModal', 'termsModal'].forEach(closeModal);
+          });
 
-    /* hidden admin entry: Ctrl+Shift+A */
-    addEventListener('keydown', e => {
-      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
-        e.preventDefault();
-        navigate('admin');
-      }
-    });
-
-    /* ---------- legal modals ---------- */
-    function openModal(id) { $(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
-    function closeModal(id) { $(id).classList.remove('open'); document.body.style.overflow = ''; }
-    document.querySelectorAll('[data-modal]').forEach(b =>
-      b.addEventListener('click', () => openModal(b.dataset.modal + 'Modal')));
-    document.querySelectorAll('[data-close]').forEach(b =>
-      b.addEventListener('click', () => closeModal(b.dataset.close)));
-    ['aboutModal', 'privacyModal', 'termsModal'].forEach(id => {
-      const el = $(id);
-      el.addEventListener('click', e => { if (e.target === el) closeModal(id); });
-    });
-    addEventListener('keydown', e => {
-      if (e.key === 'Escape') ['aboutModal', 'privacyModal', 'termsModal'].forEach(closeModal);
-    });
-
-    /* ---------- URL-Aware Routing on Initial Load (MPA on SPA) ---------- */
-    const initialRoute = getRouteFromPath();
-    navigate(initialRoute, false);
-    window.addEventListener('beforeprint', () => {
-      const pd = $('feePrintDate');
-      if (pd) pd.textContent = 'Printed ' + new Date().toLocaleDateString('en-NG', { year: 'numeric', month: 'short', day: 'numeric' });
-    });
+          /* ---------- URL-Aware Routing on Initial Load (MPA on SPA) ---------- */
+          const initialRoute = getRouteFromPath();
+          navigate(initialRoute, false);
+          window.addEventListener('beforeprint', () => {
+            const pd = $('feePrintDate');
+            if (pd) pd.textContent = 'Printed ' + new Date().toLocaleDateString('en-NG', { year: 'numeric', month: 'short', day: 'numeric' });
+          });
   </script>
   <!-- IN-CHAT UNIVERSAL IMAGE, PDF & DOCUMENT VIEWER MODAL -->
   <div class="chat-preview-modal" id="chatPreviewModal" role="dialog" aria-modal="true"
@@ -11778,10 +12165,65 @@
     </div>
   </div>
 
+  <!-- DEDICATED 2-LEVEL KYC VERIFICATION MODAL -->
+  <div id="kycVerificationModal" class="apexx-hub-modal-backdrop">
+    <div class="apexx-hub-modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:12px;">
+        <div>
+          <h3 style="margin:0 0 4px; font-size:17px; color:#0b1b30;">Identity &amp; KYC Verification (2-Level)</h3>
+          <p style="margin:0; font-size:12.5px; color:#475569;"><b>Level 1 (Email OTP):</b> Complete. <b>Level 2 (National ID):</b> Upload your National ID document below. Your documents are encrypted and reviewed by our compliance team within 24 hours.</p>
+        </div>
+        <button type="button" onclick="window.closeKycModal()" style="background:none; border:1px solid #cbd5e1; border-radius:6px; padding:4px 9px; font-size:12px; font-weight:700; color:#334155; cursor:pointer;">Close</button>
+      </div>
+      <div style="margin-bottom:12px;">
+        <span class="verdict v-review" id="userKycBadge">Level 1 · Email OTP Verified</span>
+      </div>
+      <div class="tool-form two">
+        <div>
+          <label for="userKycDocType">National Identification Document *</label>
+          <select id="userKycDocType">
+            <option value="NIN">National Identity Number (NIN)</option>
+            <option value="International Passport">International Passport</option>
+            <option value="Driver License">Driver's License</option>
+            <option value="Voters Card">Permanent Voter's Card (PVC)</option>
+            <option value="CAC Registration">Corporate CAC Registration</option>
+          </select>
+        </div>
+        <div>
+          <label for="userKycIdRef">ID Reference Number *</label>
+          <input type="text" id="userKycIdRef" placeholder="e.g. NIN / Passport / Licence number">
+        </div>
+      </div>
+      <div class="tool-form" style="margin-top:10px;">
+        <div>
+          <label for="userKycFile">Upload National ID Photo or PDF (Required, max 10 MB) *</label>
+          <input type="file" id="userKycFile" accept="image/*,.pdf" style="padding-top:8px;">
+        </div>
+      </div>
+      <div class="tool-actions" style="margin-top:14px; display:flex; gap:8px;">
+        <button type="button" class="btn-sm" id="userKycSubmitBtn">Submit KYC for Review</button>
+        <button type="button" class="btn-sm ghost" onclick="window.closeKycModal()">Cancel</button>
+      </div>
+      <div id="userKycMsg" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <!-- LISTING DETAIL & VERIFICATION DEEP-LINK MODAL -->
+  <div id="listingDetailModal" class="apexx-hub-modal-backdrop">
+    <div class="apexx-hub-modal-card" style="max-width:640px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span style="font-size:11.5px; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; color:#1d4ed8;">Verified Abuja FCT Listing</span>
+        <button type="button" onclick="window.closeListingDetailModal()" style="background:none; border:1px solid #cbd5e1; border-radius:6px; padding:4px 9px; font-size:12px; font-weight:700; color:#334155; cursor:pointer;">Close</button>
+      </div>
+      <div id="listingDetailBody"></div>
+    </div>
+  </div>
+
   <script src="/js/deed-scanner.js?v=20261218g"></script>
   <script src="/js/fee-calculator.js?v=20261212"></script>
   <script src="/js/admin-data-tools.js?v=20261218g"></script>
   <script src="/js/pwa-notifications.js?v=20261218f"></script>
+  <script src="/js/dashboard-hub.js?v=20261222a"></script>
 </body>
 
 </html>
