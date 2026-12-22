@@ -948,9 +948,20 @@
         if (e.target === lstBackdrop) closeListingDetailModal();
       });
     }
+
+    // Auto-hydrate if user dashboard already opened before dashboard-hub.js finished loading
+    if (typeof window.__apexxGetCurrentUser === 'function') {
+      const existingUser = window.__apexxGetCurrentUser();
+      if (existingUser && !currentUser) {
+        window.ApexxDashboardHub.onUserLoaded(existingUser);
+      }
+    }
   }
 
   window.ApexxDashboardHub = {
+    renderProfile(u) {
+      renderEditableProfileHub(u || currentUser);
+    },
     onUserLoaded(user) {
       if (!user) return;
       currentUser = user;
