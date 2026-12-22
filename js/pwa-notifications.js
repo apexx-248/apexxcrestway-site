@@ -24,8 +24,9 @@
 
   /* ---------- 1. Web Audio System Notification Chime ---------- */
   let audioUnlocked = false;
-  function unlockAudio() {
+  function unlockAudio(e) {
     if (audioUnlocked) return;
+    if (e && e.isTrusted === false) return;
     try {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
@@ -35,10 +36,12 @@
       } else {
         audioUnlocked = true;
       }
+      window.removeEventListener('pointerdown', unlockAudio);
+      window.removeEventListener('keydown', unlockAudio);
     } catch (_) { }
   }
-  window.addEventListener('click', unlockAudio, { once: true, passive: true });
-  window.addEventListener('keydown', unlockAudio, { once: true, passive: true });
+  window.addEventListener('pointerdown', unlockAudio, { passive: true });
+  window.addEventListener('keydown', unlockAudio, { passive: true });
 
   function isSoundMuted() {
     return localStorage.getItem('apexx_sound_muted') === '1';
