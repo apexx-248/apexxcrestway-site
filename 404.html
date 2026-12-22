@@ -6081,24 +6081,36 @@
       }
       #userTopEmail { display: none !important; }
       #userBackBtn { display: none !important; }
+      #userInstallPwaBtn { display: none !important; }
       #userDashboardAdminPill { display: none !important; }
       .user-topbar {
         padding: 8px 10px !important;
         gap: 6px !important;
+        overflow: hidden !important;
       }
       .user-topbar .left {
         gap: 6px !important;
         overflow: hidden;
+        flex: 1 1 auto;
+      }
+      .user-topbar img {
+        height: 24px !important;
+        flex-shrink: 0;
       }
       .user-topbar .title {
-        font-size: 12.5px !important;
+        font-size: 12px !important;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
       }
       .user-topbar .right {
-        gap: 6px !important;
+        gap: 5px !important;
         flex-shrink: 0;
+      }
+      #userLogoutBtn {
+        padding: 0 8px !important;
+        font-size: 11px !important;
+        white-space: nowrap;
       }
       #userShell {
         height: 100dvh !important;
@@ -9987,6 +9999,9 @@
       }
     }
 
+    window.__apexxGetCurrentUser = function () {
+      return session.get();
+    };
     window.__apexxSyncUserSession = function (updatedUser) {
       if (!updatedUser) return;
       session.set(updatedUser);
@@ -10160,6 +10175,10 @@
 
     function renderProfile() {
       const u = session.get(); if (!u) return;
+      if (window.ApexxDashboardHub && typeof window.ApexxDashboardHub.renderProfile === 'function') {
+        window.ApexxDashboardHub.renderProfile(u);
+        return;
+      }
       const row = (k, v) => `<div class="kv-row"><span class="k">${k}</span><span class="v">${esc(v || '—')}</span></div>`;
       const joined = u.createdAt || u.created_at || u.timestamp;
       $('profileDetails').innerHTML =
@@ -10868,24 +10887,36 @@
       }
       #userTopEmail { display: none !important; }
       #userBackBtn { display: none !important; }
+      #userInstallPwaBtn { display: none !important; }
       #userDashboardAdminPill { display: none !important; }
       .user-topbar {
         padding: 8px 10px !important;
         gap: 6px !important;
+        overflow: hidden !important;
       }
       .user-topbar .left {
         gap: 6px !important;
         overflow: hidden;
+        flex: 1 1 auto;
+      }
+      .user-topbar img {
+        height: 24px !important;
+        flex-shrink: 0;
       }
       .user-topbar .title {
-        font-size: 12.5px !important;
+        font-size: 12px !important;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
       }
       .user-topbar .right {
-        gap: 6px !important;
+        gap: 5px !important;
         flex-shrink: 0;
+      }
+      #userLogoutBtn {
+        padding: 0 8px !important;
+        font-size: 11px !important;
+        white-space: nowrap;
       }
       #userShell {
         height: 100dvh !important;
@@ -12695,7 +12726,7 @@
   <script src="/js/fee-calculator.js?v=20261212"></script>
   <script src="/js/admin-data-tools.js?v=20261218g"></script>
   <script src="/js/pwa-notifications.js?v=20261222b"></script>
-  <script src="/js/dashboard-hub.js?v=20261222a"></script>
+  <script src="/js/dashboard-hub.js?v=20261223a"></script>
 </body>
 
 </html>
