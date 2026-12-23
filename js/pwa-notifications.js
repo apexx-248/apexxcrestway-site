@@ -377,20 +377,28 @@
         active = !!sub;
       }
     } catch (_) { }
+    const alertsReady = active || (('Notification' in window) && Notification.permission === 'granted');
     ['userPushToggleBtn', 'adminPushToggleBtn'].forEach((id) => {
       const btn = $id(id);
       if (!btn) return;
+      const controlsWrap = btn.closest('.notif-dd-controls');
+      if (controlsWrap) {
+        controlsWrap.style.display = (alertsReady && !isSoundMuted()) ? 'none' : 'flex';
+      }
       if (!('Notification' in window)) {
         btn.textContent = 'System Alerts Unsupported';
         btn.disabled = true;
-      } else if (active) {
+      } else if (alertsReady) {
         btn.textContent = 'Background Alerts Active';
         btn.classList.add('active-push');
+        btn.style.display = 'none';
       } else if (Notification.permission === 'denied') {
         btn.textContent = 'Alerts Blocked in Browser';
+        btn.style.display = '';
       } else {
         btn.textContent = 'Enable Background Alerts';
         btn.classList.remove('active-push');
+        btn.style.display = '';
       }
     });
   }
