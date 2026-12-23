@@ -227,7 +227,10 @@
         const usdBal = Number(w.usdCents || 0) / 100;
         if ($id('ovWalletNgn')) $id('ovWalletNgn').textContent = `₦${ngnBal.toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
         if ($id('ovWalletUsd')) $id('ovWalletUsd').textContent = `$${usdBal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-        if ($id('ovWalletFx')) $id('ovWalletFx').textContent = `1 USD ≈ ₦${activeFxRate.toLocaleString('en-NG')}`;
+        if ($id('ovWalletFx')) {
+          const fxTag = w.fxIsLive ? 'Live FX' : 'Est. FX';
+          $id('ovWalletFx').textContent = `${fxTag}: 1 USD ≈ ₦${Math.round(activeFxRate).toLocaleString('en-NG')}`;
+        }
 
         const escrowNgn = Number(k.activeEscrowTotalKobo || 0) / 100;
         if ($id('ovKpiEscrowVal')) $id('ovKpiEscrowVal').textContent = `₦${Math.round(escrowNgn).toLocaleString('en-NG')}`;
