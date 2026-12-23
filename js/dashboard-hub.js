@@ -365,7 +365,7 @@
   window.askDeskAboutListing = function (listingId, title) {
     if (typeof window.switchView === 'function') window.switchView('chat');
     setTimeout(() => {
-      const inp = $id('userChatInput');
+      const inp = $id('dashChatInput');
       if (inp) {
         inp.value = `Hello Desk, I would like due diligence and allocation details for Listing #${listingId}: "${title}".`;
         inp.focus();
@@ -376,7 +376,7 @@
   window.requestCustomSourcing = function (queryText) {
     if (typeof window.switchView === 'function') window.switchView('chat');
     setTimeout(() => {
-      const inp = $id('userChatInput');
+      const inp = $id('dashChatInput');
       if (inp) {
         inp.value = `Custom Sourcing Request (Abuja FCT): I am looking for a verified plot or construction package matching "${queryText || 'my criteria'}". Please advise available verified options.`;
         inp.focus();

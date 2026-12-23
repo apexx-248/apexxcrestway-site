@@ -3568,18 +3568,23 @@
 
     .dash-chat-input {
       display: flex;
-      gap: 10px;
-      padding: 14px 18px;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
       background: var(--off);
       border-top: 1px solid var(--line);
+      width: 100%;
+      box-sizing: border-box;
     }
 
     .dash-chat-input input {
-      flex: 1;
+      flex: 1 1 0%;
+      min-width: 0;
+      width: 0;
       height: 42px;
       border-radius: var(--r-tight);
       border: 1px solid var(--line);
-      padding: 0 14px;
+      padding: 0 12px;
       font-size: 14px;
       outline: none;
       background: #fff;
@@ -3587,7 +3592,7 @@
 
     .dash-chat-input button {
       height: 42px;
-      padding: 0 18px;
+      padding: 0 16px;
       border-radius: var(--r-tight);
       background: var(--ink);
       color: #fff;
@@ -3596,6 +3601,8 @@
       font-size: 12.5px;
       font-weight: 700;
       letter-spacing: .02em;
+      flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .dash-chat-empty {
@@ -5304,19 +5311,23 @@
         border-radius: 12px !important;
         box-shadow: 0 14px 36px rgba(8, 24, 48, 0.24) !important;
       }
+
       .notif-list {
         max-height: calc(78vh - 115px) !important;
         overflow-y: auto !important;
         -webkit-overflow-scrolling: touch !important;
       }
+
       .notif-item {
         padding: 12px 14px !important;
       }
+
       #adminSystemMenuBtn {
         width: 34px !important;
         padding: 0 !important;
         justify-content: center !important;
       }
+
       #adminSystemMenuBtn svg {
         margin-right: 0 !important;
       }
@@ -7128,7 +7139,8 @@
             <div class="notif-dd-head">
               <div class="notif-dd-title-row">
                 <span>System Notifications</span>
-                <button type="button" onclick="document.getElementById('userNotifDropdown')?.classList.remove('open')" style="background:none; border:none; color:#475569; font-size:11.5px; font-weight:700; cursor:pointer; padding:2px 6px;">Close</button>
+                <button type="button" onclick="document.getElementById('userNotifDropdown')?.classList.remove('open')"
+                  style="background:none; border:none; color:#475569; font-size:11.5px; font-weight:700; cursor:pointer; padding:2px 6px;">Close</button>
               </div>
               <div class="notif-dd-controls">
                 <button type="button" class="notif-ctrl-btn" id="userPushToggleBtn">Enable Background Alerts</button>
@@ -7283,7 +7295,8 @@
                   <span
                     style="font-size:11px; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; color:#1d4ed8;">Wallet
                     &amp; FX Snapshot</span>
-                  <span id="ovWalletFx" style="font-size:11px; font-weight:700; color:#64748b;">Loading live FX...</span>
+                  <span id="ovWalletFx" style="font-size:11px; font-weight:700; color:#64748b;">Loading live
+                    FX...</span>
                 </div>
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px;">
                   <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px 10px;">
@@ -8620,7 +8633,9 @@
               <div class="notif-dd-head">
                 <div class="notif-dd-title-row">
                   <span>Admin Alerts</span>
-                  <button type="button" onclick="document.getElementById('adminNotifDropdown')?.classList.remove('open')" style="background:none; border:none; color:#475569; font-size:11.5px; font-weight:700; cursor:pointer; padding:2px 6px;">Close</button>
+                  <button type="button"
+                    onclick="document.getElementById('adminNotifDropdown')?.classList.remove('open')"
+                    style="background:none; border:none; color:#475569; font-size:11.5px; font-weight:700; cursor:pointer; padding:2px 6px;">Close</button>
                 </div>
                 <div class="notif-dd-controls">
                   <button type="button" class="notif-ctrl-btn" id="adminPushToggleBtn">Enable Background Alerts</button>
@@ -12782,7 +12797,7 @@
   <script src="/js/deed-scanner.js?v=20261218g"></script>
   <script src="/js/fee-calculator.js?v=20261212"></script>
   <script src="/js/admin-data-tools.js?v=20261218g"></script>
-  <script src="/js/pwa-notifications.js?v=20261222b"></script>
+  <script src="/js/pwa-notifications.js?v=20261223c"></script>
   <script src="/js/dashboard-hub.js?v=20261223b"></script>
 </body>
 
