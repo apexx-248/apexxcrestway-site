@@ -7201,7 +7201,7 @@
             fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="9" />
             <polygon points="15,9 13,13 9,15 11,11" />
-          </svg> Community risk</button>
+          </svg> Area safety &amp; risk</button>
         <button class="side-link" data-view="fees"><svg class="i" width="16" height="16" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
             <rect x="5" y="3" width="14" height="18" rx="1.5" />
@@ -7637,17 +7637,16 @@
           <div id="profileDetails"></div>
         </div>
 
-        <!-- DEED SCANNER -->
+        <!-- DEED SCANNER (Tool 1 — FCT / Abuja AGIS) -->
         <div id="userView-deed" style="display:none;">
           <div class="dash-card deed-scanner-card">
             <div class="deed-scanner-head">
-              <h3>AI Deed Document Scanner</h3>
-              <p>Upload a Deed of Assignment, Certificate of Occupancy, Survey Plan, Governor's Consent, or Excision /
-                Gazette for Cloudflare R2 archival and verification against Nigerian Lands Bureau standards.</p>
+              <h3>AI Deed Document Scanner (FCT / Abuja)</h3>
+              <p>Upload a Deed of Assignment, Certificate of Occupancy (C of O), Survey Plan, Governor's Consent, or Excision / Gazette for Cloudflare R2 archival and verification against FCT / AGIS standards.</p>
             </div>
 
             <form id="deed-scanner-form" class="deed-scanner-form" novalidate>
-              <div class="tool-form two">
+              <div class="tool-form-three">
                 <div>
                   <label for="deed-category">Document Category</label>
                   <select id="deed-category" name="category">
@@ -7659,9 +7658,20 @@
                   </select>
                 </div>
                 <div>
+                  <label for="deed-area-council">Area Council / District (FCT Abuja)</label>
+                  <select id="deed-area-council" name="areaCouncil">
+                    <option value="AMAC" selected>AMAC (Maitama, Guzape, Gwarinpa, Lugbe, Wuse)</option>
+                    <option value="Bwari">Bwari Area Council (Kubwa, Dawaki, Dutse)</option>
+                    <option value="Gwagwalada">Gwagwalada Area Council</option>
+                    <option value="Kuje">Kuje Area Council</option>
+                    <option value="Kwali">Kwali Area Council</option>
+                    <option value="Abaji">Abaji Area Council</option>
+                  </select>
+                </div>
+                <div>
                   <label for="deed-reg-number">Statutory Registration / Plan Number</label>
                   <input type="text" id="deed-reg-number" name="registrationNumber"
-                    placeholder="e.g. 45/45/2024A or LA/2024/0981" autocomplete="off">
+                    placeholder="e.g. FCT/ABUJA/C-OF-O/2026/0418" autocomplete="off">
                 </div>
               </div>
 
@@ -7669,7 +7679,7 @@
                 <div>
                   <label for="deed-notes">Property / Title Reference Notes (Optional)</label>
                   <input type="text" id="deed-notes" name="notes"
-                    placeholder="e.g. Plot 14 Block B, Sapphire Gardens Scheme" autocomplete="off">
+                    placeholder="e.g. Plot 14 Block B, Guzape District, AMAC" autocomplete="off">
                 </div>
               </div>
 
@@ -7716,9 +7726,35 @@
 
             <div class="deed-repo-section">
               <div class="deed-repo-head">
-                <h4>Your Stored Verification Documents</h4>
+                <div>
+                  <h4 style="margin:0;">Your Stored Verification Documents</h4>
+                  <div style="font-size:11.5px; color:#64748b; margin-top:2px;">Click any file name or verdict to inspect the full forensic report or generate a Verification Certificate.</div>
+                </div>
                 <button type="button" class="btn-sm ghost deed-refresh-btn" id="deedRefreshListBtn">Refresh
                   List</button>
+              </div>
+              <div class="tool-form-three" style="margin:10px 0 12px;">
+                <div>
+                  <input type="text" id="deedFilterSearch" placeholder="Search file name, reg number, council...">
+                </div>
+                <div>
+                  <select id="deedFilterCat">
+                    <option value="all" selected>All Categories</option>
+                    <option value="Deed">Deed of Assignment</option>
+                    <option value="Certificate">Certificate of Occupancy (C of O)</option>
+                    <option value="Survey">Survey Plan</option>
+                    <option value="Consent">Governor's Consent</option>
+                    <option value="Excision">Excision / Gazette</option>
+                  </select>
+                </div>
+                <div>
+                  <select id="deedFilterVerdict">
+                    <option value="all" selected>All Verdicts</option>
+                    <option value="clear">Verified (Clear)</option>
+                    <option value="review">Review</option>
+                    <option value="high_risk">High Risk</option>
+                  </select>
+                </div>
               </div>
               <div class="admin-table-wrap">
                 <table class="admin-table" id="deedTable">
@@ -7734,7 +7770,7 @@
                   </thead>
                   <tbody id="deedTableBody">
                     <tr>
-                      <td colspan="7" class="deed-table-empty">Loading documents...</td>
+                      <td colspan="6" class="deed-table-empty">Loading documents...</td>
                     </tr>
                   </tbody>
                 </table>
@@ -7743,22 +7779,28 @@
           </div>
         </div>
 
-        <!-- GIS & CADASTRAL PROJECTION ENGINE (Tool 2) -->
+        <!-- GIS & CADASTRAL PROJECTION ENGINE (Tool 2 — FCT / Abuja · Zone 32N) -->
         <div id="userView-gis" style="display:none;">
           <div class="dash-card">
-            <h3>Cadastral Coordinate Engine & Master Plan Verifier</h3>
-            <p>Convert metric survey beacon coordinates (Minna Datum / Clarke 1880 UTM) to global WGS-84 GPS
-              coordinates, inspect live satellite parcel imagery, and verify boundaries against government committed
-              acquisitions and excision zones.</p>
+            <h3>Cadastral Coordinate Engine &amp; Master Plan Verifier (FCT / Abuja)</h3>
+            <p>Convert metric FCT survey beacon coordinates (Minna Datum · UTM Zone 32N) to WGS-84 GPS, plot multi-beacon polygons with closure and area calculation, and check AGIS / FCDA acquisition zones.</p>
 
-            <div class="gis-mode-tabs">
+            <div class="gis-mode-tabs" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
               <button class="btn-sm" id="gisModeCadastral"
-                style="background:#0A192F; color:#C5A880; border:1px solid #C5A880;">Cadastral Survey Plan (Minna
-                Datum)</button>
+                style="background:#0A192F; color:#C5A880; border:1px solid #C5A880;">Cadastral Survey Plan (Minna Datum)</button>
               <button class="btn-sm ghost" id="gisModeGps">GPS Coordinates (WGS-84)</button>
+              <button class="btn-sm ghost" id="gisModePolygon">Multi-Beacon / Polygon</button>
             </div>
 
-            <!-- CADASTRAL FORM -->
+            <!-- Optional Plot / File Label -->
+            <div class="tool-form" style="margin-bottom:12px;">
+              <div>
+                <label for="gisPlotLabel">Plot / File Label (Optional — makes history easy to read later)</label>
+                <input type="text" id="gisPlotLabel" placeholder="e.g. Guzape Plot 18B · C of O Ref 2026/0418">
+              </div>
+            </div>
+
+            <!-- CADASTRAL FORM (SINGLE POINT) -->
             <div id="gisCadastralFields">
               <div class="tool-form-three">
                 <div>
@@ -7770,11 +7812,9 @@
                   <input type="text" id="gisEasting" placeholder="e.g. 334000.00" value="334000.00">
                 </div>
                 <div>
-                  <label>Nigerian UTM Zone</label>
+                  <label>Active FCT UTM Zone</label>
                   <select id="gisUtmZone">
-                    <option value="32" selected>Zone 32N · Abuja FCT &amp; Central Nigeria (CM 9°E)</option>
-                    <option value="31">Zone 31N · Lagos &amp; West Nigeria (CM 3°E)</option>
-                    <option value="33">Zone 33N · East Nigeria (CM 15°E)</option>
+                    <option value="32" selected>Zone 32N · FCT / Abuja (CM 9°E)</option>
                   </select>
                 </div>
               </div>
@@ -7783,31 +7823,55 @@
             <!-- GPS FORM -->
             <div id="gisGpsFields" style="display:none;">
               <div class="tool-form two">
-                <div><label>Latitude (°N)</label><input type="text" id="gisLat" placeholder="e.g. 6.442311"></div>
-                <div><label>Longitude (°E)</label><input type="text" id="gisLng" placeholder="e.g. 3.433285"></div>
+                <div><label>Latitude (°N)</label><input type="text" id="gisLat" placeholder="e.g. 9.005692"></div>
+                <div><label>Longitude (°E)</label><input type="text" id="gisLng" placeholder="e.g. 7.513316"></div>
               </div>
             </div>
 
+            <!-- MULTI-BEACON / POLYGON FORM -->
+            <div id="gisPolygonFields" style="display:none;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                <span style="font-size:12px; font-weight:700; color:#0b1b30;">Survey Plan Beacon Schedule (Minna Datum · Zone 32N · 3+ Corner Beacons)</span>
+                <button type="button" id="gisAddBeaconBtn" class="btn-sm ghost" style="padding:4px 10px; height:auto; font-size:11.5px;">+ Add Beacon</button>
+              </div>
+              <div class="admin-table-wrap" style="margin-bottom:10px;">
+                <table class="admin-table">
+                  <thead><tr><th>Beacon</th><th>Northing (m)</th><th>Easting (m)</th><th>Action</th></tr></thead>
+                  <tbody id="gisBeaconRows"></tbody>
+                </table>
+              </div>
+              <details style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px 12px; font-size:12px;">
+                <summary style="font-weight:700; color:#1d4ed8; cursor:pointer;">Or Paste Survey Schedule Table / CSV</summary>
+                <textarea id="gisCsvPaste" rows="3" placeholder="PB1, 998500.00, 334000.00&#10;PB2, 998500.00, 334020.00&#10;PB3, 998530.00, 334020.00&#10;PB4, 998530.00, 334000.00" style="width:100%; margin-top:8px; padding:8px; border:1px solid #cbd5e1; border-radius:6px; font-family:monospace; font-size:12px;"></textarea>
+              </details>
+            </div>
+
             <div class="tool-actions" style="margin-top:14px;">
-              <button class="btn-sm" id="gisCheckBtn">Convert & Verify Boundaries</button>
+              <button class="btn-sm" id="gisCheckBtn">Convert &amp; Verify Boundaries</button>
               <button class="btn-sm ghost" id="gisLocateBtn">Use My Device GPS</button>
             </div>
             <div class="result-box" id="gisResult"></div>
-            <div id="gisMapContainer" style="display:none; margin-top:14px;">
+            <div id="gisMapContainer" style="display:none; margin-top:14px; position:relative;">
+              <div style="position:absolute; top:10px; left:10px; z-index:10;">
+                <button type="button" id="gisMapLayersBtn" class="btn-sm" style="padding:5px 11px; height:auto; font-size:11.5px; background:#ffffff; color:#0b1b30; border:1px solid #cbd5e1; box-shadow:0 2px 8px rgba(8,24,48,0.14);">Layers ▾</button>
+                <div id="gisMapLayersMenu" style="display:none; margin-top:6px; background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; box-shadow:0 8px 20px rgba(8,24,48,0.16); font-size:12px; min-width:210px;">
+                  <div style="font-weight:800; color:#0b1b30; margin-bottom:6px;">FCT Master Plan Overlays</div>
+                  <label style="display:flex; align-items:center; gap:7px; margin-bottom:5px; cursor:pointer;"><input type="checkbox" data-layer="acquisitions" checked> Committed Acquisitions</label>
+                  <label style="display:flex; align-items:center; gap:7px; margin-bottom:5px; cursor:pointer;"><input type="checkbox" data-layer="corridors"> Road Corridors &amp; Setbacks</label>
+                  <label style="display:flex; align-items:center; gap:7px; cursor:pointer;"><input type="checkbox" data-layer="green"> Green &amp; Buffer Areas</label>
+                </div>
+              </div>
               <div id="gisMap"
-                style="height:340px; width:100%; border-radius:8px; border:1px solid var(--line); overflow:hidden;">
+                style="height:360px; width:100%; border-radius:8px; border:1px solid var(--line); overflow:hidden;">
               </div>
             </div>
-            <div class="dash-note">Mathematical engine computes full Transverse Mercator reverse projection on the
-              Clarke 1880 RGS Ellipsoid and applies official Molodensky Datum Shift parameters (ΔX=-92m, ΔY=-93m,
-              ΔZ=+122m) established by SURCON and OSGOF.</div>
           </div>
 
           <div class="dash-card" id="gisHistoryCard">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div>
                 <h3 style="margin:0;">Your Recent Coordinate Checks</h3>
-                <p style="margin-top:4px;">Re-open any previously verified plot on the live Mapbox satellite map.</p>
+                <p style="margin-top:4px;">Identical back-to-back checks are deduplicated automatically. Click any label to rename, Re-Plot on Mapbox, or archive.</p>
               </div>
               <button type="button" class="btn-sm ghost" id="gisHistoryRefreshBtn"
                 style="padding:5px 12px; height:auto; font-size:12px;">Refresh History</button>
@@ -7816,32 +7880,27 @@
           </div>
         </div>
 
-        <!-- OMONILE & COMMUNITY RISK PROFILER (Tool 3 — Abuja FCT 5-Pillar Upgrade) -->
+        <!-- AREA SAFETY & LAND RISK CHECK (Tool 3 — Strictly FCT / Abuja) -->
         <div id="userView-omonile" style="display:none;">
           <div class="dash-card">
-            <h3>Community Risk Profiler (Abuja FCT)</h3>
-            <p>Check for land-grabbing history, flood risks, and hidden community levies before you buy.</p>
-            <div class="tool-form omo-search-grid">
+            <h3>Area Safety &amp; Land Risk Check (FCT / Abuja)</h3>
+            <p>Check for land disputes, levy demands, and FCDA/AGIS warnings in FCT areas before committing funds.</p>
+            <div class="tool-form two">
               <div>
-                <label for="omoAreaSelect">Select Abuja FCT Corridor</label>
+                <label for="omoAreaSelect">Select Verified FCT / Abuja Corridor</label>
                 <select id="omoAreaSelect">
-                  <option value="">— Choose a verified Abuja corridor —</option>
-                  <option value="Guzape" selected>Guzape &amp; Guzape II (AMAC, Abuja FCT)</option>
-                  <option value="Lugbe">Lugbe &amp; Airport Road Axis (AMAC, Abuja FCT)</option>
-                  <option value="Maitama II">Maitama II Cadastral Extension (AMAC, Abuja FCT)</option>
-                  <option value="Gwarinpa">Gwarinpa Estate &amp; Life Camp Axis (AMAC, Abuja FCT)</option>
-                  <option value="Katampe Extension">Katampe Extension &amp; Jahi Fringe (AMAC, Abuja FCT)</option>
-                  <option value="Kuje">Kuje Area Council Growth Belt (Abuja FCT)</option>
+                  <option value="">— Choose a verified FCT / Abuja area —</option>
+                  <option value="Guzape" selected>Guzape &amp; Guzape II (AMAC, FCT Abuja)</option>
+                  <option value="Lugbe">Lugbe &amp; Airport Road Axis (AMAC, FCT Abuja)</option>
+                  <option value="Maitama II">Maitama II Cadastral Extension (AMAC, FCT Abuja)</option>
+                  <option value="Gwarinpa">Gwarinpa Estate &amp; Life Camp Axis (AMAC, FCT Abuja)</option>
+                  <option value="Katampe Extension">Katampe Extension &amp; Jahi Fringe (AMAC, FCT Abuja)</option>
+                  <option value="Kuje">Kuje Area Council Growth Belt (FCT Abuja)</option>
                 </select>
               </div>
-              <div>
-                <label for="omoArea">Or Search Custom Area (auto-clears dropdown)</label>
-                <input type="text" id="omoArea"
-                  placeholder="Type any Abuja district or village (e.g. Lokogoma, Apo, Karsana)...">
+              <div style="display:flex; align-items:flex-end;">
+                <button type="button" class="btn-sm" id="omoBtn" style="width:100%; height:42px;">Check FCT Area Safety</button>
               </div>
-            </div>
-            <div class="tool-actions" style="margin-top:14px;">
-              <button type="button" class="btn-sm" id="omoBtn">Check Corridor Risk Profile</button>
             </div>
 
             <!-- Sample Risk Report Preview (visible before first search) -->
@@ -7849,122 +7908,120 @@
               <div class="omo-sample-head">
                 <div>
                   <span
-                    style="font-size:11px; font-weight:800; text-transform:uppercase; color:#1d4ed8; letter-spacing:0.04em;">Sample
-                    Risk Report Preview</span>
-                  <div style="font-size:14px; font-weight:800; color:#081830; margin-top:2px;">Guzape &amp; Guzape II ·
-                    AMAC, Abuja FCT</div>
+                    style="font-size:11px; font-weight:800; text-transform:uppercase; color:#1d4ed8; letter-spacing:0.04em;">Quick Area Safety Preview</span>
+                  <div style="font-size:14px; font-weight:800; color:#081830; margin-top:2px;">Guzape &amp; Guzape II · AMAC, FCT Abuja</div>
                 </div>
                 <button type="button" class="btn-sm ghost" id="omoLoadSampleBtn"
                   style="height:auto; padding:6px 12px; font-size:11.5px;">Run Full Live Check</button>
               </div>
               <div style="font-size:12.5px; color:#334155; line-height:1.5;">
-                Every verified report covers 5 buyer-protection pillars: <b>Overall Risk Rating</b>, <b>Title &amp;
-                  Government Acquisition Status</b>, <b>Hidden Community Levies</b>, <b>Flood &amp; Soil Profile</b>,
-                and <b>Security &amp; Utilities</b> — stamped with the <b>Last Field Audit Date</b>.
+                Every FCT report checks 5 buyer-protection pillars: <b>Overall Safety Tier</b>, <b>AGIS / FCDA Title Status</b>, <b>Community Levy Demands</b>, <b>Flood &amp; Terrain Profile</b>, and <b>Access &amp; Utilities</b>.
               </div>
-              <div class="omo-pillar-grid">
-                <div class="omo-pillar-card">
-                  <h5>1. Overall Rating &amp; Title Status</h5>
-                  <span class="omo-acq-badge">FCDA C of O / AGIS Allocation</span>
-                  <p><b>Moderate Risk:</b> Prime FCDA district with strong AGIS title backing; caution required on
-                    hillside boundary overlaps and unperfected village excisions.</p>
+              <details style="margin-top:10px; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:9px 12px; font-size:12px;">
+                <summary style="font-weight:700; color:#0b1b30; cursor:pointer;">Preview Sample Pillars (Guzape · AMAC)</summary>
+                <div class="omo-pillar-grid" style="margin-top:10px;">
+                  <div class="omo-pillar-card">
+                    <h5>1. Safety Rating &amp; AGIS Title</h5>
+                    <span class="omo-acq-badge">FCDA C of O / AGIS Allocation</span>
+                    <p><b>Moderate Risk:</b> Prime FCDA district with strong AGIS backing; watch for hillside boundary overlaps and unperfected village excisions.</p>
+                  </div>
+                  <div class="omo-pillar-card">
+                    <h5>2. Levies &amp; Terrain</h5>
+                    <p><b>Levies:</b> Minimal inside gated estates; ₦150k–₦400k informal site-clearing claims on fringe plots.<br><b>Terrain:</b> Rocky hillside upland; low flood risk.</p>
+                  </div>
                 </div>
-                <div class="omo-pillar-card">
-                  <h5>2. Levies, Soil &amp; Infrastructure</h5>
-                  <p><b>Levies:</b> Minimal inside gated estates; ₦150k–₦400k informal site-clearing claims on fringe
-                    plots.<br><b>Terrain:</b> Rocky hillside upland; low flood risk, retaining-wall engineering advised
-                    on sloped plots.</p>
-                </div>
-              </div>
+              </details>
             </div>
 
             <div class="result-box" id="omoResult"></div>
-            <div class="dash-note" id="omoRegulatoryFooter">Abuja FCT intelligence compiled from verified field
-              monitoring, SURCON cadastral boundary records, and AGIS / FCDA judicial &amp; land-use audits.</div>
+            <div class="dash-note" id="omoRegulatoryFooter">FCT / Abuja land intelligence compiled from verified field monitoring across all 6 Area Councils (AMAC, Bwari, Gwagwalada, Kuje, Kwali, Abaji) and AGIS / FCDA records.</div>
           </div>
 
-          <!-- Embedded Field Audit Request & Incident Report Card -->
+          <!-- Embedded Field Audit Request, Custom Area Search & Incident Report Card -->
           <div class="dash-card" id="omoReportCard" style="margin-top:16px;">
-            <h3>Request Field Audit or Report Area Incident</h3>
-            <p>Need our compliance desk to inspect an unlisted Abuja district, or observed double-sale claims, community
-              levy demands, or boundary disputes? Submit a structured request below.</p>
-            <div class="tool-form two">
+            <h3>Request Field Audit or Report FCT Area Incident</h3>
+            <p>Looking up an unlisted FCT district or reporting levy demands, boundary disputes, overlapping claims, or FCDA acquisition warnings? Check or submit below.</p>
+            <div class="tool-form two" style="margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid #e2e8f0;">
               <div>
-                <label for="omoReportArea">District / Community Area</label>
+                <label for="omoArea">Search Custom FCT Area (if not in dropdown above)</label>
+                <input type="text" id="omoArea"
+                  placeholder="Type any FCT Abuja district or village (e.g. Lokogoma, Apo, Karsana, Kubwa)...">
+              </div>
+              <div style="display:flex; align-items:flex-end;">
+                <button type="button" class="btn-sm ghost" onclick="document.getElementById('omoBtn')?.click()" style="width:100%; height:42px;">Search Custom FCT Area</button>
+              </div>
+            </div>
+            <div class="tool-form-three">
+              <div>
+                <label for="omoReportArea">FCT District / Community *</label>
                 <input type="text" id="omoReportArea" placeholder="e.g. Lokogoma, Karsana, Apo, Lugbe...">
               </div>
               <div>
-                <label for="omoReportType">Request / Incident Type</label>
+                <label for="omoReportCouncil">FCT Area Council *</label>
+                <select id="omoReportCouncil">
+                  <option value="AMAC" selected>AMAC</option>
+                  <option value="Bwari">Bwari</option>
+                  <option value="Gwagwalada">Gwagwalada</option>
+                  <option value="Kuje">Kuje</option>
+                  <option value="Kwali">Kwali</option>
+                  <option value="Abaji">Abaji</option>
+                </select>
+              </div>
+              <div>
+                <label for="omoReportType">Incident / Request Type *</label>
                 <select id="omoReportType">
-                  <option value="custom_inspection">Request Field Audit for Unlisted Area</option>
-                  <option value="extortion">Community / Youth Levy Demand</option>
-                  <option value="double_allocation">Suspected Double Allocation / Overlapping Sale</option>
-                  <option value="boundary_encroachment">Boundary Encroachment / Customary Dispute</option>
-                  <option value="harassment">Site Work Disruption / Harassment</option>
+                  <option value="levy_demands">Levy Demands (Youth / Community / Site Fees)</option>
+                  <option value="boundary_disputes">Boundary Disputes / Encroachment</option>
+                  <option value="overlapping_claims">Overlapping Claims / Double Allocation</option>
+                  <option value="gov_acquisition">Government Acquisition / FCDA Demolition Risk</option>
+                  <option value="custom_inspection">Request Field Audit for Unlisted FCT Area</option>
                 </select>
               </div>
             </div>
             <div class="tool-form" style="margin-top:12px;">
               <div>
-                <label for="omoReportDesc">Details &amp; Location Reference</label>
+                <label for="omoReportDesc">Details &amp; Location Reference *</label>
                 <textarea id="omoReportDesc" rows="3"
-                  placeholder="Include district, estate/plot reference, and what you want our field team to check or record..."></textarea>
+                  placeholder="Include FCT district, estate/plot reference, and what our field team should check or record..."></textarea>
               </div>
             </div>
             <div class="tool-actions" style="margin-top:14px;">
-              <button type="button" class="btn-sm" id="omoReportBtn">Submit Field Request</button>
+              <button type="button" class="btn-sm" id="omoReportBtn">Submit FCT Field Request</button>
             </div>
             <div id="omoReportMsg" style="margin-top:10px;"></div>
           </div>
         </div>
 
-        <!-- DIRECT-TO-BUYER PRE-FUNDED ESCROW PLANNER (Tool 4) -->
+        <!-- DIRECT-TO-BUYER PRE-FUNDED ESCROW PLANNER (Tool 4 — Streamlined FCT / Abuja) -->
         <div id="userView-fees" style="display:none;">
           <div class="dash-card">
-            <h3>Direct-to-Buyer Pre-Funded Escrow Planner</h3>
-            <p>Plan your Abuja FCT acquisition or construction budget before any work starts. Fund 100% upfront or
-              accumulate in tranches ("pay as you get money") with zero pay-after-service risk.</p>
+            <h3>Direct-to-Buyer Pre-Funded Escrow Planner (FCT / Abuja)</h3>
+            <p>Estimate your total FCT acquisition or construction budget upfront. No work begins until funds are secured in escrow.</p>
 
-            <!-- Top 3-Step Pre-Funded Escrow Strip -->
-            <div class="escrow-steps-strip">
-              <div class="escrow-step-box">
-                <div class="escrow-step-num">Step 1</div>
-                <div class="escrow-step-title">Fund Escrow First</div>
-                <div class="escrow-step-desc">Deposit 100% upfront or build your protected balance in tranches as money
-                  comes in.</div>
-              </div>
-              <div class="escrow-step-box">
-                <div class="escrow-step-num">Step 2</div>
-                <div class="escrow-step-title">Work Starts Only When Funded</div>
-                <div class="escrow-step-desc">No verification, survey, or transfer begins until that stage's funds are
-                  secured in escrow.</div>
-              </div>
-              <div class="escrow-step-box">
-                <div class="escrow-step-num">Step 3</div>
-                <div class="escrow-step-title">Release on Verification</div>
-                <div class="escrow-step-desc">Funds release strictly upon uploaded AGIS searches, SURCON surveys, or
-                  executed deeds.</div>
-              </div>
+            <!-- Slim Single-Line Horizontal Progress Strip -->
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:9px 12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; font-size:12px; font-weight:700; color:#0b1b30; margin:10px 0 14px;">
+              <span><b style="color:#1d4ed8;">1.</b> Fund Escrow First</span>
+              <span style="color:#94a3b8;">→</span>
+              <span><b style="color:#1d4ed8;">2.</b> Work Starts Only When Funded</span>
+              <span style="color:#94a3b8;">→</span>
+              <span><b style="color:#1d4ed8;">3.</b> Release on AGIS / SURCON Verification</span>
             </div>
 
             <div class="fee-sector-tabs" role="tablist" aria-label="Fee Calculator Sectors">
               <button type="button" class="fee-sector-tab active" data-sector="land">Land Acquisition (FCT)</button>
               <button type="button" class="fee-sector-tab" data-sector="real_estate">Real Estate Sale (FCT)</button>
-              <button type="button" class="fee-sector-tab" data-sector="escrow_construction">Escrow Construction
-                (FCT)</button>
-              <button type="button" class="fee-sector-tab" data-sector="legacy">Other States Schedule</button>
+              <button type="button" class="fee-sector-tab" data-sector="escrow_construction">Escrow Construction (FCT)</button>
             </div>
 
-            <!-- TAB 1: LAND (FCT) -->
+            <!-- TAB 1: LAND (FCT) — 4 DIRECT CORE INPUTS -->
             <div id="feePanel-land">
               <div class="fee-grid-3">
                 <div>
                   <label>District Tier (FCT Abuja)</label>
                   <select id="feeLandTier">
-                    <option value="Prime">Prime (3.0x — Maitama, Asokoro, Wuse II, CBD, Guzape)</option>
-                    <option value="Mid" selected>Mid (1.5x — Gwarinpa, Jabi, Utako, Life Camp, Lugbe, Kubwa, Dawaki)
-                    </option>
-                    <option value="Outer">Outer (1.0x — Kuje, Kwali, Abaji, Bwari, Gwagwalada, Karshi)</option>
+                    <option value="Prime">Prime (3.0x — Maitama / Guzape)</option>
+                    <option value="Mid" selected>Mid (1.5x — Gwarinpa / Lugbe)</option>
+                    <option value="Outer">Outer (1.0x — Kuje / Bwari)</option>
                   </select>
                 </div>
                 <div>
@@ -7975,43 +8032,83 @@
                   <label>Plot Size (sqm)</label>
                   <input type="text" id="feeLandSqm" inputmode="numeric" value="600">
                 </div>
-                <div>
-                  <label>Seller's Estimated Gain (₦ · Seller CGT)</label>
-                  <input type="text" id="feeLandSellerGain" inputmode="numeric" value="15,000,000">
+              </div>
+
+              <!-- Live Sticky Summary Preview Card -->
+              <div id="feeLivePreviewCard" style="margin:14px 0; padding:14px 16px; background:#f0f6ff; border:1px solid #bfdbfe; border-radius:10px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                  <span style="font-size:11px; font-weight:800; letter-spacing:0.05em; text-transform:uppercase; color:#1d4ed8;">Live Budget &amp; Tranche Preview</span>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button type="button" class="btn-sm ghost" style="padding:3px 9px; height:auto; font-size:11px;" onclick="window.print()">Save / Share PDF</button>
+                    <button type="button" class="btn-sm ghost" style="padding:3px 9px; height:auto; font-size:11px;" onclick="switchView('deed')">Link to Deed Scanner →</button>
+                  </div>
                 </div>
-                <div>
-                  <label>Timeline / Inflation Buffer (months)</label>
-                  <input type="number" id="feeLandDelay" min="0" max="60" value="3">
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px;">
+                  <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:9px 11px;">
+                    <div style="font-size:11px; color:#64748b; font-weight:700;">Estimated Total Budget</div>
+                    <div id="feeLiveTotal" style="font-size:17px; font-weight:800; color:#0b1b30; margin-top:2px;">₦56,250,000</div>
+                  </div>
+                  <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:9px 11px;">
+                    <div style="font-size:11px; color:#64748b; font-weight:700;">Statutory &amp; Hidden Fees</div>
+                    <div id="feeLiveHidden" style="font-size:17px; font-weight:800; color:#1d4ed8; margin-top:2px;">~₦6,250,000</div>
+                  </div>
+                  <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:9px 11px;">
+                    <div style="font-size:11px; color:#64748b; font-weight:700;">Stage 1 Verification Tranche</div>
+                    <div id="feeLiveStage1" style="font-size:15px; font-weight:800; color:#065f46; margin-top:2px;">Start with ~₦1,250,000</div>
+                  </div>
                 </div>
-                <div>
-                  <label>Rate Scenario</label>
-                  <select id="feeLandScenario">
-                    <option value="min">Minimum (Conservative Low)</option>
-                    <option value="default" selected>Default (Market Midpoint)</option>
-                    <option value="max">Maximum (Conservative High)</option>
-                  </select>
+                <div style="margin-top:9px; font-size:11.5px; color:#334155;">
+                  <b>Milestone Release Sequence:</b> Stage 1 (AGIS Search → SURCON Survey → Legal Review) → Stage 2 (Land Transfer &amp; Executed Deed) → Stage 3 (C of O Perfection &amp; Site Clearing).
                 </div>
               </div>
 
+              <!-- Collapsible Advanced Assumptions & Optional Seller CGT -->
+              <details style="margin:12px 0; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 14px;">
+                <summary style="font-size:12.5px; font-weight:700; color:#0b1b30; cursor:pointer;">Advanced Assumptions &amp; Optional Seller CGT</summary>
+                <div style="margin-top:10px;">
+                  <label style="display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; color:#0b1b30; margin-bottom:10px; cursor:pointer;">
+                    <input type="checkbox" id="feeIncludeCgtToggle">
+                    + Include Seller CGT estimate (optional — seller's tax obligation)
+                  </label>
+                  <div class="fee-grid-3">
+                    <div id="feeSellerGainWrap" style="display:none;">
+                      <label>Seller's Estimated Gain (₦)</label>
+                      <input type="text" id="feeLandSellerGain" inputmode="numeric" value="15,000,000">
+                    </div>
+                    <div>
+                      <label>Inflation Buffer (months)</label>
+                      <input type="number" id="feeLandDelay" min="0" max="60" value="3">
+                    </div>
+                    <div>
+                      <label>Rate Scenario</label>
+                      <select id="feeLandScenario">
+                        <option value="min">Low Estimate</option>
+                        <option value="default" selected>Default (Midpoint)</option>
+                        <option value="max">High Estimate</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
               <!-- Funding Mode Selector (100% Upfront vs Pay-As-You-Earn Tranche) -->
               <div class="fee-funding-box">
-                <div style="font-size:12px; font-weight:800; color:#081830;">Escrow Funding Mode</div>
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                  <div style="font-size:12px; font-weight:800; color:#081830;">Escrow Funding Mode</div>
+                  <span style="font-size:11.5px; color:#065f46; font-weight:700;">Tranche tip: Start with ₦1,250,000–₦2,500,000 for Stage 1 verification</span>
+                </div>
                 <div class="fee-funding-modes">
-                  <button type="button" class="fee-mode-btn active" data-funding-mode="upfront">100% Upfront
-                    Deposit</button>
-                  <button type="button" class="fee-mode-btn" data-funding-mode="tranche">Pay-As-You-Earn / Tranche
-                    Funding</button>
+                  <button type="button" class="fee-mode-btn active" data-funding-mode="upfront">100% Upfront Deposit</button>
+                  <button type="button" class="fee-mode-btn" data-funding-mode="tranche">Pay-As-You-Earn / Tranche Funding</button>
                 </div>
                 <div id="feeTrancheInputs" class="fee-grid-3" style="display:none; margin-top:12px;">
                   <div>
                     <label for="feeEscrowDeposit">Current / Initial Escrow Deposit (₦)</label>
-                    <input type="text" id="feeEscrowDeposit" inputmode="numeric" value="4,500,000"
-                      placeholder="e.g. 4,500,000">
+                    <input type="text" id="feeEscrowDeposit" inputmode="numeric" value="2,500,000" placeholder="e.g. 2,500,000">
                   </div>
                   <div>
                     <label for="feeEscrowTopup">Planned Monthly Top-Up (₦, Optional)</label>
-                    <input type="text" id="feeEscrowTopup" inputmode="numeric" value="2,500,000"
-                      placeholder="e.g. 2,500,000">
+                    <input type="text" id="feeEscrowTopup" inputmode="numeric" value="2,500,000" placeholder="e.g. 2,500,000">
                   </div>
                   <div>
                     <label for="feeFundingCurrency">Funding Currency (Wallet &amp; FX)</label>
@@ -10487,53 +10584,43 @@
     });
 
     $('gisCheckBtn').addEventListener('click', async () => {
+      if (window.__apexxGisMode === 'polygon' && window.ApexxGisEngine) {
+        return window.ApexxGisEngine.runPolygonCheck();
+      }
       const box = $('gisResult');
+      const plotLabel = ($('gisPlotLabel')?.value || '').trim();
       let body = {};
 
       if (gisMode === 'cadastral' && $('gisNorthing')) {
         const northing = parseFloat($('gisNorthing').value);
         const easting = parseFloat($('gisEasting').value);
-        const utmZone = parseInt($('gisUtmZone').value, 10);
+        const utmZone = parseInt($('gisUtmZone').value, 10) || 32;
         if (Number.isNaN(northing) || Number.isNaN(easting)) {
           return showError(box, 'Enter valid Northing and Easting metric coordinates from your survey plan.');
         }
-        body = { northing, easting, utm_zone: utmZone };
+        body = { northing, easting, utm_zone: utmZone, plotLabel };
       } else {
         const lat = parseFloat($('gisLat').value);
         const lng = parseFloat($('gisLng').value);
         if (Number.isNaN(lat) || Number.isNaN(lng)) {
           return showError(box, 'Enter both Latitude and Longitude decimal coordinates.');
         }
-        body = { lat, lng };
+        body = { lat, lng, utm_zone: 32, plotLabel };
       }
 
       box.className = 'result-box show';
-      box.innerHTML = 'Computing Transverse Mercator projection & querying GIS acquisition boundaries…';
+      box.innerHTML = 'Computing Transverse Mercator projection (Zone 32N · FCT Abuja) & querying GIS acquisition boundaries…';
 
       try {
         const d = await api('/api/tools/gis-check', { method: 'POST', body });
         if (d.status !== 'success') return showError(box, d.message || 'Geodetic projection check failed.');
 
         const isAcq = d.isGovernmentAcquisition;
-        const cls = isAcq ? 'v-risk' : (d.zoneType === 'excision' || d.zoneType === 'gazetted' ? 'v-review' : 'v-clear');
         const label = isAcq ? 'Committed Government Acquisition (High Risk)' : (d.zoneType === 'excision' ? 'Gazetted Excision Zone' : 'Free / Allocable Title');
 
-        const mapsBtn = `<a href="${d.googleMapsUrl}" target="_blank" rel="noopener" class="btn-sm" style="display:inline-flex; align-items:center; gap:6px; font-size:11.5px; padding:6px 12px; margin-right:8px; text-decoration:none; background:#0A192F; color:#C5A880; border:1px solid #C5A880;">
-        <svg class="i" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11" /></svg> Google Maps Pin
-    </a>`;
-        const osmBtn = `<a href="${d.osmUrl}" target="_blank" rel="noopener" class="btn-sm ghost" style="display:inline-flex; align-items:center; gap:6px; font-size:11.5px; padding:6px 12px; text-decoration:none;">
-        OpenStreetMap Terrain
-    </a>`;
-
-        box.innerHTML = `
-      <span class="verdict ${cls}">${label}</span>
-      <div class="kv-row" style="margin-top:12px;"><span class="k">Converted WGS-84 GPS</span><span class="v" style="font-family:var(--mono);">${d.lat.toFixed(6)}° N, ${d.lng.toFixed(6)}° E</span></div>
-      ${d.resolvedLocation ? `<div class="kv-row"><span class="k">Resolved Location (Mapbox)</span><span class="v">${esc(d.resolvedLocation)}</span></div>` : ''}
-      ${d.northing ? `<div class="kv-row"><span class="k">Minna UTM Datum</span><span class="v" style="font-family:var(--mono);">N: ${d.northing.toLocaleString()}m | E: ${d.easting.toLocaleString()}m (Zone ${d.utmZone}N)</span></div>` : ''}
-      <div class="kv-row"><span class="k">Master Plan Zone</span><span class="v">${esc(d.matchedZone || 'Unclassified Freehold Territory')}</span></div>
-      <div class="kv-row"><span class="k">Acquisition Status</span><span class="v" style="font-weight:700; color:${isAcq ? '#dc2626' : '#059669'};">${isAcq ? 'Active Government Setback' : 'No Infrastructure Conflict'}</span></div>
-      <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:8px;">${mapsBtn}${osmBtn}</div>
-    `;
+        if (window.ApexxGisEngine && typeof window.ApexxGisEngine.setLastSinglePoint === 'function') {
+          window.ApexxGisEngine.setLastSinglePoint(d);
+        }
 
         if (d.mapboxToken) window.MAPBOX_TOKEN = d.mapboxToken;
         renderGisSatelliteMap(d.lat, d.lng, `${label} (${d.lat.toFixed(5)}°, ${d.lng.toFixed(5)}°)`);
@@ -10543,31 +10630,41 @@
       }
     });
 
-    async function loadGisHistory() {
-      const wrap = $('gisHistoryWrap');
-      if (!wrap) return;
+    window.replotGisCheck = function (lat, lng) {
+      if ($('gisModeGps')) $('gisModeGps').click();
+      if ($('gisLat')) $('gisLat').value = Number(lat).toFixed(6);
+      if ($('gisLng')) $('gisLng').value = Number(lng).toFixed(6);
+      if ($('gisCheckBtn')) $('gisCheckBtn').click();
+    };
+
+    window.renderGisMapWithPolygon = function (d, polyCoords, layers) {
+      if (d.mapboxToken) window.MAPBOX_TOKEN = d.mapboxToken;
+      renderGisSatelliteMap(d.lat, d.lng, `${d.plotLabel || 'FCT Abuja Polygon'} (${Number(d.areaSqm || 0).toLocaleString()} sqm)`);
       try {
-        const d = await api('/api/gis/history');
-        const list = d.checks || [];
-        wrap.innerHTML = list.length ? `
-          <div class="admin-table-wrap">
-            <table class="admin-table">
-              <thead><tr><th>Date</th><th>WGS-84 Coordinates</th><th>Zone / Verdict</th><th>Action</th></tr></thead>
-              <tbody>
-                ${list.map(c => `
-                  <tr>
-                    <td style="font-size:11.5px;">${timeLabel(c.created_at)}</td>
-                    <td style="font-family:var(--mono); font-size:11.5px;">${Number(c.converted_lat || 0).toFixed(5)}, ${Number(c.converted_lng || 0).toFixed(5)}</td>
-                    <td><span class="mat-pill">${esc(c.matched_zone || (c.zone_type || 'uncommitted').replace(/_/g, ' '))}</span></td>
-                    <td><button type="button" class="btn-sm ghost" style="padding:3px 9px; height:auto; font-size:11px;" onclick="window.inspectListingOnGis(${Number(c.converted_lat)}, ${Number(c.converted_lng)})">Re-Plot</button></td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-        ` : '<div class="dash-note" style="margin-top:0;">No coordinate checks saved yet. Run a check above to build your parcel history.</div>';
-      } catch (_) {
-        wrap.innerHTML = '<div class="dash-note" style="margin-top:0;">Log in to view your saved coordinate checks.</div>';
+        if (typeof gisMapInstance !== 'undefined' && gisMapInstance && polyCoords && polyCoords.length >= 3) {
+          const addPoly = () => {
+            if (typeof gisMapInstance.getSource === 'function') {
+              const ring = polyCoords.map(p => [p.lng, p.lat]);
+              ring.push([polyCoords[0].lng, polyCoords[0].lat]);
+              const fc = { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] }, properties: {} }] };
+              if (gisMapInstance.getSource('apexx-plot-poly')) {
+                gisMapInstance.getSource('apexx-plot-poly').setData(fc);
+              } else {
+                gisMapInstance.addSource('apexx-plot-poly', { type: 'geojson', data: fc });
+                gisMapInstance.addLayer({ id: 'apexx-plot-poly-fill', type: 'fill', source: 'apexx-plot-poly', paint: { 'fill-color': '#1d4ed8', 'fill-opacity': 0.25 } });
+                gisMapInstance.addLayer({ id: 'apexx-plot-poly-line', type: 'line', source: 'apexx-plot-poly', paint: { 'line-color': '#1d4ed8', 'line-width': 2.5 } });
+              }
+            }
+          };
+          if (gisMapInstance.isStyleLoaded && gisMapInstance.isStyleLoaded()) addPoly();
+          else if (gisMapInstance.once) gisMapInstance.once('load', addPoly);
+        }
+      } catch (_) { }
+    };
+
+    async function loadGisHistory() {
+      if (window.ApexxGisEngine && typeof window.ApexxGisEngine.loadEnhancedGisHistory === 'function') {
+        return window.ApexxGisEngine.loadEnhancedGisHistory();
       }
     }
     $('gisHistoryRefreshBtn')?.addEventListener('click', loadGisHistory);
@@ -10727,10 +10824,11 @@
         const btn = $('omoReportBtn');
         const msgBox = $('omoReportMsg');
         const area = $('omoReportArea') ? $('omoReportArea').value.trim() : '';
-        const issueType = $('omoReportType') ? $('omoReportType').value : 'extortion';
+        const areaCouncil = $('omoReportCouncil') ? $('omoReportCouncil').value : 'AMAC';
+        const issueType = $('omoReportType') ? $('omoReportType').value : 'levy_demands';
         const description = $('omoReportDesc') ? $('omoReportDesc').value.trim() : '';
         if (!area || !description) {
-          if (msgBox) msgBox.innerHTML = '<div class="msg-box msg-err">Enter both the corridor/area name and verifiable details.</div>';
+          if (msgBox) msgBox.innerHTML = '<div class="msg-box msg-err">Enter both the FCT area/district name and verifiable details.</div>';
           return;
         }
         btn.disabled = true;
@@ -10739,7 +10837,7 @@
         try {
           const res = await api('/api/tools/omonile-report', {
             method: 'POST',
-            body: { area, issueType, description }
+            body: { area, areaCouncil, issueType, description }
           });
           if (res && res.status === 'success') {
             if (msgBox) msgBox.innerHTML = `<div class="msg-box msg-ok">${esc(res.message || 'Field report submitted for moderation.')}</div>`;
@@ -10755,6 +10853,33 @@
         }
       });
     }
+
+    /* Tool 4 Live Sticky Summary Preview & Optional Seller CGT Toggle */
+    function updateFeeLivePreview() {
+      const val = parseFloat(($('feeLandValue')?.value || '0').replace(/[^0-9.]/g, '')) || 0;
+      const sqm = parseFloat(($('feeLandSqm')?.value || '600').replace(/[^0-9.]/g, '')) || 600;
+      const tier = $('feeLandTier')?.value || 'Mid';
+      const tierMult = tier === 'Prime' ? 3.0 : tier === 'Outer' ? 1.0 : 1.5;
+      const statutoryPct = 0.105; // AGIS consent, stamp duty, legal, deed execution baseline
+      const surveyAndSearch = Math.round(350000 + (sqm * 450 * tierMult));
+      const hiddenEst = Math.round(val * statutoryPct + surveyAndSearch);
+      const totalEst = val + hiddenEst;
+      const stage1Est = Math.max(850000, Math.round(surveyAndSearch + val * 0.015));
+      if ($('feeLiveTotal')) $('feeLiveTotal').textContent = '₦' + totalEst.toLocaleString('en-NG');
+      if ($('feeLiveHidden')) $('feeLiveHidden').textContent = '~₦' + hiddenEst.toLocaleString('en-NG');
+      if ($('feeLiveStage1')) $('feeLiveStage1').textContent = 'Start with ~₦' + stage1Est.toLocaleString('en-NG');
+    }
+    ['feeLandValue', 'feeLandSqm', 'feeLandTier'].forEach((id) => {
+      const el = $(id);
+      if (el) el.addEventListener(id === 'feeLandTier' ? 'change' : 'input', updateFeeLivePreview);
+    });
+    if ($('feeIncludeCgtToggle')) {
+      $('feeIncludeCgtToggle').addEventListener('change', () => {
+        const w = $('feeSellerGainWrap');
+        if (w) w.style.display = $('feeIncludeCgtToggle').checked ? 'block' : 'none';
+      });
+    }
+    updateFeeLivePreview();
 
     /* Tool 4 (3-Sector FCT Fee Calculators & Linked Reserves) moved cleanly to /js/fee-calculator.js */
 
@@ -12794,7 +12919,39 @@
     </div>
   </div>
 
-  <script src="/js/deed-scanner.js?v=20261218g"></script>
+  <!-- DEED SCANNER EXPANDABLE FORENSIC REPORT MODAL -->
+  <div id="deedReportModal" class="apexx-hub-modal-backdrop" onclick="if(event.target===this) window.closeDeedReportModal()">
+    <div class="apexx-hub-modal-card" style="max-width:620px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span style="font-size:11.5px; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; color:#1d4ed8;">FCT / AGIS Document Verification Report</span>
+        <button type="button" onclick="window.closeDeedReportModal()" style="background:none; border:1px solid #cbd5e1; border-radius:6px; padding:4px 9px; font-size:12px; font-weight:700; color:#334155; cursor:pointer;">Close</button>
+      </div>
+      <div id="deedReportModalBody"></div>
+    </div>
+  </div>
+
+  <!-- DEED SCANNER GUARDED SOFT-DELETE CONFIRMATION MODAL -->
+  <div id="deedDeleteModal" class="apexx-hub-modal-backdrop" onclick="if(event.target===this) window.closeDeedDeleteModal()">
+    <div class="apexx-hub-modal-card" style="max-width:460px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span style="font-size:13px; font-weight:800; color:#991b1b;">Remove Document from Active Table</span>
+        <button type="button" onclick="window.closeDeedDeleteModal()" style="background:none; border:1px solid #cbd5e1; border-radius:6px; padding:4px 9px; font-size:12px; font-weight:700; color:#334155; cursor:pointer;">Cancel</button>
+      </div>
+      <p id="deedDeleteInfo" style="font-size:13px; color:#334155; line-height:1.5; margin:0 0 12px;"></p>
+      <div style="margin-bottom:12px;">
+        <label for="deedDeleteReason" style="display:block; font-size:12px; font-weight:700; color:#0b1b30; margin-bottom:4px;">Reason for removing (optional, stored in audit log)</label>
+        <input type="text" id="deedDeleteReason" placeholder="e.g. Duplicate test upload or wrong file" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:7px; font-size:12.5px;">
+      </div>
+      <div id="deedDeleteMsg" style="font-size:12px; font-weight:700; margin-bottom:10px;"></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="btn-sm ghost" onclick="window.closeDeedDeleteModal()">Cancel</button>
+        <button type="button" id="deedConfirmDeleteBtn" class="btn-sm" style="background:#dc2626; border-color:#dc2626;">Confirm Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/deed-scanner.js?v=20261231a"></script>
+  <script src="/js/gis-engine.js?v=20261231a"></script>
   <script src="/js/fee-calculator.js?v=20261212"></script>
   <script src="/js/admin-data-tools.js?v=20261218g"></script>
   <script src="/js/pwa-notifications.js?v=20261223c"></script>
