@@ -111,7 +111,7 @@
     const titleFeeOn = items.some(i => (i.code === 'L01' || i.code === 'L07') && i.included);
     const conflictAlertHtml = (l12On && titleFeeOn)
       ? `<div class="fee-conflict-alert">
-           <b>Title vs. Community Levy Check (L12):</b> You enabled <b>Community / Omonile Settlement (L12)</b> alongside AGIS Title Search / C of O fees (L01/L07). Gazetted or FCDA-allocated plots in Abuja normally do not require omonile settlements. Check the <button type="button" style="background:none; border:none; color:#991b1b; font-weight:800; text-decoration:underline; cursor:pointer; padding:0;" onclick="switchView('omonile')">Community Risk Profiler</button> before keeping L12 enabled.
+           <b>Title vs. Community Levy Check (L12):</b> You enabled <b>Community / Omonile Settlement (L12)</b> alongside AGIS Title Search / C of O fees (L01/L07). Gazetted or FCDA-allocated plots in Abuja normally do not require omonile settlements. Check <button type="button" style="background:none; border:none; color:#991b1b; font-weight:800; text-decoration:underline; cursor:pointer; padding:0;" onclick="switchView('omonile')">Area Safety &amp; Land Risk Check</button> before keeping L12 enabled.
          </div>`
       : '';
 
@@ -266,7 +266,7 @@
         </button>
         <button type="button" class="btn-sm ghost" onclick="switchView('deed')">Verify Title (Deed Scanner)</button>
         <button type="button" class="btn-sm ghost" onclick="switchView('gis')">Check Plot (GIS Coordinates)</button>
-        <button type="button" class="btn-sm ghost" onclick="switchView('omonile')">Check Area (Community Risk)</button>
+        <button type="button" class="btn-sm ghost" onclick="switchView('omonile')">Check Area Safety &amp; Risk</button>
       </div>
 
       ${buildTrancheCard(1, 'Verification & Protection (Fund First)', 'Protects your capital before committing major purchase funds — AGIS search, SURCON survey & legal due diligence.', t1Items, t1Total, t1Unlocked, false)}

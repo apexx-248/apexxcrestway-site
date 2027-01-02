@@ -338,7 +338,7 @@
         <button type="button" class="btn-sm ghost" style="font-size:11.5px; padding:5px 10px; height:auto;" onclick="window.toggleBookmarkListing(${Number(item.id)}, this)">${isSaved ? 'Saved in Watchlist' : 'Save to My Interests'}</button>
         <button type="button" class="btn-sm ghost" style="font-size:11.5px; padding:5px 10px; height:auto;" onclick="window.closeListingDetailModal(); switchView('deed')">Inspect Title in Deed Scanner →</button>
         <button type="button" class="btn-sm ghost" style="font-size:11.5px; padding:5px 10px; height:auto;" onclick="window.closeListingDetailModal(); switchView('gis')">Verify GIS Coordinates →</button>
-        <button type="button" class="btn-sm ghost" style="font-size:11.5px; padding:5px 10px; height:auto;" onclick="window.closeListingDetailModal(); switchView('omonile')">Check Community Risk →</button>
+        <button type="button" class="btn-sm ghost" style="font-size:11.5px; padding:5px 10px; height:auto;" onclick="window.closeListingDetailModal(); switchView('omonile')">Check Area Safety &amp; Risk →</button>
       </div>
     `;
     modal.style.display = 'flex';
@@ -402,7 +402,11 @@
       list = list.filter(x => `${x.title || ''} ${x.location || ''} ${x.lga || ''} ${x.title_ref || ''} ${x.description || ''}`.toLowerCase().includes(q));
     }
     if (cat !== 'all') {
-      list = list.filter(x => String(x.category || 'land').toLowerCase() === cat);
+      list = list.filter(x => {
+        const c = String(x.category || 'land').toLowerCase();
+        if (cat === 'real_estate_sale') return c === 'real_estate_sale' || c === 'real_estate';
+        return c === cat;
+      });
     }
     if (badge !== 'all') {
       list = list.filter(x => String(x.verification_badge || '').toLowerCase() === badge);

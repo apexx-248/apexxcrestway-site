@@ -6044,7 +6044,7 @@
 
     /* ===== DASHBOARD HUB UPGRADE: MOBILE DRAWER, OVERVIEW, LISTINGS, PROFILE & MODALS ===== */
     .user-mob-menu-btn {
-      display: none;
+      display: none !important;
       align-items: center;
       gap: 6px;
       background: rgba(255, 255, 255, 0.1);
@@ -6055,6 +6055,24 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+    }
+    /* Prestige Navy / Institutional Metallic Gold / White Action Buttons */
+    #userShell .btn-sm:not(.ghost):not(.deed-clear-file-btn),
+    #kycVerificationModal .btn-sm:not(.ghost),
+    #listingDetailModal .btn-sm:not(.ghost),
+    #deedReportModal .btn-sm:not(.ghost) {
+      background: #C5A86F;
+      color: #081830;
+      border: 1px solid #B08D4C;
+      font-weight: 800;
+    }
+    #userShell .btn-sm:not(.ghost):not(.deed-clear-file-btn):hover:not(:disabled),
+    #kycVerificationModal .btn-sm:not(.ghost):hover:not(:disabled),
+    #listingDetailModal .btn-sm:not(.ghost):hover:not(:disabled),
+    #deedReportModal .btn-sm:not(.ghost):hover:not(:disabled) {
+      background: #B8934A;
+      color: #081830;
+      border-color: #9C7A3B;
     }
 
     .user-topbar {
@@ -6688,7 +6706,7 @@
                 <line x1="3" y1="20" x2="21" y2="20" />
               </svg></div>
             <h3>Proprietary data</h3>
-            <p>Every verified plot, community risk profile, price point and contractor rating builds a dataset nobody
+            <p>Every verified plot, area safety profile, price point and contractor rating builds a dataset nobody
               else can copy.</p>
             <ul>
               <li>10k+ plots mapped, 24-month target</li>
@@ -7353,15 +7371,15 @@
                   1 · Due Diligence</span>
                 <h4 style="margin:3px 0 4px; font-size:15.5px; color:#0b1b30;">Lands &amp; Real Estate Verification</h4>
                 <p style="margin:0; font-size:12.5px; color:#475569;">Verify titles, confirm Abuja FCT boundaries,
-                  assess community risk, and estimate all-in statutory costs before paying.</p>
+                  assess area safety &amp; land risk, and estimate all-in statutory costs before paying.</p>
               </div>
               <div class="ov-stack-links">
                 <button type="button" class="ov-stack-btn" onclick="switchView('deed')"><span>Scan a Title Deed (AI
                     Vision)</span><span>→</span></button>
                 <button type="button" class="ov-stack-btn" onclick="switchView('gis')"><span>Verify GIS Coordinates (UTM
                     32N)</span><span>→</span></button>
-                <button type="button" class="ov-stack-btn" onclick="switchView('omonile')"><span>Check Abuja Community
-                    Risk</span><span>→</span></button>
+                <button type="button" class="ov-stack-btn" onclick="switchView('omonile')"><span>Check FCT Area Safety
+                    &amp; Risk</span><span>→</span></button>
                 <button type="button" class="ov-stack-btn" onclick="switchView('fees')"><span>Calculate Hidden Fees
                     &amp; Tranches</span><span>→</span></button>
                 <button type="button" class="ov-stack-btn" onclick="switchView('search')"><span>Browse Verified Abuja
@@ -7451,7 +7469,8 @@
                 <select id="dashSearchCat">
                   <option value="all" selected>All Categories</option>
                   <option value="land">Land / Plots</option>
-                  <option value="real_estate">Completed Real Estate</option>
+                  <option value="real_estate_sale">Houses — For Sale</option>
+                  <option value="real_estate_rent">Houses — For Rent</option>
                   <option value="construction">Off-Plan / Construction</option>
                 </select>
               </div>
@@ -7522,6 +7541,8 @@
                 <label for="userLstCategory">Category</label>
                 <select id="userLstCategory">
                   <option value="land" selected>Land / Plot</option>
+                  <option value="real_estate_sale">House — For Sale</option>
+                  <option value="real_estate_rent">House — For Rent</option>
                   <option value="construction">Turnkey / Construction Project</option>
                 </select>
               </div>
@@ -7937,20 +7958,10 @@
             <div class="dash-note" id="omoRegulatoryFooter">FCT / Abuja land intelligence compiled from verified field monitoring across all 6 Area Councils (AMAC, Bwari, Gwagwalada, Kuje, Kwali, Abaji) and AGIS / FCDA records.</div>
           </div>
 
-          <!-- Embedded Field Audit Request, Custom Area Search & Incident Report Card -->
+          <!-- Embedded Field Audit Request & Incident Report Card -->
           <div class="dash-card" id="omoReportCard" style="margin-top:16px;">
             <h3>Request Field Audit or Report FCT Area Incident</h3>
-            <p>Looking up an unlisted FCT district or reporting levy demands, boundary disputes, overlapping claims, or FCDA acquisition warnings? Check or submit below.</p>
-            <div class="tool-form two" style="margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid #e2e8f0;">
-              <div>
-                <label for="omoArea">Search Custom FCT Area (if not in dropdown above)</label>
-                <input type="text" id="omoArea"
-                  placeholder="Type any FCT Abuja district or village (e.g. Lokogoma, Apo, Karsana, Kubwa)...">
-              </div>
-              <div style="display:flex; align-items:flex-end;">
-                <button type="button" class="btn-sm ghost" onclick="document.getElementById('omoBtn')?.click()" style="width:100%; height:42px;">Search Custom FCT Area</button>
-              </div>
-            </div>
+            <p>Book a full APEXXCRESTWAY FCT field safety &amp; soil audit (funded via Milestone Escrow) or report levy demands, boundary disputes, overlapping claims, or FCDA acquisition warnings.</p>
             <div class="tool-form-three">
               <div>
                 <label for="omoReportArea">FCT District / Community *</label>
@@ -7968,13 +7979,13 @@
                 </select>
               </div>
               <div>
-                <label for="omoReportType">Incident / Request Type *</label>
+                <label for="omoReportType">Request / Incident Type *</label>
                 <select id="omoReportType">
+                  <option value="full_area_audit" selected>Request Full Area Safety &amp; Risk Audit (Soil, Title, Levies &amp; Security)</option>
                   <option value="levy_demands">Levy Demands (Youth / Community / Site Fees)</option>
                   <option value="boundary_disputes">Boundary Disputes / Encroachment</option>
                   <option value="overlapping_claims">Overlapping Claims / Double Allocation</option>
                   <option value="gov_acquisition">Government Acquisition / FCDA Demolition Risk</option>
-                  <option value="custom_inspection">Request Field Audit for Unlisted FCT Area</option>
                 </select>
               </div>
             </div>
@@ -7982,11 +7993,11 @@
               <div>
                 <label for="omoReportDesc">Details &amp; Location Reference *</label>
                 <textarea id="omoReportDesc" rows="3"
-                  placeholder="Include FCT district, estate/plot reference, and what our field team should check or record..."></textarea>
+                  placeholder="Include FCT district, estate/plot reference, and what our field team should inspect or record..."></textarea>
               </div>
             </div>
             <div class="tool-actions" style="margin-top:14px;">
-              <button type="button" class="btn-sm" id="omoReportBtn">Submit FCT Field Request</button>
+              <button type="button" class="btn-sm" id="omoReportBtn">Fund Escrow to Book Field Audit →</button>
             </div>
             <div id="omoReportMsg" style="margin-top:10px;"></div>
           </div>
@@ -7998,13 +8009,13 @@
             <h3>Direct-to-Buyer Pre-Funded Escrow Planner (FCT / Abuja)</h3>
             <p>Estimate your total FCT acquisition or construction budget upfront. No work begins until funds are secured in escrow.</p>
 
-            <!-- Slim Single-Line Horizontal Progress Strip -->
-            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:9px 12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; font-size:12px; font-weight:700; color:#0b1b30; margin:10px 0 14px;">
-              <span><b style="color:#1d4ed8;">1.</b> Fund Escrow First</span>
+            <!-- Slim Single-Line Dynamic Horizontal Progress Strip (Adapts per Transaction Type) -->
+            <div id="feeDynamicStepStrip" style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:9px 12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; font-size:12px; font-weight:700; color:#0b1b30; margin:10px 0 14px;">
+              <span id="feeStep1"><b style="color:#1d4ed8;">1.</b> Fund Escrow First</span>
               <span style="color:#94a3b8;">→</span>
-              <span><b style="color:#1d4ed8;">2.</b> Work Starts Only When Funded</span>
+              <span id="feeStep2"><b style="color:#1d4ed8;">2.</b> Work Starts Only When Funded</span>
               <span style="color:#94a3b8;">→</span>
-              <span><b style="color:#1d4ed8;">3.</b> Release on AGIS / SURCON Verification</span>
+              <span id="feeStep3"><b style="color:#1d4ed8;">3.</b> Release on Verified Title &amp; Deed Handover</span>
             </div>
 
             <div class="fee-sector-tabs" role="tablist" aria-label="Fee Calculator Sectors">
@@ -8319,78 +8330,20 @@
             <div id="buildBudgetSummary" style="margin-top:14px;"></div>
           </div>
           <div class="dash-card">
-            <h3>Drone and Site Photo Evidence</h3>
-            <p>Upload time-stamped, geo-tagged drone footage and photographs against any active milestone, or view
-              verified inspector uploads below.</p>
-            <div class="tool-form two" style="margin-top:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
               <div>
-                <label for="buildDroneMilestoneSelect">Target Milestone</label>
-                <select id="buildDroneMilestoneSelect">
-                  <option value="">Load an escrow deal first…</option>
-                </select>
+                <h3 style="margin:0 0 4px;">Verified Drone &amp; Site Photo Evidence</h3>
+                <p style="margin:0;">Time-stamped, geo-tagged drone footage and signed site inspection photographs uploaded directly by APEXXCRESTWAY field engineers for your review and milestone sign-off.</p>
               </div>
-              <div>
-                <label for="buildDroneFile">Drone / Site Photo or PDF (max 25 MB)</label>
-                <input type="file" id="buildDroneFile" accept="image/*,.pdf" style="padding-top:8px;">
-              </div>
+              <button type="button" class="btn-sm ghost" style="padding:5px 11px; height:auto; font-size:12px;" onclick="switchView('chat')">Ask Site Engineer →</button>
             </div>
-            <div class="tool-form two" style="margin-top:10px;">
-              <div>
-                <label for="buildDroneLat">Latitude (Optional)</label>
-                <input type="text" id="buildDroneLat" placeholder="e.g. 9.05785">
-              </div>
-              <div>
-                <label for="buildDroneLng">Longitude (Optional)</label>
-                <input type="text" id="buildDroneLng" placeholder="e.g. 7.49508">
-              </div>
-            </div>
-            <div class="tool-actions" style="margin-top:12px;">
-              <button type="button" class="btn-sm" id="buildDroneUploadBtn">Upload Site Evidence</button>
-            </div>
-            <div id="buildDroneExifNote" style="margin-top:6px; font-size:11.5px; color:#1d4ed8;"></div>
-            <div id="buildDroneMsg" style="margin-top:10px;"></div>
             <div id="buildDroneGallery" style="margin-top:14px;"></div>
           </div>
 
-          <!-- DAILY SITE ENGINEER PROGRESS LOGS (Tool 8) -->
+          <!-- DAILY SITE ENGINEER PROGRESS LOGS (Read-Only Client Feed) -->
           <div class="dash-card" id="buildSiteLogCard">
-            <h3>Daily Site Engineer Progress Log</h3>
-            <p>Record structured daily construction milestones, completed tasks, site blockers, and GPS coordinates
-              tied directly to your active escrow build.</p>
-            <div class="tool-form" style="margin-top:12px;">
-              <div>
-                <label for="buildLogSummary">Daily Progress Summary *</label>
-                <input type="text" id="buildLogSummary"
-                  placeholder="e.g. Ground-floor slab formwork and rebar inspection completed">
-              </div>
-            </div>
-            <div class="tool-form two" style="margin-top:10px;">
-              <div>
-                <label for="buildLogWork">Work Completed Today</label>
-                <textarea id="buildLogWork" rows="2"
-                  placeholder="Concrete volume poured, blocks laid, trades on site..."></textarea>
-              </div>
-              <div>
-                <label for="buildLogBlockers">Blockers / Material Needs</label>
-                <textarea id="buildLogBlockers" rows="2"
-                  placeholder="Rain delay, pending granite delivery, electrical conduit check..."></textarea>
-              </div>
-            </div>
-            <div class="tool-form two" style="margin-top:10px;">
-              <div>
-                <label for="buildLogLat">Site GPS Latitude (Optional)</label>
-                <input type="text" id="buildLogLat" placeholder="e.g. 9.05785">
-              </div>
-              <div>
-                <label for="buildLogLng">Site GPS Longitude (Optional)</label>
-                <input type="text" id="buildLogLng" placeholder="e.g. 7.49508">
-              </div>
-            </div>
-            <div class="tool-actions" style="margin-top:12px;">
-              <button type="button" class="btn-sm" id="buildSiteLogBtn">Submit Daily Site Log</button>
-              <button type="button" class="btn-sm ghost" id="buildLogGpsBtn">Capture My Site GPS</button>
-            </div>
-            <div id="buildSiteLogMsg" style="margin-top:10px;"></div>
+            <h3 style="margin:0 0 4px;">Daily Site Engineer Progress Feed</h3>
+            <p style="margin:0;">Structured daily construction updates, completed work, and site notes recorded by APEXXCRESTWAY engineers on your project.</p>
             <div id="buildSiteLogFeed" style="margin-top:14px;"></div>
           </div>
         </div>
@@ -8417,7 +8370,7 @@
               <div>
                 <label for="matCategoryFilter">Category Filter</label>
                 <select id="matCategoryFilter">
-                  <option value="all" selected>All Categories (11)</option>
+                  <option value="all" selected>All Categories (62 Items · 11 Groups)</option>
                   <option value="Cement, Sand & Aggregates">Cement, Sand &amp; Aggregates</option>
                   <option value="Blocks & Masonry">Blocks &amp; Masonry</option>
                   <option value="Reinforcement Steel">Reinforcement Steel</option>
@@ -9031,7 +8984,7 @@
                 <div id="adminOmoReportsWrap" class="admin-table-wrap"></div>
               </div>
               <div class="admin-ops-card">
-                <h4>Registered Community Risk Profiles</h4>
+                <h4>Registered Area Safety &amp; Land Risk Profiles</h4>
                 <div id="adminOmoProfilesWrap" class="admin-table-wrap"></div>
               </div>
             </div>
@@ -9049,7 +9002,8 @@
                     <label for="adminLstCategory">Category</label>
                     <select id="adminLstCategory">
                       <option value="land" selected>Land / Plot</option>
-                      <option value="real_estate">Completed Real Estate</option>
+                      <option value="real_estate_sale">House — For Sale</option>
+                      <option value="real_estate_rent">House — For Rent</option>
                       <option value="construction">Off-Plan / Construction</option>
                     </select>
                   </div>
@@ -9319,7 +9273,7 @@
                       <option value="/dashboard#listings">Verified Property Marketplace</option>
                       <option value="/dashboard#deed">AI Deed Document Scanner</option>
                       <option value="/dashboard#gis">GIS Coordinates Checker</option>
-                      <option value="/dashboard#risk">Community Risk Profiler</option>
+                      <option value="/dashboard#risk">Area Safety &amp; Land Risk Check</option>
                       <option value="/dashboard#escrow">Milestone Escrow</option>
                       <option value="/dashboard#materials">Abuja Material Index</option>
                     </select>
@@ -9533,6 +9487,62 @@
                   </h5>
                   <div id="adminProjectsContainer">
                     <div class="admin-empty-state">No construction project records for this client.</div>
+                  </div>
+                </div>
+
+                <!-- ADMIN-ONLY: UPLOAD DRONE / SITE PHOTO EVIDENCE & DAILY SITE ENGINEER PROGRESS LOGS -->
+                <div class="admin-card" id="adminLiveBuildUploadCard">
+                  <h5>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" />
+                    </svg>
+                    Post Live Build Proof to Client Dashboard (Admin / Site Engineers Only)
+                  </h5>
+                  <p style="font-size:12px; color:#475569; margin:0 0 12px;">Upload timestamped geo-tagged drone/site photos or post daily site engineer progress logs directly to this client's Live Build Dashboard.</p>
+                  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid #e2e8f0;">
+                    <div>
+                      <label style="display:block; font-size:11.5px; font-weight:700; margin-bottom:4px;">Client Escrow Deal</label>
+                      <select id="adminBuildDealSelect" style="width:100%; padding:7px 9px; border:1px solid #cbd5e1; border-radius:7px; font-size:12px; background:#fff;">
+                        <option value="">Select client escrow deal...</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label style="display:block; font-size:11.5px; font-weight:700; margin-bottom:4px;">Target Milestone (for Photo/Drone)</label>
+                      <select id="adminBuildMilestoneSelect" style="width:100%; padding:7px 9px; border:1px solid #cbd5e1; border-radius:7px; font-size:12px; background:#fff;">
+                        <option value="">Select milestone...</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:10px;">
+                    <div>
+                      <label style="display:block; font-size:11.5px; font-weight:700; margin-bottom:4px;">Drone / Site Photo or PDF (max 25 MB)</label>
+                      <input type="file" id="adminDroneFile" accept="image/*,.pdf" style="width:100%; font-size:12px;">
+                    </div>
+                    <div>
+                      <label style="display:block; font-size:11.5px; font-weight:700; margin-bottom:4px;">GPS Latitude / Longitude (Optional)</label>
+                      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                        <input type="text" id="adminDroneLat" placeholder="Lat e.g. 9.05785" style="padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:12px;">
+                        <input type="text" id="adminDroneLng" placeholder="Lng e.g. 7.49508" style="padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:12px;">
+                      </div>
+                    </div>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px; padding-bottom:14px; border-bottom:1px solid #e2e8f0;">
+                    <button type="button" id="adminDroneUploadBtn" class="admin-top-btn" style="background:#081830; color:#C5A86F; border-color:#C5A86F; padding:6px 14px; font-size:12px;">Upload Drone / Site Evidence</button>
+                    <span id="adminDroneUploadMsg" style="font-size:12px; font-weight:700;"></span>
+                  </div>
+                  <div style="display:grid; gap:8px;">
+                    <div>
+                      <label style="display:block; font-size:11.5px; font-weight:700; margin-bottom:4px;">Daily Site Engineer Progress Summary *</label>
+                      <input type="text" id="adminSiteLogSummary" placeholder="e.g. Ground-floor slab formwork and rebar inspection completed" style="width:100%; padding:7px 10px; border:1px solid #cbd5e1; border-radius:7px; font-size:12.5px;">
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                      <textarea id="adminSiteLogWork" rows="2" placeholder="Work completed today..." style="padding:7px 9px; border:1px solid #cbd5e1; border-radius:7px; font-size:12px;"></textarea>
+                      <textarea id="adminSiteLogBlockers" rows="2" placeholder="Blockers / material notes..." style="padding:7px 9px; border:1px solid #cbd5e1; border-radius:7px; font-size:12px;"></textarea>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                      <button type="button" id="adminSiteLogSubmitBtn" class="admin-top-btn" style="background:#065f46; color:#fff; border-color:#065f46; padding:6px 14px; font-size:12px;">Post Daily Site Engineer Log</button>
+                      <span id="adminSiteLogMsg" style="font-size:12px; font-weight:700;"></span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -10819,20 +10829,30 @@
       runOmonileLookup();
     });
 
+    if ($('omoReportType') && $('omoReportBtn')) {
+      const syncOmoBtnLabel = () => {
+        const isAudit = $('omoReportType').value === 'full_area_audit';
+        $('omoReportBtn').textContent = isAudit ? 'Fund Escrow to Book Field Audit →' : 'Submit FCT Incident Report';
+      };
+      $('omoReportType').addEventListener('change', syncOmoBtnLabel);
+      syncOmoBtnLabel();
+    }
+
     if ($('omoReportBtn')) {
       $('omoReportBtn').addEventListener('click', async () => {
         const btn = $('omoReportBtn');
         const msgBox = $('omoReportMsg');
         const area = $('omoReportArea') ? $('omoReportArea').value.trim() : '';
         const areaCouncil = $('omoReportCouncil') ? $('omoReportCouncil').value : 'AMAC';
-        const issueType = $('omoReportType') ? $('omoReportType').value : 'levy_demands';
+        const issueType = $('omoReportType') ? $('omoReportType').value : 'full_area_audit';
         const description = $('omoReportDesc') ? $('omoReportDesc').value.trim() : '';
         if (!area || !description) {
           if (msgBox) msgBox.innerHTML = '<div class="msg-box msg-err">Enter both the FCT area/district name and verifiable details.</div>';
           return;
         }
+        const origLabel = btn.textContent;
         btn.disabled = true;
-        btn.textContent = 'Submitting report…';
+        btn.textContent = issueType === 'full_area_audit' ? 'Opening Escrow…' : 'Submitting report…';
         if (msgBox) msgBox.innerHTML = '';
         try {
           const res = await api('/api/tools/omonile-report', {
@@ -10840,19 +10860,53 @@
             body: { area, areaCouncil, issueType, description }
           });
           if (res && res.status === 'success') {
-            if (msgBox) msgBox.innerHTML = `<div class="msg-box msg-ok">${esc(res.message || 'Field report submitted for moderation.')}</div>`;
+            if (msgBox) msgBox.innerHTML = `<div class="msg-box msg-ok">${esc(res.message || 'Field request recorded.')}</div>`;
             if ($('omoReportDesc')) $('omoReportDesc').value = '';
+            if (issueType === 'full_area_audit') {
+              if ($('escrowSector')) $('escrowSector').value = 'land';
+              if ($('escrowTitle')) $('escrowTitle').value = `FCT Area Safety & Field Audit — ${area} (${areaCouncil})`;
+              if ($('escrowAmount')) $('escrowAmount').value = '250,000';
+              setTimeout(() => switchView('escrow'), 500);
+            }
           } else {
-            if (msgBox) msgBox.innerHTML = `<div class="msg-box msg-err">${esc((res && res.message) || 'Could not submit field report.')}</div>`;
+            if (msgBox) msgBox.innerHTML = `<div class="msg-box msg-err">${esc((res && res.message) || 'Could not submit field request.')}</div>`;
           }
         } catch (err) {
           if (msgBox) msgBox.innerHTML = '<div class="msg-box msg-err">Field reporting service is temporarily unreachable.</div>';
         } finally {
           btn.disabled = false;
-          btn.textContent = 'Submit Field Report';
+          btn.textContent = origLabel;
         }
       });
     }
+
+    /* Dynamic 3-Step Escrow Strip per Transaction Type Tab (Tool 4) */
+    const ESCROW_STEP_COPY = {
+      land: [
+        '<b style="color:#1d4ed8;">1.</b> Fund Escrow First',
+        '<b style="color:#1d4ed8;">2.</b> Work Starts Only When Funded',
+        '<b style="color:#1d4ed8;">3.</b> Release on Verified Title &amp; Deed Handover'
+      ],
+      real_estate: [
+        '<b style="color:#1d4ed8;">1.</b> Fund Escrow First',
+        '<b style="color:#1d4ed8;">2.</b> Physical Inspection &amp; Title Confirmation',
+        '<b style="color:#1d4ed8;">3.</b> Release on Executed Deed &amp; Key Handover'
+      ],
+      escrow_construction: [
+        '<b style="color:#1d4ed8;">1.</b> Fund Escrow First',
+        '<b style="color:#1d4ed8;">2.</b> Verified Milestone Construction Work',
+        '<b style="color:#1d4ed8;">3.</b> Release on Site Engineer &amp; Drone Sign-Off'
+      ]
+    };
+    document.querySelectorAll('.fee-sector-tab').forEach((tabBtn) => {
+      tabBtn.addEventListener('click', () => {
+        const sec = tabBtn.dataset.sector || 'land';
+        const steps = ESCROW_STEP_COPY[sec] || ESCROW_STEP_COPY.land;
+        if ($('feeStep1')) $('feeStep1').innerHTML = steps[0];
+        if ($('feeStep2')) $('feeStep2').innerHTML = steps[1];
+        if ($('feeStep3')) $('feeStep3').innerHTML = steps[2];
+      });
+    });
 
     /* Tool 4 Live Sticky Summary Preview & Optional Seller CGT Toggle */
     function updateFeeLivePreview() {
@@ -11011,7 +11065,7 @@
           @media print{.noprint{display:none;}}
           /* ===== DASHBOARD HUB UPGRADE: MOBILE DRAWER, OVERVIEW, LISTINGS, PROFILE & MODALS ===== */
     .user-mob-menu-btn {
-      display: none;
+      display: none !important;
       align-items: center;
       gap: 6px;
       background: rgba(255, 255, 255, 0.1);
@@ -11022,6 +11076,24 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+    }
+    /* Prestige Navy / Institutional Metallic Gold / White Action Buttons */
+    #userShell .btn-sm:not(.ghost):not(.deed-clear-file-btn),
+    #kycVerificationModal .btn-sm:not(.ghost),
+    #listingDetailModal .btn-sm:not(.ghost),
+    #deedReportModal .btn-sm:not(.ghost) {
+      background: #C5A86F;
+      color: #081830;
+      border: 1px solid #B08D4C;
+      font-weight: 800;
+    }
+    #userShell .btn-sm:not(.ghost):not(.deed-clear-file-btn):hover:not(:disabled),
+    #kycVerificationModal .btn-sm:not(.ghost):hover:not(:disabled),
+    #listingDetailModal .btn-sm:not(.ghost):hover:not(:disabled),
+    #deedReportModal .btn-sm:not(.ghost):hover:not(:disabled) {
+      background: #B8934A;
+      color: #081830;
+      border-color: #9C7A3B;
     }
     .user-topbar {
       flex-wrap: nowrap !important;
@@ -12473,6 +12545,17 @@
             $('adminEscrowsContainer').innerHTML = '<div class="admin-empty-state">No active escrow transactions recorded for this client.</div>';
           }
 
+          // Populate Admin Live Build Deal Selector for this client
+          const dealSel = $('adminBuildDealSelect');
+          if (dealSel) {
+            dealSel.innerHTML = escrows.length
+              ? escrows.map(e => `<option value="${e.id}">${esc(e.deal_code || 'APX-ESC-' + e.id)} — ${esc(e.title || 'Escrow Build')}</option>`).join('')
+              : '<option value="">No active escrow deals for this client</option>';
+            if (escrows.length && typeof window.loadAdminBuildMilestones === 'function') {
+              window.loadAdminBuildMilestones(escrows[0].id);
+            }
+          }
+
           const wallet = res.wallet || [];
           if (wallet.length) {
             $('adminWalletContainer').innerHTML = `
@@ -12709,7 +12792,89 @@
             }
           };
 
-          async function refreshAdminThread() {
+          /* Admin Live Build Upload & Daily Engineer Log Handlers */
+    window.loadAdminBuildMilestones = async function (dealId) {
+      const msSel = $('adminBuildMilestoneSelect');
+      if (!msSel) return;
+      if (!dealId) { msSel.innerHTML = '<option value="">Select milestone...</option>'; return; }
+      try {
+        const res = await api(`/api/escrow/deals/${dealId}/milestones`);
+        const ms = res.milestones || [];
+        msSel.innerHTML = ms.length
+          ? ms.map((m, i) => `<option value="${m.id}">${i + 1}. ${esc(m.label)} (${esc(m.status)})</option>`).join('')
+          : '<option value="">No milestones found</option>';
+      } catch (_) {
+        msSel.innerHTML = '<option value="">Could not load milestones</option>';
+      }
+    };
+    $('adminBuildDealSelect')?.addEventListener('change', (e) => window.loadAdminBuildMilestones(e.target.value));
+
+    $('adminDroneUploadBtn')?.addEventListener('click', async () => {
+      const btn = $('adminDroneUploadBtn');
+      const msg = $('adminDroneUploadMsg');
+      const msId = $('adminBuildMilestoneSelect')?.value || '';
+      const file = $('adminDroneFile')?.files?.[0];
+      if (!msId || !file) {
+        if (msg) { msg.style.color = '#dc2626'; msg.textContent = 'Select a milestone and choose a photo/PDF file.'; }
+        return;
+      }
+      btn.disabled = true; btn.textContent = 'Uploading...';
+      if (msg) { msg.style.color = '#1d4ed8'; msg.textContent = 'Uploading verified evidence to R2...'; }
+      try {
+        const fd = new FormData();
+        fd.append('file', file);
+        fd.append('milestoneId', msId);
+        if (activeGmail) fd.append('clientEmail', activeGmail);
+        if ($('adminDroneLat')?.value.trim()) fd.append('lat', $('adminDroneLat').value.trim());
+        if ($('adminDroneLng')?.value.trim()) fd.append('lng', $('adminDroneLng').value.trim());
+        const r = await fetch(API_BASE + '/api/construction/drone-upload', { method: 'POST', credentials: 'include', body: fd });
+        const d = await r.json();
+        if (d && d.status === 'success') {
+          if (msg) { msg.style.color = '#065f46'; msg.textContent = 'Uploaded & client notified!'; }
+          if ($('adminDroneFile')) $('adminDroneFile').value = '';
+        } else {
+          if (msg) { msg.style.color = '#dc2626'; msg.textContent = d?.message || 'Upload failed.'; }
+        }
+      } catch (_) {
+        if (msg) { msg.style.color = '#dc2626'; msg.textContent = 'Network error uploading evidence.'; }
+      } finally {
+        btn.disabled = false; btn.textContent = 'Upload Drone / Site Evidence';
+      }
+    });
+
+    $('adminSiteLogSubmitBtn')?.addEventListener('click', async () => {
+      const btn = $('adminSiteLogSubmitBtn');
+      const msg = $('adminSiteLogMsg');
+      const dealId = $('adminBuildDealSelect')?.value || '';
+      const summary = ($('adminSiteLogSummary')?.value || '').trim();
+      const workCompleted = ($('adminSiteLogWork')?.value || '').trim();
+      const blockers = ($('adminSiteLogBlockers')?.value || '').trim();
+      if (!dealId || !summary) {
+        if (msg) { msg.style.color = '#dc2626'; msg.textContent = 'Select a client escrow deal and enter a progress summary.'; }
+        return;
+      }
+      btn.disabled = true; btn.textContent = 'Posting...';
+      try {
+        const res = await api('/api/construction/site-update', {
+          method: 'POST',
+          body: { projectId: Number(dealId), clientEmail: activeGmail, summary, workCompleted, blockers }
+        });
+        if (res && res.status === 'success') {
+          if (msg) { msg.style.color = '#065f46'; msg.textContent = 'Posted to client Live Build Dashboard!'; }
+          if ($('adminSiteLogSummary')) $('adminSiteLogSummary').value = '';
+          if ($('adminSiteLogWork')) $('adminSiteLogWork').value = '';
+          if ($('adminSiteLogBlockers')) $('adminSiteLogBlockers').value = '';
+        } else {
+          if (msg) { msg.style.color = '#dc2626'; msg.textContent = res?.message || 'Could not post log.'; }
+        }
+      } catch (_) {
+        if (msg) { msg.style.color = '#dc2626'; msg.textContent = 'Network error posting log.'; }
+      } finally {
+        btn.disabled = false; btn.textContent = 'Post Daily Site Engineer Log';
+      }
+    });
+
+    async function refreshAdminThread() {
             if (!activeGmail) return;
             const body = $('adminChatBody'); if (!body) return;
             try {
@@ -12952,10 +13117,10 @@
 
   <script src="/js/deed-scanner.js?v=20261231a"></script>
   <script src="/js/gis-engine.js?v=20261231a"></script>
-  <script src="/js/fee-calculator.js?v=20261212"></script>
+  <script src="/js/fee-calculator.js?v=20270102a"></script>
   <script src="/js/admin-data-tools.js?v=20261218g"></script>
   <script src="/js/pwa-notifications.js?v=20261223c"></script>
-  <script src="/js/dashboard-hub.js?v=20261223b"></script>
+  <script src="/js/dashboard-hub.js?v=20270102a"></script>
 </body>
 
 </html>
